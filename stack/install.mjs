@@ -22,7 +22,8 @@ export function install(directory, check = false) {
     return p;
   }
   const read = path => readFileSync(path, 'utf8').replaceAll('\r\n','\n');
-  if (JSON.parse(read(target('package.json'))).name !== '@ghaylstack/dashboard') {
+  const parse = text => JSON.parse(text.replace(/^\uFEFF/, ''));
+  if (parse(read(target('package.json'))).name !== '@ghaylstack/dashboard') {
     throw Error('Expected the GhaylStack source root with clients/dashboard.');
   }
   function plan(file, change) {
@@ -52,7 +53,7 @@ export function install(directory, check = false) {
   for (const locale of ['ar-OM','en-US']) {
     const labels = JSON.parse(read(join(source,'stack',locale+'.json')));
     plan('src/locales/'+locale+'/common.json', text => {
-      const existing = JSON.parse(text);
+      const existing = parse(text);
       const add = {};
       for (const [k, v] of Object.entries(labels)) {
         if (Object.hasOwn(existing,k)) {
@@ -60,8 +61,9 @@ export function install(directory, check = false) {
         } else add[k] = v;
       }
       if (!Object.keys(add).length) return text;
-      const next = text.trimEnd().slice(0,-1).trimEnd()+',\n'+JSON.stringify(add,null,2).slice(2)+'\n';
-      JSON.parse(next);
+      const sep = Object.keys(existing).length ? ',\n' : '\n';
+      const next = text.trimEnd().slice(0,-1).trimEnd()+sep+JSON.stringify(add,null,2).slice(2)+'\n';
+      parse(next);
       return next;
     });
   }
