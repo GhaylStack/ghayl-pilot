@@ -1,3 +1,9 @@
+# 1.1.0 · GhaylStack Dashboard
+
+Open Pilot in the GhaylStack sidebar after adding it to the dashboard. The native page adopts the signed-in workspace theme and language. Review up to five steps locally without sending command text to the server. The standalone file, handbook and product pages now use the GhaylStack mark.
+
+بعد دمج بايلوت مع لوحة غيل، افتحه من القائمة الجانبية بنفس حساب المؤسسة وشعارها وألوانها. تظل أوامر المعاينة في التبويب. يظهر شعار غيل الرسمي كذلك في التطبيق المستقل والموقع والدليل.
+
 # 1.0.0 · Official offline application
 
 Download Ghayl-Pilot.html and open it directly. The app supports Arabic and English commands, step-by-step guidance and local sequence review of up to five commands. A restrictive browser policy blocks network access in this file. The source ZIP adds a local server, a CLI and three read-only MCP tools. Hardware integration and optional models remain experimental.

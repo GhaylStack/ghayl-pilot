@@ -16,3 +16,5 @@ Open the private URL printed in the terminal on the same computer. Keep it priva
 
 - [دليل التشغيل والتحكم والصوت](docs/ar/GUIDE.md)
 - [Control, speech and vision guide](docs/en/GUIDE.md)
+
+[إضافة بايلوت للوحة غيل ستاك · Add Pilot to GhaylStack Dashboard](stack/README.md)

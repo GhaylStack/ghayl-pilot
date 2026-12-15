@@ -29,6 +29,8 @@ function draw(){
 }
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=tr('rtl','ltr');
+ label('brand','غيل بايلوت','Ghayl Pilot');
+ document.title=tr('غيل بايلوت · غيل ستاك','Ghayl Pilot · GhaylStack');
  label('lang','English','العربية');
  $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
  label('state',enabled?'تحكّم تجريبي بموافقتك':connected?'جلسة محلية':'معاينة الأوامر محليًا',enabled?'Experimental control':connected?'Local session':'Offline command preview');
@@ -88,7 +90,7 @@ function render(){
  }
  label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
  label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
- label('foot','غيل بايلوت 1.0.0 · يُمسح السجل عند إعادة تحميل الصفحة.','Ghayl Pilot 1.0.0 · History clears on reload.');
+ label('foot','غيل ستاك  ·  غيل بايلوت 1.1.0 · يُمسح السجل عند إعادة تحميل الصفحة.','GhaylStack  ·  Ghayl Pilot 1.1.0 · History clears on reload.');
  label('cancel','إلغاء','Cancel');renderLog();draw();
 }
 function renderLog(){

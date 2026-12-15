@@ -7,7 +7,7 @@
   <title>غيل بايلوت · اختصارات الحاسوب بالعربية والإنجليزية</title>
   <meta name="description" content="عاين أوامر حاسوبك بالعربية والإنجليزية وتعلّم الاختصارات وراجع حتى خمس خطوات دون اتصال. نزّل تطبيق غيل بايلوت في ملف واحد يعمل داخل المتصفّح.">
   <link rel="alternate" hreflang="en" href="index.en.html">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="pilot.css">
   <noscript><style>.choices{display:none}small{padding-top:18px}</style></noscript>
   <script src="pilot.js" defer></script>
@@ -15,7 +15,7 @@
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header><nav class="container" aria-label="القائمة الرئيسية">
-  <a class="logo" href="#main"><i aria-hidden="true"></i>غيل بايلوت</a>
+  <a class="logo" href="#main"><img width="35" height="39" src="mark.svg" alt="">غيل بايلوت</a>
   <div class="links">
     <a href="https://ghaylstack.github.io/products/ar/">المنتجات</a>
     <a href="#case">التجربة</a>
@@ -32,17 +32,18 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">غيل ستاك <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">الإصدار <bdi>1.0.0</bdi> ↖</a></div>
+      <div class="edition">غيل ستاك <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">الإصدار <bdi>1.1.0</bdi> ↖</a></div>
       <h1>اختصارات حاسوبك<br><em>بكلماتك أنت.</em></h1>
       <p>اكتب «التبويب التالي» أو «افتح التنزيلات» بالعربية أو الإنجليزية. يشرح بايلوت كل خطوة ويعرض اختصارها. نزّل التطبيق في ملف واحد لاستخدامه دون اتصال.</p>
       <div class="actions">
         <a class="primary" href="demo.html?lang=ar">جرّب في المتصفّح <span aria-hidden="true">←</span></a>
-        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>نزّل ملف التطبيق</a>
+        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>نزّل ملف التطبيق</a>
       </div>
       <div class="resources">
-        <a class="more" download href="ghayl-pilot-1.0.0-source.zip">المصدر <bdi>ZIP</bdi></a>
-        <a class="more" download href="ghayl-pilot-1.0.0-source.zip.sha256" aria-label="تنزيل بصمة SHA-256 لحزمة المصدر"><bdi>SHA-256</bdi></a>
+        <a class="more" download href="ghayl-pilot-1.1.0-source.zip">المصدر <bdi>ZIP</bdi></a>
+        <a class="more" download href="ghayl-pilot-1.1.0-source.zip.sha256" aria-label="تنزيل بصمة SHA-256 لحزمة المصدر"><bdi>SHA-256</bdi></a>
         <a class="more" href="docs/ar/">التوثيق <span aria-hidden="true">←</span></a>
+        <a class="more" href="docs/ar/#dashboard">داخل غيل ستاك ←</a>
       </div>
     </div>
     <div class="scenario" id="case" role="group" aria-labelledby="demoTitle" tabindex="-1">
@@ -78,8 +79,8 @@
   <section class="container setup" id="start">
     <div>
       <h2>ابدأ بملف واحد</h2>
-      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">نزّل <bdi>Ghayl-Pilot.html</bdi></a> وافتحه في المتصفّح. عاين الأوامر النصية وتعلّم الاختصارات وخطّط لخطواتك دون حساب أو نموذج ذكاء اصطناعي أو خادم.</p>
-      <p class="fine">لتشغيل الخادم المحلي، ثبّت <bdi>Node.js 22.13</bdi> أو أحدث. <a download href="ghayl-pilot-1.0.0-source.zip">نزّل حزمة المصدر</a> وفكّ الضغط، ثم افتح الطرفية في المجلد الذي يحتوي على <code>package.json</code> وشغّل الأمر الموضّح هنا.</p>
+      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">نزّل <bdi>Ghayl-Pilot.html</bdi></a> وافتحه في المتصفّح. عاين الأوامر النصية وتعلّم الاختصارات وخطّط لخطواتك دون حساب أو نموذج ذكاء اصطناعي أو خادم.</p>
+      <p class="fine">لتشغيل الخادم المحلي، ثبّت <bdi>Node.js 22.13</bdi> أو أحدث. <a download href="ghayl-pilot-1.1.0-source.zip">نزّل حزمة المصدر</a> وفكّ الضغط، ثم افتح الطرفية في المجلد الذي يحتوي على <code>package.json</code> وشغّل الأمر الموضّح هنا.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="نُسخ" data-error="حدّد الأمر لنسخه" hidden>نسخ</button></div>
@@ -89,6 +90,9 @@
   <section class="container guide" id="docs">
     <div><h2>استخدام بايلوت</h2><a class="more" href="docs/ar/">اقرأ الدليل الكامل <span aria-hidden="true">←</span></a></div>
     <div>
+      <details><summary>كيف أفتح بايلوت داخل غيل ستاك؟</summary>
+        <p>بعد <a href="docs/ar/#dashboard">إضافة بايلوت إلى لوحة غيل</a>، سجّل الدخول واختر «غيل بايلوت» من القائمة الجانبية. تستخدم الصفحة شعار مؤسستك وألوانها. تُراجع الأوامر داخل التبويب دون إرسالها أو تنفيذها.</p>
+      </details>
       <details><summary>ما الذي أستطيع تجربته في المتصفّح؟</summary>
         <p>تفسّر <a href="demo.html?lang=ar">تجربة المتصفّح</a> الأوامر النصية المدعومة وتشرحها من دون الوصول إلى سطح المكتب أو الميكروفون. يمسح تحديث الصفحة سجل الجلسة.</p>
       </details>
@@ -98,7 +102,7 @@
 كبّر الصفحة</code></pre>
         <p>اضغط «راجع» ثم اختر كل خطوة لمعاينتها على حدة. تدعم الخطة فتح التطبيقات والمجلدات والتنقّل بين التبويبات وتغيير التكبير والتمرير. يمنع وجود سطر فارغ أو غير مدعوم معاينة الخطة بالكامل. لا تُنفَّذ أي خطوة تلقائيًا.</p>
       </details>
-      <details><summary>ما المزايا المستقرّة في الإصدار <bdi>1.0.0</bdi>؟</summary>
+      <details><summary>ما المزايا المستقرّة في الإصدار <bdi>1.1.0</bdi>؟</summary>
         <p>يشمل الإصدار المستقر الأوامر النصية المحلية وتخطيط الخطوات دون اتصال والمعاينة والإرشاد خطوة بخطوة وخادم <bdi>MCP</bdi> للقراءة فقط. يتيح الخادم المحلي مزايا تجريبية اختيارية تشمل التحكّم بسطح المكتب وتحويل الصوت إلى نص واقتراح الخطط بالنماذج والأسئلة عن الصور.</p>
       </details>
       <details><summary>كيف أجرّب التحكّم بسطح المكتب؟</summary>
@@ -118,7 +122,7 @@
   </section>
 </main>
 <footer class="container">
-  <a class="logo" href="#main"><i aria-hidden="true"></i>غيل بايلوت</a>
+  <a class="logo" href="#main"><img width="35" height="39" src="mark.svg" alt="">غيل بايلوت</a>
   <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
   <a href="https://ghaylstack.github.io/products/ar/">كل منتجات غيل <span aria-hidden="true">↖</span></a>
 </footer>

@@ -7,7 +7,7 @@
   <title>Ghayl Pilot · Desktop shortcuts in Arabic and English</title>
   <meta name="description" content="Preview desktop commands in Arabic and English, learn shortcuts and review up to five steps offline. Download the one-file app for your browser.">
   <link rel="alternate" hreflang="ar" href="index.html">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="pilot.css">
   <noscript><style>.choices{display:none}small{padding-top:18px}</style></noscript>
   <script src="pilot.js" defer></script>
@@ -15,7 +15,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="container" aria-label="Main">
-  <a class="logo" href="#main"><i aria-hidden="true"></i>Ghayl Pilot</a>
+  <a class="logo" href="#main"><img width="35" height="39" src="mark.svg" alt="">Ghayl Pilot</a>
   <div class="links">
     <a href="https://ghaylstack.github.io/products/en/">Products</a>
     <a href="#case">Try it</a>
@@ -32,17 +32,18 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release <bdi>1.0.0</bdi> ↗</a></div>
+      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release <bdi>1.1.0</bdi> ↗</a></div>
       <h1>Desktop shortcuts<br><em>in your words.</em></h1>
       <p>Type “next tab” or “open downloads” in Arabic or English. Pilot explains each action and shows you the shortcut. Save the app as one HTML file and use it offline.</p>
       <div class="actions">
         <a class="primary" href="demo.html?lang=en">Try in browser <span aria-hidden="true">→</span></a>
-        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
+        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
       </div>
       <div class="resources">
-        <a class="more" download href="ghayl-pilot-1.0.0-source.zip">Source ZIP</a>
-        <a class="more" download href="ghayl-pilot-1.0.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
+        <a class="more" download href="ghayl-pilot-1.1.0-source.zip">Source ZIP</a>
+        <a class="more" download href="ghayl-pilot-1.1.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
         <a class="more" href="docs/en/">Documentation <span aria-hidden="true">→</span></a>
+        <a class="more" href="docs/en/#dashboard">Dashboard setup →</a>
       </div>
     </div>
     <div class="scenario" id="case" role="group" aria-labelledby="demoTitle" tabindex="-1">
@@ -78,8 +79,8 @@
   <section class="container setup" id="start">
     <div>
       <h2>Start with the offline app</h2>
-      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
-      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.0.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
+      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
+      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.1.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="Copied" data-error="Select the command to copy" hidden>Copy</button></div>
@@ -89,6 +90,9 @@
   <section class="container guide" id="docs">
     <div><h2>Using Pilot</h2><a class="more" href="docs/en/">Read the full guide <span aria-hidden="true">→</span></a></div>
     <div>
+      <details><summary>Where is Pilot in GhaylStack?</summary>
+        <p>After <a href="docs/en/#dashboard">adding Pilot to the dashboard</a>, sign in and choose Ghayl Pilot from the sidebar. The page uses your organization’s branding. Commands stay in your tab for review.</p>
+      </details>
       <details><summary>What works in the browser?</summary>
         <p>The <a href="demo.html?lang=en">browser preview</a> understands supported text commands and explains them. It has no desktop or microphone access. Reloading clears the session history.</p>
       </details>
@@ -98,7 +102,7 @@
 zoom in</code></pre>
         <p>Select <strong>Review</strong>, then choose each step to inspect it. Plans accept opening apps or folders, switching tabs, zooming and scrolling. A blank or unsupported line blocks the entire plan. No step runs automatically.</p>
       </details>
-      <details><summary>What is stable in 1.0.0?</summary>
+      <details><summary>What is stable in 1.1.0?</summary>
         <p>The stable release includes local text commands, offline step planning, preview, step-by-step guidance and read-only MCP. Desktop control, voice transcription, model-generated plans and image questions are optional experiments in the local server.</p>
       </details>
       <details><summary>How do I try experimental desktop control?</summary>
@@ -118,7 +122,7 @@ zoom in</code></pre>
   </section>
 </main>
 <footer class="container">
-  <a class="logo" href="#main"><i aria-hidden="true"></i>Ghayl Pilot</a>
+  <a class="logo" href="#main"><img width="35" height="39" src="mark.svg" alt="">Ghayl Pilot</a>
   <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
   <a href="https://ghaylstack.github.io/products/en/">All Ghayl products <span aria-hidden="true">↗</span></a>
 </footer>

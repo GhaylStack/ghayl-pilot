@@ -54,3 +54,11 @@ test('offline session caps history, excludes typed content and clears on reload'
  assert.equal($('list').children.length,8);assert.doesNotMatch(JSON.stringify($('list').children),/private-data/);
  assert.equal(mount()('list').children.length,0);
 });
+test('official Ghayl mark is embedded in the offline file and the header switches language',()=>{
+ const mark=readFileSync(new URL('../site/mark.svg',import.meta.url)).toString('base64');
+ assert.ok(html.includes('data:image/svg+xml;base64,'+mark));
+ const $=mount();
+ assert.equal($('brand').textContent,'غيل بايلوت');
+ $('lang').onclick();
+ assert.equal($('brand').textContent,'Ghayl Pilot');
+});

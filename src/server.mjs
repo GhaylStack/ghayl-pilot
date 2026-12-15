@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {makeControl} from './control.mjs';
 import {transcribeWav,inspectImage,suggestSteps} from './local-ai.mjs';
 
-const assets=new Map([['/','web/index.html'],['/style.css','web/style.css'],['/ui.mjs','web/ui.mjs'],
+const assets=new Map([['/','web/index.html'],['/mark.svg','site/mark.svg'],['/favicon.svg','site/favicon.svg'],['/style.css','web/style.css'],['/ui.mjs','web/ui.mjs'],
   ['/sequence.mjs','src/sequence.mjs'],['/core.mjs','src/core.mjs'],['/commands.mjs','src/commands.mjs']]);
 async function parseBody(req,max) {
   const chunks=[]; let length=0;
@@ -28,14 +28,14 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,plan
     res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('Cross-Origin-Resource-Policy','same-origin');
     res.setHeader('Permissions-Policy','camera=(), microphone=(self), display-capture=()');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data: blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
     const json=(code,body)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(body));};
     try{
       if('http://'+req.headers.host!==origin)return json(403,{error:'host'});
       if(req.method==='GET' && assets.has(req.url)){
         const name=assets.get(req.url);
         const contents=await readFile(new URL('../'+name,import.meta.url));
-        const mime=name.endsWith('html')?'text/html':name.endsWith('css')?'text/css':'text/javascript';
+        const mime=name.endsWith('svg')?'image/svg+xml':name.endsWith('html')?'text/html':name.endsWith('css')?'text/css':'text/javascript';
         res.writeHead(200,{'Content-Type':mime+'; charset=utf-8'});return res.end(contents);
       }
       if(req.method!=='POST'||!req.url.startsWith('/api/'))return json(404,{error:'route'});
@@ -43,7 +43,7 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,plan
          req.headers['content-type']!=='application/json')return json(403,{error:'access'});
       const route=req.url.slice(5);
       const data=await parseBody(req,route==='vision'?4200000:route==='voice'?1300000:4096);
-      if(route==='status')return json(200,{enabled,platform:process.platform,version:'1.0.0'});
+      if(route==='status')return json(200,{enabled,platform:process.platform,version:'1.1.0'});
       if(route==='stop'){control.stop();modelRequest?.abort();return json(200,{stopped:true});}
       if(route==='prepare'||route==='confirm'){
         const onClose=()=>{if(!res.writableEnded)control.stop();};

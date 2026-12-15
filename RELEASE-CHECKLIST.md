@@ -21,3 +21,10 @@
 4. If a release fails, mark it unavailable, restore the previous verified static site and document affected builds. Preserve the history.
 
 التطبيق المحلي متاح رسميًا. تبقى اختبارات الأجهزة والنماذج الفعلية والتوقيع متطلبات للإصدار المستقر.
+
+## 1.1.0 · GhaylStack Dashboard
+
+- Check an unmodified v1.1.0 Dashboard, apply Pilot and repeat the dry run. Expect zero new edits.
+- Run Dashboard lint, the production build, and Chromium tests for both languages and access states.
+- Confirm the hosted preview, offline bundle and handbook use the official Ghayl mark.
+- Keep tenant deployments separate from public release distribution.
