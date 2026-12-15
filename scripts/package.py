@@ -14,7 +14,7 @@ out.mkdir(exist_ok=True)
 subprocess.run(['node', 'scripts/build-preview.mjs'], cwd=root, check=True)
 source = out / (prefix + '-source.zip')
 files = [p for p in root.iterdir() if p.is_file() and
-         (p.suffix == '.md' or p.name in {'.gitattributes','.gitignore','package.json','Ghayl-Pilot-Preview.html'})]
+         (p.suffix == '.md' or p.name in {'.gitattributes','.gitignore','package.json','Ghayl-Pilot.html','Start-Pilot.cmd'})]
 for name in ['.github', 'src', 'web', 'test', 'docs', 'site', 'scripts']:
     files.extend(p for p in (root / name).rglob('*') if p.is_file() and
                  p.suffix.lower() in {'.md','.ps1','.mjs','.js','.html','.css','.py','.yml'})
@@ -32,8 +32,9 @@ web = out / 'site'
 web.mkdir(exist_ok=True)
 for name in ['index.html','index.en.html','pilot.css','pilot.js']:
     shutil.copyfile(root/'site'/name, web/name)
+shutil.copytree(root/'site'/'docs', web/'docs', dirs_exist_ok=True)
 for p in [source,checksum]:
     shutil.copyfile(p,web/p.name)
-shutil.copyfile(root/'Ghayl-Pilot-Preview.html',web/'demo.html')
+shutil.copyfile(root/'Ghayl-Pilot.html',web/'demo.html')
 (web/'.nojekyll').write_bytes(b'')
 print(checksum.read_text().strip())

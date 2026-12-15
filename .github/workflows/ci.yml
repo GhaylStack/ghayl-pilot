@@ -24,5 +24,7 @@ jobs:
           node-version: 24
       - run: node --test
       - run: node scripts/build-preview.mjs
-      - run: git diff --exit-code -- Ghayl-Pilot-Preview.html
+      - run: git diff --exit-code -- Ghayl-Pilot.html
       - run: node src/cli.mjs "open calculator"
+      - if: runner.os == 'Linux'
+        run: python3 scripts/package.py && python3 scripts/verify.py

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Ghayl Pilot · Desktop shortcuts in Arabic and English</title>
-  <meta name="description" content="Preview a desktop command, learn its shortcut and decide whether to run it on your computer. Try Ghayl Pilot in your browser.">
+  <meta name="description" content="Preview desktop commands in Arabic and English, learn shortcuts and review up to five steps offline. Download the one-file app for your browser.">
   <link rel="alternate" hreflang="ar" href="index.html">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="pilot.css">
@@ -32,14 +32,18 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">GhaylStack <span>·</span> Developer preview <bdi>0.1.0</bdi></div>
+      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release <bdi>1.0.0</bdi> ↗</a></div>
       <h1>Desktop shortcuts<br><em>in your words.</em></h1>
-      <p>Ask for the next tab or open Downloads in Arabic or English. Pilot shows the action first. On your computer, you decide whether to run it.</p>
+      <p>Type “next tab” or “open downloads” in Arabic or English. Pilot explains each action and shows you the shortcut. Save the app as one HTML file and use it offline.</p>
       <div class="actions">
         <a class="primary" href="demo.html?lang=en">Try in browser <span aria-hidden="true">→</span></a>
-        <a class="download" download href="ghayl-pilot-0.1.0-source.zip"><i aria-hidden="true"></i>Download source ZIP</a>
+        <a class="download" download="Ghayl-Pilot.html" href="demo.html"><i aria-hidden="true"></i>Download offline app</a>
       </div>
-      <a class="more" download href="ghayl-pilot-0.1.0-source.zip.sha256">SHA-256</a> &nbsp; <a class="more" href="#start">Run locally with Node.js <span aria-hidden="true">↓</span></a>
+      <div class="resources">
+        <a class="more" download href="ghayl-pilot-1.0.0-source.zip">Source ZIP</a>
+        <a class="more" download href="ghayl-pilot-1.0.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
+        <a class="more" href="docs/en/">Documentation <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="scenario" id="case" role="group" aria-labelledby="demoTitle" tabindex="-1">
       <div class="art">
@@ -63,18 +67,19 @@
       <article><span class="symbol keyboard" aria-hidden="true"></span>
         <h2>Learn the shortcut</h2><p>Switch to Guide to see how to do the task yourself. Try a phrase like <bdi lang="ar">«نزّل شوي»</bdi> for a short scroll.</p>
       </article>
-      <article><span class="symbol sound" aria-hidden="true"></span>
-        <h2>Review what you said</h2><p>With a local Whisper server, record a short command and correct the transcript before you preview it.</p>
+      <article><span class="symbol steps" aria-hidden="true"></span>
+        <h2>Plan up to five steps</h2><p>Write one supported command per line. Preview each step separately, even when you’re offline. Nothing runs automatically.</p>
       </article>
       <article><span class="symbol focus" aria-hidden="true"></span>
-        <h2>Ask about an image</h2><p>Choose a PNG and ask a local Ollama vision model for directions. Pilot never acts on the answer.</p>
+        <h2>Connect an agent</h2><p>Use the read-only MCP server from the source package. Your agent can list and preview commands without access to your screen or keyboard.</p>
       </article>
     </div>
   </section>
   <section class="container setup" id="start">
     <div>
-      <h2>Run it on your computer</h2>
-      <p>Install Node.js 22.13 or later. <a download href="ghayl-pilot-0.1.0-source.zip">Download the source</a>, extract it, then open a terminal in the folder containing <code>package.json</code>.</p>
+      <h2>Start with the offline app</h2>
+      <p><a href="demo.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
+      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.0.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="Copied" data-error="Select the command to copy" hidden>Copy</button></div>
@@ -82,21 +87,32 @@
     </div>
   </section>
   <section class="container guide" id="docs">
-    <h2>Using Pilot</h2>
+    <div><h2>Using Pilot</h2><a class="more" href="docs/en/">Read the full guide <span aria-hidden="true">→</span></a></div>
     <div>
       <details><summary>What works in the browser?</summary>
         <p>The <a href="demo.html?lang=en">browser preview</a> understands supported text commands and explains them. It has no desktop or microphone access. Reloading clears the session history.</p>
       </details>
-      <details><summary>How do I approve one action?</summary>
+      <details><summary>How do I plan steps offline?</summary>
+        <p>In the browser app, choose <strong>Steps</strong>. Enter up to five supported commands, one per line. Try these two together.</p>
+        <pre><code>open browser
+zoom in</code></pre>
+        <p>Select <strong>Review</strong>, then choose each step to inspect it. Plans accept opening apps or folders, switching tabs, zooming and scrolling. A blank or unsupported line blocks the entire plan. No step runs automatically.</p>
+      </details>
+      <details><summary>What is stable in 1.0.0?</summary>
+        <p>The stable release includes local text commands, offline step planning, preview, step-by-step guidance and read-only MCP. Desktop control, voice transcription, model-generated plans and image questions are optional experiments in the local server.</p>
+      </details>
+      <details><summary>How do I try experimental desktop control?</summary>
         <p>Stop the local server, then start it with <code>node src/server.mjs --control</code>. Open the new private link. Preview a command and choose <strong>Review action</strong>. To launch an app, choose <strong>Allow once</strong>. The request is sent immediately.</p>
         <p>For shortcuts and scrolling, switch to the target window within four seconds and wait for Pilot to identify it. Return to Pilot, choose <strong>Allow once</strong>, then switch back to the same window within four seconds. For scrolling, place your pointer over the window. Check the result yourself. Text entry is preview only.</p>
       </details>
-      <details><summary>Which desktop controls can I try?</summary>
+      <details><summary>What does experimental desktop control require?</summary>
         <p>Windows uses Windows PowerShell. On macOS, enable Accessibility and Automation for keyboard shortcuts. Wheel scrolling is unavailable there. Linux keyboard and mouse input requires X11 and <code>xdotool</code>. Desktop control is experimental on all three systems.</p>
       </details>
-      <details><summary>What do voice, images and MCP need?</summary>
+      <details><summary>How do I try the optional voice, planning and image models?</summary>
         <p>Start a local Whisper server on port 8178 with <code>/v1/audio/transcriptions</code> for voice. For image questions, run Ollama on port 11434 with <code>qwen2.5vl:3b</code> or set <code>GHAYL_VISION_MODEL</code> to an installed vision model. For a plan of up to five steps, use <code>qwen2.5:3b</code> or set <code>GHAYL_PLANNER_MODEL</code>. Review each step separately. These models are separate downloads.</p>
-        <p>For an MCP client, use <code>node</code> with the full path of <code>src/mcp.mjs</code> as its argument. This connection can list commands and preview them only.</p>
+      </details>
+      <details><summary>How do I connect a read-only MCP client?</summary>
+        <p>For an MCP client, use <code>node</code> with the full path of <code>src/mcp.mjs</code> as its argument. Use <code>pilot_capabilities</code> to list commands, <code>pilot_preview</code> for a single command or <code>pilot_plan</code> to preview a sequence. None of these tools controls your device.</p>
       </details>
     </div>
   </section>

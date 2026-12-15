@@ -1,9 +1,12 @@
 // The MCP transport owns no device adapters or execution handles.
 import { once } from 'node:events';
 import { planCommand } from './core.mjs';
+import { previewSequence } from './sequence.mjs';
 
 const MAX_LINE = 16 * 1024;
 const MAX_TEXT = 512;
+const MAX_STEPS = 5;
+const MAX_PLAN = (MAX_TEXT + 2) * MAX_STEPS; // Optional CRLF after every step.
 const annotations = {
   readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false
 };
@@ -23,6 +26,16 @@ const tools = [
       required: ['text'], additionalProperties: false
     },
     annotations
+  },
+  {
+    name: 'pilot_plan',
+    description: 'Preview one to five Arabic or English commands, one per line. A rejected line blocks the entire plan. Never include secrets.',
+    inputSchema: {
+      type: 'object',
+      properties: { text: { type: 'string', minLength: 1, maxLength: MAX_PLAN } },
+      required: ['text'], additionalProperties: false
+    },
+    annotations
   }
 ];
 
@@ -34,8 +47,7 @@ const toolOutput = (id, data) => output(id, {
 });
 
 // Never serialize a raw plan. The parser may retain user text in multiple fields.
-function preview(text) {
-  const { action, status, summary, guide } = planCommand(text);
+function safePreview({ action, status, summary, guide }) {
   let safeAction = null;
   if (status === 'ready' && action) {
     switch (action.type) {
@@ -50,6 +62,14 @@ function preview(text) {
   return result;
 }
 
+function safeSequence(text) {
+  const { status, steps, line, reason } = previewSequence(text);
+  const result = { mode: 'preview', canExecute: false, status, steps: [] };
+  if (status !== 'ready') return { ...result, line, reason };
+  result.steps = steps.map(({ plan }) => safePreview(plan));
+  return result;
+}
+
 function callTool(id, params) {
   const invalid = () => error(id, -32602, 'Invalid tool name or arguments');
   const args = params.arguments === undefined ? {} : params.arguments;
@@ -58,14 +78,19 @@ function callTool(id, params) {
     return toolOutput(id, {
       mode: 'preview', languages: ['ar', 'en'], canExecute: false,
       screenAccess: false, microphoneAccess: false, maxTextLength: MAX_TEXT,
+      maxPlanSteps: MAX_STEPS, maxPlanLength: MAX_PLAN,
       commands: ['open', 'scroll', 'tab', 'zoom', 'type', 'help', 'stop'],
       examples: ['افتح الحاسبة', 'scroll down 3']
     });
   }
-  if (params.name !== 'pilot_preview' || Object.keys(args).length !== 1 ||
-      typeof args.text !== 'string' || !args.text.trim() || args.text.length > MAX_TEXT ||
+  if (Object.keys(args).length !== 1 || typeof args.text !== 'string') return invalid();
+  if (params.name === 'pilot_plan') {
+    if (!args.text.length || args.text.length > MAX_PLAN) return invalid();
+    return toolOutput(id, safeSequence(args.text));
+  }
+  if (params.name !== 'pilot_preview' || !args.text.trim() || args.text.length > MAX_TEXT ||
       /[\u0000-\u001f\u007f\u2028\u2029]/u.test(args.text)) return invalid();
-  return toolOutput(id, preview(args.text));
+  return toolOutput(id, safePreview(planCommand(args.text)));
 }
 
 let phase = 'initial';
@@ -93,7 +118,7 @@ function handle(request) {
     return output(id, {
       protocolVersion: '2025-06-18',
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: 'ghayl-pilot', version: '0.1.0' },
+      serverInfo: { name: 'ghayl-pilot', version: '1.0.0' },
       instructions: 'Read-only previews. No desktop actions or input capture.'
     });
   }

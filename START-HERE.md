@@ -1,8 +1,8 @@
 # Start here · ابدأ هنا
 
-افتح `Ghayl-Pilot-Preview.html` في متصفح حديث. اكتب «نزّل شوي»، ثم اختر وضع الإرشاد. لتجربة الجلسة المحلية افتح الطرفية داخل مجلد المشروع بعد فك الضغط وشغّل الأوامر أدناه. استخدم Node.js 24 أو إصدارًا متوافقًا بدءًا من 22.13. لا يلزم تثبيت حزم npm.
+افتح `Ghayl-Pilot.html` في متصفح حديث. اكتب «نزّل شوي»، ثم اختر وضع الإرشاد. لتجربة الجلسة المحلية افتح الطرفية داخل مجلد المشروع بعد فك الضغط وشغّل الأوامر أدناه. استخدم Node.js 24 أو إصدارًا متوافقًا بدءًا من 22.13. لا يلزم تثبيت حزم npm.
 
-Open `Ghayl-Pilot-Preview.html` in a modern browser. Try “next tab”, then switch to Guide. For a local session, extract the ZIP and run these commands from the project directory using Node.js 24 (minimum 22.13). No npm install is needed.
+Open `Ghayl-Pilot.html` in a modern browser. Try “next tab”, then switch to Guide. For a local session, extract the ZIP and run these commands from the project directory using Node.js 24 (minimum 22.13). No npm install is needed.
 
 ~~~sh
 node --version

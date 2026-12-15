@@ -1,4 +1,6 @@
-# Ghayl Pilot delivery plan
+# Ghayl Pilot desktop roadmap
+
+The following is the original desktop qualification plan. The official 1.0.0 application ships offline commands, sequence review, guidance and read-only MCP. Desktop and model integrations are still experimental. The milestones below apply to the path toward a fully qualified desktop edition.
 
 Target a standalone `GhaylStack/ghayl-pilot` repository. The first acceptance exercise is opening the correct app from an Arabic command on Windows, cancelling a second request and distinguishing a dispatched request from a verified result. The macOS and Linux adapters stay experimental until each has its own results.
 

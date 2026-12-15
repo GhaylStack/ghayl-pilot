@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ghayl Pilot</title>
@@ -37,6 +38,8 @@ time{color:var(--muted);font:13px monospace}#clear{color:var(--accent)}footer{pa
 @media(max-width:620px){main{margin-top:18px}.top{height:62px}.intro{padding:24px 20px;width:100%}.intro p{max-width:84%;font-size:14px}canvas{opacity:.32}.workspace{padding:18px 14px 22px}nav{width:100%;gap:0}nav button{padding:7px 10px;font-size:13px;flex:auto}.inputline{gap:3px;padding:5px}#command{font-size:16px;padding:8px 5px}.primary{padding:8px 12px}.examples{gap:6px}.examples button{font-size:13px;padding:4px 10px}.logo{font-size:20px}.tools button{font-size:13px;padding:7px 10px}.tools #theme{font-size:20px}.circle{width:36px;height:40px}.session{padding-inline:4px}li{gap:6px;font-size:14px}li small{font-size:12px}}
 nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);background:var(--lite)}
 @media(max-width:430px){nav button{padding:6px 8px;white-space:nowrap}}
+#batch{resize:vertical;flex:1;min-width:0;line-height:1.7;border:0;background:transparent;padding:8px;color:inherit;font:inherit;outline:none}#batch::placeholder{color:var(--muted)}.inputline:has(#batch:not([hidden])){align-items:end}
+@media(max-width:520px){.inputline:has(#batch:not([hidden])){display:grid;grid-template-columns:1fr}#batch{width:100%}#steps button{max-width:100%;text-align:start}}
 </style>
 </head>
 <body>
@@ -53,10 +56,11 @@ nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);backgrou
    </div>
  </section>
  <section class="workspace">
-  <nav id="modes"><button id="preview" data-mode="preview" aria-pressed="true"></button><button id="guide" data-mode="guide" aria-pressed="false"></button><button id="vision" data-mode="vision" aria-pressed="false" hidden></button><button id="plan" data-mode="plan" aria-pressed="false" hidden></button></nav>
+  <nav id="modes"><button id="preview" data-mode="preview" aria-pressed="true"></button><button id="guide" data-mode="guide" aria-pressed="false"></button><button id="sequence" data-mode="sequence" aria-pressed="false"></button><button id="vision" data-mode="vision" aria-pressed="false" hidden></button><button id="plan" data-mode="plan" aria-pressed="false" hidden></button></nav>
   <form id="form" autocomplete="off">
    <div id="attachment" hidden><label for="file" id="filelabel"></label><input id="file" type="file" accept="image/png"></div>
    <div class="inputline">
+    <textarea id="batch" dir="auto" rows="4" spellcheck="false" hidden></textarea>
     <input dir="auto" id="command" maxlength="512" required spellcheck="false" autocomplete="off">
     <button type="button" class="circle" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span id="rec" hidden>■</span></button>
     <button class="primary" id="submit"></button>
@@ -238,6 +242,47 @@ function planCommand(text) {
 }
 
 
+
+const sequenceActions = new Set(['open', 'tab', 'scroll', 'zoom']);
+const blockedSequence = (line, reason) => ({ status: 'blocked', steps: [], line, reason });
+
+/**
+ * Preview up to five complete local commands, with no dispatch or consent.
+ * LF and CRLF delimit commands. One final line ending is optional. Errors
+ * identify the first failing line (one-based) without returning its contents.
+ */
+function previewSequence(text) {
+  if (typeof text !== 'string') return blockedSequence(1, 'invalid');
+  if (!text.length) return blockedSequence(1, 'empty');
+
+  const steps = [];
+  let start = 0;
+  while (start < text.length) {
+    const line = steps.length + 1;
+    if (line > 5) return blockedSequence(line, 'too-many');
+
+    // Bound each slice before allocating it. A standalone CR is invalid.
+    const lf = text.indexOf('\n', start);
+    let end = lf === -1 ? text.length : lf;
+    if (lf > start && text[lf - 1] === '\r') end--;
+    if (end - start > 512) return blockedSequence(line, 'too-long');
+    const raw = text.slice(start, end);
+    if (/^\p{Zs}*$/u.test(raw)) return blockedSequence(line, 'empty');
+
+    // Validate before trimming so a leading or trailing control cannot vanish.
+    const plan = planCommand(raw);
+    if (plan.status !== 'ready' || !plan.canExecute || !sequenceActions.has(plan.action?.type)) {
+      return blockedSequence(line, 'invalid');
+    }
+    steps.push({ text: raw.trim(), plan });
+    if (lf === -1) break;
+    start = lf + 1;
+  }
+  return { status: 'ready', steps };
+}
+
+
+
 const $=id=>document.getElementById(id);
 const token='';
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',mode='preview',enabled=false,connected=false,platform='',logs=[],busy=false,serial=0,recorder=null,active=null;
@@ -269,11 +314,17 @@ function render(){
  document.documentElement.lang=lang;document.documentElement.dir=tr('rtl','ltr');
  label('lang','English','العربية');
  $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
- label('state',enabled?'التحكم متاح بموافقتك':connected?'جلسة محلية':'تجربة محلية',enabled?'Control with approval':connected?'Local session':'Offline preview');
+ label('state',enabled?'تحكّم تجريبي بموافقتك':connected?'جلسة محلية':'معاينة الأوامر محليًا',enabled?'Experimental control':connected?'Local session':'Offline command preview');
  label('hero',mode==='vision'?'اسأل عن صورة':mode==='guide'?'كيف أنفّذ الأمر؟':'ما الذي تريد تنفيذه؟',mode==='vision'?'Ask about an image':mode==='guide'?'How do I do this?':'What would you like to do?');
  label('subtitle',mode==='vision'?'اختر لقطة شاشة للحصول على إرشادات.':'جرّب أمرًا بالعربية أو الإنجليزية.',mode==='vision'?'Select a screenshot for guidance.':'Try a command in Arabic or English.');
  label('preview','الأوامر','Commands');label('guide','الإرشاد','Guide');label('vision','تحليل صورة','Image help');
- $('vision').hidden=!connected;$('plan').hidden=!connected;label('plan','تخطيط','Plan');
+ const batch=mode==='sequence';
+ label('sequence','خطوات','Steps');
+ $('batch').hidden=!batch;$('batch').required=batch;
+ $('command').hidden=batch;$('command').required=!batch;
+ $('batch').placeholder=tr('افتح المتصفح\nكبّر الصفحة\nنزّل شوي','Open browser\nZoom in\nScroll down a bit');
+ $('batch').setAttribute('aria-label',tr('اكتب أمرًا واحدًا في كل سطر','Enter one command on each line'));
+ $('vision').hidden=!connected;$('plan').hidden=!connected;label('plan','اقتراح ذكي','AI plan');
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
  $('attachment').hidden=mode!=='vision';$('mic').hidden=!connected||mode==='vision';
  label('filelabel','لقطة PNG حتى ٣ ميجابايت','PNG screenshot up to 3 MB');
@@ -295,6 +346,20 @@ function render(){
    enabled?tr('راجع الإجراء قبل الموافقة. يمكنك الإلغاء بزر Esc من هذه الصفحة.','Review before approving. Esc cancels while this page has focus.'):
    connected?tr('المعاينة فقط. يتطلب الميكروفون خادم Whisper محليًا.','Preview only. Voice needs a local Whisper server.'):
    tr('تجرّب هنا فهم الأوامر فقط. لا تصل هذه الصفحة إلى جهازك أو ميكروفونك.','This preview only interprets commands. It has no desktop or microphone access.');
+ if(batch){
+   label('hero','راجع الخطوات','Review a sequence');
+   label('subtitle','من أمر واحد إلى خمسة، كل أمر في سطر.','Enter up to five commands, one per line.');
+   label('submit','راجع','Review');
+   label('notice','تُفحص الخطوات محليًا. لا يُنفّذ أي أمر تلقائيًا.','All steps are checked locally. Nothing runs automatically.');
+   $('mic').hidden=true;$('examples').replaceChildren();
+   const samples=tr([['تصفّح وقراءة','افتح المتصفح\nكبّر الصفحة\nنزّل شوي'],['راجع الملفات','افتح الملفات\nافتح التنزيلات']],
+     [['Browse and read','Open browser\nZoom in\nScroll down a bit'],['Review files','Open files\nOpen downloads']]);
+   for(const [title,steps] of samples){
+    const btn=document.createElement('button');btn.textContent=title;
+    btn.onclick=()=>{$('batch').value=steps;$('form').requestSubmit();};
+    $('examples').append(btn);
+   }
+ }
  if(mode==='plan'){
    label('hero','خطّط لمهمة','Plan a task');
    label('subtitle','راجع كل خطوة واختر ما تريد تجربته.','Review each step and choose one to try.');
@@ -306,7 +371,7 @@ function render(){
  }
  label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
  label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
- label('foot','يبقى السجل في ذاكرة الصفحة ويُمسح عند إعادة تحميلها.','History stays in page memory and clears on reload.');
+ label('foot','غيل بايلوت 1.0.0 · يُمسح السجل عند إعادة تحميل الصفحة.','Ghayl Pilot 1.0.0 · History clears on reload.');
  label('cancel','إلغاء','Cancel');renderLog();draw();
 }
 function renderLog(){
@@ -327,7 +392,7 @@ function show(kind,summary,details='',warn=false){
 }
 function lock(value){
  busy=value;
- for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file'))b.disabled=value;
+ for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button'))b.disabled=value;
  $('cancel').hidden=!value;
 }
 function reset(){
@@ -338,6 +403,7 @@ function abort(){
  if(recorder)recorder.cancel();
  lock(false);
  if(connected)request('stop').catch(()=>{});
+ if(!connected)return show(tr('توقف','Stop'),tr('لا توجد خطوات قيد التنفيذ.','No actions running.'));
  show(tr('إلغاء','Cancel'),tr('أُلغي الطلب. لا يمكن التراجع عن أمر وصل إلى النظام.','Cancelled. Already dispatched actions cannot be undone.'));
 }
 async function verify(plan,text){
@@ -364,6 +430,21 @@ function error(){
 $('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
  const text=$('command').value;
+ if(mode==='sequence'){
+   const group=previewSequence($('batch').value);
+   $('steps').replaceChildren();$('steps').hidden=true;
+   if(group.status!=='ready'){
+     const messages={
+       'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
+       'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
+       'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
+       'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
+     };
+     return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
+   }
+   displaySteps(group.steps.map(s=>s.text));
+   return show(tr('معاينة محلية','Local preview'),tr('اختر خطوة لمراجعتها.','Choose a step to review.'),tr('يمكنك الرجوع إلى الخطوات لتعديلها.','Return to Steps to edit the list.'));
+ }
  if(mode==='vision')return askImage(text);
  if(mode==='plan')return askPlan(text);
  const plan=planCommand(text);
@@ -377,14 +458,7 @@ $('form').onsubmit=async e=>{
    $('run').hidden=false;label('run','مراجعة التنفيذ','Review action');$('run').onclick=()=>verify(plan,text);
  }
 };
-async function askPlan(text){
- const id=++serial;lock(true);active=new AbortController();
- $('steps').replaceChildren();$('steps').hidden=true;
- show('Ollama',tr('جارٍ إعداد الخطوات…','Planning…'));
- try{
-   const {steps}=await request('plan',{text,lang},active.signal);
-   if(id!==serial)return;
-   if(!Array.isArray(steps)||!steps.length||steps.length>5||steps.some(s=>!planCommand(s).canExecute))throw Error();
+function displaySteps(steps){
    for(const [i,step] of steps.entries()){
     const btn=document.createElement('button');
     btn.textContent=(i+1)+' · '+planCommand(step).summary[lang];
@@ -396,6 +470,16 @@ async function askPlan(text){
     $('steps').append(btn);
    }
    $('steps').hidden=false;
+}
+async function askPlan(text){
+ const id=++serial;lock(true);active=new AbortController();
+ $('steps').replaceChildren();$('steps').hidden=true;
+ show('Ollama',tr('جارٍ إعداد الخطوات…','Planning…'));
+ try{
+   const {steps}=await request('plan',{text,lang},active.signal);
+   if(id!==serial)return;
+   if(!Array.isArray(steps)||!steps.length||steps.length>5||steps.some(s=>!planCommand(s).canExecute))throw Error();
+   displaySteps(steps);
    show('Ollama',tr('اختر خطوة لمعاينتها.','Select one step to preview.'));
  }catch{if(id===serial)show('Ollama',tr('تعذّر إعداد خطوات مدعومة. تحقق من نموذج التخطيط المحلي.','No supported plan available. Check your local model.'),'',true);}
  finally{if(id===serial)lock(false);}
@@ -462,7 +546,8 @@ $('mic').onclick=async()=>{
 $('clear').onclick=()=>{logs=[];renderLog();};
 $('lang').onclick=()=>{lang=tr('en','ar');$('steps').hidden=true;reset();render();};
 $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
-$('command').oninput=reset;$('file').onchange=reset;
+$('batch').oninput=()=>{reset();$('steps').hidden=true;};
+$('command').oninput=()=>{reset();$('steps').hidden=true;};$('file').onchange=reset;
 $('cancel').onclick=abort;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else reset();}});
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);

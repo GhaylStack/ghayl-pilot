@@ -12,7 +12,11 @@ Start with [local setup](../../START-HERE.md). The offline HTML file and the pub
 | type Hello | Preview only |
 | stop, help | No desktop input |
 
-## Opt-in control
+## Review steps locally
+
+Choose **Steps**, enter one command per line and select **Review**. Up to five open, tab, scroll or zoom commands can be checked together. The whole list is rejected if any command fails. Select a step to preview it. There is no batch execution. The optional AI plan uses a separate model.
+
+## Experimental opt-in control
 
 Use an ordinary account, a test window and non-sensitive data. Stop the preview process first. Run the following and open the new private URL on the same computer. Its fragment contains a session token.
 
@@ -33,7 +37,7 @@ Alternatively run `node src/cli.mjs --execute "open calculator"` from an interac
 - **macOS** uses System Events, Automation and Accessibility permissions. Focus checks require a standard visible window. Wheel input is unavailable. Zoom shortcuts can depend on keyboard layout.
 - **Linux** input requires X11 and xdotool. Some clients ignore synthetic events. Folder launches use xdg-open. Applications vary by distribution. Wayland keyboard and wheel input are unavailable.
 
-## Optional model services
+## Optional experimental model services
 
 Pilot does not download models or audio engines. Use trusted local services and check their own logging and network settings. Start the Ollama process with `OLLAMA_NO_CLOUD=1` and have local weights available before use.
 
@@ -45,7 +49,7 @@ Pilot does not download models or audio engines. Use trusted local services and 
 
 ## MCP
 
-Configure an stdio client with an absolute path. The server provides `pilot_capabilities` and `pilot_preview` with a single text argument. It has no execution, screen, or microphone tool. Do not submit secrets to an external client.
+Configure an stdio client with an absolute path. The server provides `pilot_capabilities`, `pilot_preview` for a single command and `pilot_plan` for up to five newline-separated commands in the `text` field. It has no execution, screen, or microphone tool. Do not submit secrets to an external client.
 
 ~~~toml
 [mcp_servers.ghayl_pilot]

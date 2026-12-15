@@ -11,7 +11,7 @@ node src/server.mjs
 
 | Boundary | Files | Invariant |
 |---|---|---|
-| Intent | src/commands.mjs, src/core.mjs | Single validated intent. No shell interpolation |
+| Intent | src/commands.mjs, src/core.mjs, src/sequence.mjs | One validated intent at a time. Sequences preview up to five. No shell interpolation |
 | Approval | src/control.mjs, src/server.mjs | One ticket, one action, optional target captured on the server |
 | Dispatch | src/windows.mjs, src/windows.ps1, src/unix.mjs | Validate again before dispatch, no fallback to arbitrary input |
 | Models | src/local-ai.mjs | Fixed loopback endpoints, size and time limits, no model execution |

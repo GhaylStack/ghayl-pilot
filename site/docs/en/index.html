@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ghayl Pilot 1.0.0 · User guide</title>
+  <meta name="description" content="Preview desktop shortcuts, check up to five steps offline and configure Ghayl Pilot for local use or read-only MCP access.">
+  <link rel="alternate" hreflang="ar" href="../ar/index.html">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the guide</a>
+<header>
+  <nav class="wrap" aria-label="Product">
+    <a class="brand" href="../../index.en.html">Ghayl Pilot</a>
+    <a class="switch" lang="ar" dir="rtl" hreflang="ar" href="../ar/index.html">العربية</a>
+  </nav>
+</header>
+<main class="wrap">
+  <nav class="index" aria-label="On this page">
+    <strong>In this guide</strong>
+    <a href="#start">Start offline</a>
+    <a href="#commands">Command reference</a>
+    <a href="#steps">Review a sequence</a>
+    <a href="#local">Local setup</a>
+    <a href="#mcp">Read-only MCP</a>
+    <a href="#control">Desktop control</a>
+    <a href="#models">Voice, images and plans</a>
+    <a href="#help">Troubleshooting</a>
+  </nav>
+  <article>
+    <section id="start">
+      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release 1.0.0</a>
+      <h1>Ghayl Pilot user guide</h1>
+      <p class="intro">Learn a shortcut or check a sequence of desktop commands in Arabic or English. The offline app works without an account, a model or a local server.</p>
+      <div class="actions">
+        <a class="primary" href="../../demo.html?lang=en">Try in browser</a>
+        <a href="../../demo.html" download="Ghayl-Pilot.html">Save offline app</a>
+      </div>
+      <h3>Try your first shortcut</h3>
+      <ol>
+        <li>Open the browser app or the saved HTML file. Choose <strong>English</strong> if it opens in Arabic.</li>
+        <li>In <strong>Commands</strong>, enter <b>next tab</b> and select <strong>Preview</strong>. Pilot shows what it understood. Your current tab stays open.</li>
+        <li>Switch to <strong>Guide</strong>, enter the same phrase and select <strong>Explain</strong>. In a browser with multiple tabs, try <kbd>Ctrl</kbd> + <kbd>Tab</kbd> yourself.</li>
+      </ol>
+      <p>The page keeps up to eight recent summaries in memory. Choose <strong>Clear history</strong> or reload the page to remove them. The offline app has no access to your desktop or microphone.</p>
+    </section>
+    <section id="commands">
+      <h2>Command reference</h2>
+      <p>Enter one command at a time, up to 512 characters. You can use either language with either interface.</p>
+      <dl>
+        <dt>open browser<br>open calculator</dt>
+        <dd>Preview opening the browser or calculator. Desktop control uses Edge on Windows and Safari on macOS.</dd>
+        <dt>open files<br>open downloads</dt>
+        <dd>Preview the file manager or Downloads folder. Custom paths and web addresses are unsupported.</dd>
+        <dt>next tab<br>previous tab</dt>
+        <dd>Move between tabs in an app that supports these shortcuts.</dd>
+        <dt>zoom in<br>zoom out</dt>
+        <dd>Increase or decrease zoom by one step. The result depends on the active app.</dd>
+        <dt>scroll down 3<br>scroll up a bit</dt>
+        <dd>Use 1–10 wheel notches. The default is three. “A bit” or <bdi lang="ar">«شوي»</bdi> means one. Actual distance varies by system.</dd>
+        <dt>type Hello</dt>
+        <dd>Preview the text on this page. Pilot never types it into a different app. The text stays out of the history summary.</dd>
+        <dt>help<br>stop</dt>
+        <dd>Show guidance or cancel pending work in this session. These commands do not send keystrokes.</dd>
+      </dl>
+    </section>
+    <section id="steps">
+      <h2>Review a sequence offline</h2>
+      <p>Choose <strong>Steps</strong>, paste the lines below and select <strong>Review</strong>. Select a step to see its individual preview.</p>
+      <pre dir="ltr"><code>open browser
+zoom in
+scroll down 2</code></pre>
+      <p>Use one to five nonempty lines. Each line may open a supported target, switch tabs, zoom or scroll. You can mix languages. Typing, help and stop belong in <strong>Commands</strong>.</p>
+      <p class="note">If any line fails, Pilot rejects the whole list and points to the first problem. Correct it and review again. Reviewing the list never runs it.</p>
+    </section>
+    <section id="local">
+      <h2>Run a local session</h2>
+      <p><a download href="../../ghayl-pilot-1.0.0-source.zip">Download the source ZIP</a> and its <a download href="../../ghayl-pilot-1.0.0-source.zip.sha256">SHA-256 checksum</a>. Extract the archive and open a terminal in the folder containing <code>package.json</code>. Use Node.js 22.13 or later. No npm packages are required.</p>
+      <pre dir="ltr"><code>node --version
+node src/cli.mjs "open downloads"
+node src/server.mjs</code></pre>
+      <p>The first command checks your Node version. The second previews opening Downloads. The third starts a local session with desktop input disabled.</p>
+      <p>Open the full private link printed in your terminal on the same computer. Keep the link secret because it includes a session token. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in that terminal to stop the server.</p>
+    </section>
+    <section id="mcp">
+      <h2>Connect a read-only MCP client</h2>
+      <p>Configure the client to launch <code>node</code> over standard input and output. Replace the example path with the absolute path on your computer. This example uses TOML.</p>
+      <pre dir="ltr"><code>[mcp_servers.ghayl_pilot]
+command = "node"
+args = ["C:/Ghayl/ghayl-pilot/src/mcp.mjs"]</code></pre>
+      <dl>
+        <dt><code>pilot_capabilities</code></dt><dd>Use <code>{}</code> to list the supported commands, languages and limits.</dd>
+        <dt><code>pilot_preview</code></dt><dd>Check one command with <code>{"text":"next tab"}</code>.</dd>
+        <dt><code>pilot_plan</code></dt><dd>Check a local sequence with <code>{"text":"open browser\nzoom in"}</code>. The newline separates two steps. No model is needed.</dd>
+      </dl>
+      <p>All three tools return previews only. They cannot capture your screen, listen to your microphone or control the desktop. Keep private data out of requests to third-party clients.</p>
+    </section>
+    <section id="control">
+      <h2>Desktop control · Experimental</h2>
+      <p>Start with a test window and non-sensitive data. Stop the preview server, then run the command below as a regular user and open the new private link.</p>
+      <pre dir="ltr"><code>node src/server.mjs --control</code></pre>
+      <ol>
+        <li>Preview <b>open calculator</b> and choose <strong>Review action</strong>. Check the summary and select <strong>Allow once</strong> within 30 seconds. Pilot sends an app launch immediately after approval.</li>
+        <li>For a shortcut or scroll, select <strong>Review action</strong>, then focus the target window within four seconds. Hold focus until Pilot identifies it. Return to Pilot and approve only if the action is correct.</li>
+        <li>Switch back to the same target window within four seconds of approval. For scrolling, place the pointer over that window. Check the result in the app before trying another step.</li>
+      </ol>
+      <p class="note"><strong>Cancel</strong> or <kbd>Esc</kbd> works while Pilot has focus. There is no global stop key. A sent action cannot be recalled. A window check cannot detect tab changes within that window or prevent last-instant focus changes.</p>
+      <h3>System requirements</h3>
+      <ul>
+        <li><strong>Windows</strong> uses Windows PowerShell under your existing script policy. If the policy blocks it, stay in preview and ask your administrator.</li>
+        <li><strong>macOS</strong> uses Accessibility and Automation for keyboard input. Choose a standard visible window. Wheel scrolling is unavailable.</li>
+        <li><strong>Linux</strong> keyboard and wheel input require X11 and <code>xdotool</code>. Wayland input is unavailable. Opening folders requires <code>xdg-open</code>.</li>
+      </ul>
+    </section>
+    <section id="models">
+      <h2>Voice, images and plans · Experimental</h2>
+      <p>These features need a local Node session and separately installed services. Review the services’ own logging and network settings first. You can use them with desktop control disabled.</p>
+      <h3>Record a command</h3>
+      <p>Start a multilingual Whisper server accepting WAV uploads at <code>127.0.0.1:8178/v1/audio/transcriptions</code> and returning a JSON <code>text</code> field. Choose the interface language, select the microphone in <strong>Commands</strong> and stop with the square. Recording ends after 25 seconds. Correct the transcript before previewing it.</p>
+      <h3>Ask about a screenshot</h3>
+      <p>Start Ollama at <code>127.0.0.1:11434</code> with <code>OLLAMA_NO_CLOUD=1</code> and the local model <code>qwen2.5vl:3b</code>. To choose another installed vision model, set <code>GHAYL_VISION_MODEL</code> before starting Pilot.</p>
+      <p>In <strong>Image help</strong>, choose a redacted PNG up to 3 MiB, 8,192 pixels per edge and 16,777,216 total pixels. Ask where a control is. Pilot gives guidance only and never captures the desktop automatically.</p>
+      <h3>Suggest a plan</h3>
+      <p>Use the same Ollama service with <code>qwen2.5:3b</code> or set <code>GHAYL_PLANNER_MODEL</code> to another installed model. In <strong>Plan</strong>, try “Open the browser and zoom in”. Check each of the one to five suggestions separately. Models can misread your intent. For exact commands, use <a href="#steps">Steps</a> offline.</p>
+    </section>
+    <section id="help">
+      <h2>Troubleshooting</h2>
+      <details><summary>Why did my list fail?</summary><p>Check the line number. Remove blank lines, unsupported commands and extra lines beyond the fifth. Try replacing a complex sentence with a single command per line.</p></details>
+      <details><summary>Why is there no approval button?</summary><p>The browser app and default server offer previews. Use a local session with <code>--control</code> and a supported action in Commands. Text entry remains preview only.</p></details>
+      <details><summary>Why did the shortcut miss its target?</summary><p>Check which window and tab have focus. If the target changed or approval expired, start a new review. Some apps ignore synthetic input. Inspect the result before retrying.</p></details>
+      <details><summary>How do I report a problem?</summary><p>Share your OS, version and a reproducible example using sample data in <a href="https://github.com/GhaylStack/ghayl-pilot/issues">GitHub Issues</a>. Keep security reports private. Omit private links, recordings and screenshots.</p></details>
+    </section>
+  </article>
+</main>
+<footer class="wrap">
+  <a href="../../index.en.html">Ghayl Pilot home</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release 1.0.0</a>
+  <a href="#start">Back to top ↑</a>
+</footer>
+</body>
+</html>

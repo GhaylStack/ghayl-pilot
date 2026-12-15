@@ -1,4 +1,5 @@
 import {planCommand} from './core.mjs';
+import {previewSequence} from './sequence.mjs';
 const $=id=>document.getElementById(id);
 const token=location.protocol==='http:' && location.hostname==='127.0.0.1'?location.hash.slice(1):'';
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',mode='preview',enabled=false,connected=false,platform='',logs=[],busy=false,serial=0,recorder=null,active=null;
@@ -30,11 +31,17 @@ function render(){
  document.documentElement.lang=lang;document.documentElement.dir=tr('rtl','ltr');
  label('lang','English','العربية');
  $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
- label('state',enabled?'التحكم متاح بموافقتك':connected?'جلسة محلية':'تجربة محلية',enabled?'Control with approval':connected?'Local session':'Offline preview');
+ label('state',enabled?'تحكّم تجريبي بموافقتك':connected?'جلسة محلية':'معاينة الأوامر محليًا',enabled?'Experimental control':connected?'Local session':'Offline command preview');
  label('hero',mode==='vision'?'اسأل عن صورة':mode==='guide'?'كيف أنفّذ الأمر؟':'ما الذي تريد تنفيذه؟',mode==='vision'?'Ask about an image':mode==='guide'?'How do I do this?':'What would you like to do?');
  label('subtitle',mode==='vision'?'اختر لقطة شاشة للحصول على إرشادات.':'جرّب أمرًا بالعربية أو الإنجليزية.',mode==='vision'?'Select a screenshot for guidance.':'Try a command in Arabic or English.');
  label('preview','الأوامر','Commands');label('guide','الإرشاد','Guide');label('vision','تحليل صورة','Image help');
- $('vision').hidden=!connected;$('plan').hidden=!connected;label('plan','تخطيط','Plan');
+ const batch=mode==='sequence';
+ label('sequence','خطوات','Steps');
+ $('batch').hidden=!batch;$('batch').required=batch;
+ $('command').hidden=batch;$('command').required=!batch;
+ $('batch').placeholder=tr('افتح المتصفح\nكبّر الصفحة\nنزّل شوي','Open browser\nZoom in\nScroll down a bit');
+ $('batch').setAttribute('aria-label',tr('اكتب أمرًا واحدًا في كل سطر','Enter one command on each line'));
+ $('vision').hidden=!connected;$('plan').hidden=!connected;label('plan','اقتراح ذكي','AI plan');
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
  $('attachment').hidden=mode!=='vision';$('mic').hidden=!connected||mode==='vision';
  label('filelabel','لقطة PNG حتى ٣ ميجابايت','PNG screenshot up to 3 MB');
@@ -56,6 +63,20 @@ function render(){
    enabled?tr('راجع الإجراء قبل الموافقة. يمكنك الإلغاء بزر Esc من هذه الصفحة.','Review before approving. Esc cancels while this page has focus.'):
    connected?tr('المعاينة فقط. يتطلب الميكروفون خادم Whisper محليًا.','Preview only. Voice needs a local Whisper server.'):
    tr('تجرّب هنا فهم الأوامر فقط. لا تصل هذه الصفحة إلى جهازك أو ميكروفونك.','This preview only interprets commands. It has no desktop or microphone access.');
+ if(batch){
+   label('hero','راجع الخطوات','Review a sequence');
+   label('subtitle','من أمر واحد إلى خمسة، كل أمر في سطر.','Enter up to five commands, one per line.');
+   label('submit','راجع','Review');
+   label('notice','تُفحص الخطوات محليًا. لا يُنفّذ أي أمر تلقائيًا.','All steps are checked locally. Nothing runs automatically.');
+   $('mic').hidden=true;$('examples').replaceChildren();
+   const samples=tr([['تصفّح وقراءة','افتح المتصفح\nكبّر الصفحة\nنزّل شوي'],['راجع الملفات','افتح الملفات\nافتح التنزيلات']],
+     [['Browse and read','Open browser\nZoom in\nScroll down a bit'],['Review files','Open files\nOpen downloads']]);
+   for(const [title,steps] of samples){
+    const btn=document.createElement('button');btn.textContent=title;
+    btn.onclick=()=>{$('batch').value=steps;$('form').requestSubmit();};
+    $('examples').append(btn);
+   }
+ }
  if(mode==='plan'){
    label('hero','خطّط لمهمة','Plan a task');
    label('subtitle','راجع كل خطوة واختر ما تريد تجربته.','Review each step and choose one to try.');
@@ -67,7 +88,7 @@ function render(){
  }
  label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
  label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
- label('foot','يبقى السجل في ذاكرة الصفحة ويُمسح عند إعادة تحميلها.','History stays in page memory and clears on reload.');
+ label('foot','غيل بايلوت 1.0.0 · يُمسح السجل عند إعادة تحميل الصفحة.','Ghayl Pilot 1.0.0 · History clears on reload.');
  label('cancel','إلغاء','Cancel');renderLog();draw();
 }
 function renderLog(){
@@ -88,7 +109,7 @@ function show(kind,summary,details='',warn=false){
 }
 function lock(value){
  busy=value;
- for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file'))b.disabled=value;
+ for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button'))b.disabled=value;
  $('cancel').hidden=!value;
 }
 function reset(){
@@ -99,6 +120,7 @@ function abort(){
  if(recorder)recorder.cancel();
  lock(false);
  if(connected)request('stop').catch(()=>{});
+ if(!connected)return show(tr('توقف','Stop'),tr('لا توجد خطوات قيد التنفيذ.','No actions running.'));
  show(tr('إلغاء','Cancel'),tr('أُلغي الطلب. لا يمكن التراجع عن أمر وصل إلى النظام.','Cancelled. Already dispatched actions cannot be undone.'));
 }
 async function verify(plan,text){
@@ -125,6 +147,21 @@ function error(){
 $('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
  const text=$('command').value;
+ if(mode==='sequence'){
+   const group=previewSequence($('batch').value);
+   $('steps').replaceChildren();$('steps').hidden=true;
+   if(group.status!=='ready'){
+     const messages={
+       'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
+       'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
+       'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
+       'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
+     };
+     return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
+   }
+   displaySteps(group.steps.map(s=>s.text));
+   return show(tr('معاينة محلية','Local preview'),tr('اختر خطوة لمراجعتها.','Choose a step to review.'),tr('يمكنك الرجوع إلى الخطوات لتعديلها.','Return to Steps to edit the list.'));
+ }
  if(mode==='vision')return askImage(text);
  if(mode==='plan')return askPlan(text);
  const plan=planCommand(text);
@@ -138,14 +175,7 @@ $('form').onsubmit=async e=>{
    $('run').hidden=false;label('run','مراجعة التنفيذ','Review action');$('run').onclick=()=>verify(plan,text);
  }
 };
-async function askPlan(text){
- const id=++serial;lock(true);active=new AbortController();
- $('steps').replaceChildren();$('steps').hidden=true;
- show('Ollama',tr('جارٍ إعداد الخطوات…','Planning…'));
- try{
-   const {steps}=await request('plan',{text,lang},active.signal);
-   if(id!==serial)return;
-   if(!Array.isArray(steps)||!steps.length||steps.length>5||steps.some(s=>!planCommand(s).canExecute))throw Error();
+function displaySteps(steps){
    for(const [i,step] of steps.entries()){
     const btn=document.createElement('button');
     btn.textContent=(i+1)+' · '+planCommand(step).summary[lang];
@@ -157,6 +187,16 @@ async function askPlan(text){
     $('steps').append(btn);
    }
    $('steps').hidden=false;
+}
+async function askPlan(text){
+ const id=++serial;lock(true);active=new AbortController();
+ $('steps').replaceChildren();$('steps').hidden=true;
+ show('Ollama',tr('جارٍ إعداد الخطوات…','Planning…'));
+ try{
+   const {steps}=await request('plan',{text,lang},active.signal);
+   if(id!==serial)return;
+   if(!Array.isArray(steps)||!steps.length||steps.length>5||steps.some(s=>!planCommand(s).canExecute))throw Error();
+   displaySteps(steps);
    show('Ollama',tr('اختر خطوة لمعاينتها.','Select one step to preview.'));
  }catch{if(id===serial)show('Ollama',tr('تعذّر إعداد خطوات مدعومة. تحقق من نموذج التخطيط المحلي.','No supported plan available. Check your local model.'),'',true);}
  finally{if(id===serial)lock(false);}
@@ -223,7 +263,8 @@ $('mic').onclick=async()=>{
 $('clear').onclick=()=>{logs=[];renderLog();};
 $('lang').onclick=()=>{lang=tr('en','ar');$('steps').hidden=true;reset();render();};
 $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
-$('command').oninput=reset;$('file').onchange=reset;
+$('batch').oninput=()=>{reset();$('steps').hidden=true;};
+$('command').oninput=()=>{reset();$('steps').hidden=true;};$('file').onchange=reset;
 $('cancel').onclick=abort;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else reset();}});
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);

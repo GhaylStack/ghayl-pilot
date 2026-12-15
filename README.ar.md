@@ -1,13 +1,14 @@
 <h1 align="center">غيل بايلوت</h1>
+<p align="center"><a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">الإصدار الرسمي 1.0.0</a> · <a href="https://ghaylstack.github.io/ghayl-pilot/docs/ar/">دليل المستخدم</a> · <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/ghayl-pilot-1.0.0-source.zip.sha256">SHA-256</a></p>
 <p align="center"><strong>أوامر سطح المكتب بالعربية والإنجليزية</strong><br>
 عاين الأمر، تعلّم اختصاره، أو وافق على تنفيذ خطوة واحدة على جهازك.</p>
 <p align="center">
-<a href="README.md">English</a> · <a href="https://ghaylstack.github.io/ghayl-pilot/">صفحة المنتج</a> · <a href="https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=ar">جرّب في المتصفح</a> · <a href="https://github.com/GhaylStack/ghayl-pilot/releases">الإصدارات</a> · <a href="https://github.com/GhaylStack/ghayl-pilot/archive/refs/heads/main.zip">تنزيل المصدر</a>
+<a href="README.md">English</a> · <a href="https://ghaylstack.github.io/ghayl-pilot/">صفحة المنتج</a> · <a href="https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=ar">جرّب في المتصفح</a> · <a href="https://github.com/GhaylStack/ghayl-pilot/releases">الإصدارات</a> · <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/ghayl-pilot-1.0.0-source.zip">تنزيل المصدر</a>
 </p>
 
 ## ابدأ خلال دقيقة
 
-نزّل المشروع وفك الضغط، ثم افتح ملف `Ghayl-Pilot-Preview.html` لمعاينة الأوامر دون تثبيت. لتشغيل الجلسة المحلية استخدم Node.js 24 أو إصدارًا متوافقًا بدءًا من 22.13. لا تحتاج إلى حساب أو تثبيت حزم npm لتشغيل الأوامر الأساسية.
+نزّل تطبيق [Ghayl-Pilot.html](https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html) وافتحه في المتصفح لمعاينة الأوامر دون تثبيت. لتشغيل الجلسة المحلية استخدم Node.js 24 أو إصدارًا متوافقًا بدءًا من 22.13. لا تحتاج إلى حساب أو تثبيت حزم npm لتشغيل الأوامر الأساسية.
 
 ~~~sh
 node src/cli.mjs "افتح التنزيلات"
@@ -24,13 +25,23 @@ node src/server.mjs
 | صغّر الصفحة | تقليل التكبير |
 | اكتب مرحبًا | معاينة النص دون إدخاله في أي تطبيق |
 
-## النسخة التجريبية 0.1.0
+## راجع مجموعة أوامر دون اتصال
+
+اختر «خطوات» واكتب أمرًا في كل سطر، حتى خمسة أوامر. اضغط «راجع» ثم اختر الخطوة المطلوبة. إذا تعذّر فهم أحد الأسطر يرفض التطبيق المجموعة ويشير إلى السطر المعني. لا تتطلب الميزة نموذجًا.
+
+~~~text
+افتح المتصفح
+كبّر الصفحة
+نزّل شوي
+~~~
+
+## الإصدار الرسمي 1.0.0
 
 - تحليل محلي للأوامر، وإرشاد باللغتين، ونص صوتي قابل للمراجعة، وأسئلة عن صورة مختارة، واقتراح ما يصل إلى خمس خطوات تُراجع منفردة.
 - الصوت والرؤية والتخطيط تتطلب خدمات محلية منفصلة ونماذج متوافقة. لا يوجد بث دائم للشاشة.
 - خادم MCP لمعاينة الأوامر فقط، دون صلاحية الوصول لسطح المكتب أو إرسال المدخلات.
 - محوّلات تجريبية لويندوز وماك ولينكس. يُعاد فحص النافذة لتقليل أخطاء التركيز. تحقّق من النتيجة بنفسك. التمرير على ماك والإدخال في Wayland غير متاحين.
 
-الإصدار متاح كمصدر للمطورين. لا يشمل مثبّتًا موقّعًا أو إيقافًا عامًا من أي نافذة أو تحكمًا ذاتيًا في الخلفية. تجربة المتصفح العامة لا تتحكم بجهازك.
+تشمل النسخة المستقرة التطبيق المستقل والأوامر النصية والإرشاد ومراجعة الخطوات وأدوات MCP للقراءة. تبقى ميزات التحكم بالجهاز والصوت والنماذج المحلية تجريبية واختيارية. لا يشمل مثبّتًا موقّعًا أو إيقافًا عامًا من أي نافذة أو تحكمًا ذاتيًا في الخلفية. تجربة المتصفح العامة لا تتحكم بجهازك.
 
 [ابدأ هنا](START-HERE.md) · [دليل التشغيل](docs/ar/GUIDE.md) · [الخطة](docs/ar/PLAN.md) · [التطوير](DEVELOPMENT.md) · [فحوص الإصدار](RELEASE-CHECKLIST.md) · [الأمان](SECURITY.md)

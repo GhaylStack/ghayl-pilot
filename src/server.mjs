@@ -6,7 +6,7 @@ import {makeControl} from './control.mjs';
 import {transcribeWav,inspectImage,suggestSteps} from './local-ai.mjs';
 
 const assets=new Map([['/','web/index.html'],['/style.css','web/style.css'],['/ui.mjs','web/ui.mjs'],
-  ['/core.mjs','src/core.mjs'],['/commands.mjs','src/commands.mjs']]);
+  ['/sequence.mjs','src/sequence.mjs'],['/core.mjs','src/core.mjs'],['/commands.mjs','src/commands.mjs']]);
 async function parseBody(req,max) {
   const chunks=[]; let length=0;
   for await(const chunk of req){
@@ -43,7 +43,7 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,plan
          req.headers['content-type']!=='application/json')return json(403,{error:'access'});
       const route=req.url.slice(5);
       const data=await parseBody(req,route==='vision'?4200000:route==='voice'?1300000:4096);
-      if(route==='status')return json(200,{enabled,platform:process.platform});
+      if(route==='status')return json(200,{enabled,platform:process.platform,version:'1.0.0'});
       if(route==='stop'){control.stop();modelRequest?.abort();return json(200,{stopped:true});}
       if(route==='prepare'||route==='confirm'){
         const onClose=()=>{if(!res.writableEnded)control.stop();};
