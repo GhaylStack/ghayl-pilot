@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Ghayl Pilot 1.0.0 · User guide</title>
+  <title>Ghayl Pilot 1.1.0 · User guide</title>
   <meta name="description" content="Preview desktop shortcuts, check up to five steps offline and configure Ghayl Pilot for local use or read-only MCP access.">
   <link rel="alternate" hreflang="ar" href="../ar/index.html">
   <link rel="stylesheet" href="../guide.css">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 </head>
 <body>
 <a class="skip" href="#start">Skip to the guide</a>
 <header>
   <nav class="wrap" aria-label="Product">
-    <a class="brand" href="../../index.en.html">Ghayl Pilot</a>
+    <a class="brand" href="../../index.en.html"><img src="../../mark.svg" width="34" height="34" alt="">Ghayl Pilot</a>
     <a class="switch" lang="ar" dir="rtl" hreflang="ar" href="../ar/index.html">العربية</a>
   </nav>
 </header>
@@ -25,6 +25,7 @@
     <a href="#commands">Command reference</a>
     <a href="#steps">Review a sequence</a>
     <a href="#local">Local setup</a>
+    <a href="#dashboard">GhaylStack Dashboard</a>
     <a href="#mcp">Read-only MCP</a>
     <a href="#control">Desktop control</a>
     <a href="#models">Voice, images and plans</a>
@@ -32,12 +33,12 @@
   </nav>
   <article>
     <section id="start">
-      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release 1.0.0</a>
+      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release 1.1.0</a>
       <h1>Ghayl Pilot user guide</h1>
       <p class="intro">Learn a shortcut or check a sequence of desktop commands in Arabic or English. The offline app works without an account, a model or a local server.</p>
       <div class="actions">
         <a class="primary" href="../../demo.html?lang=en">Try in browser</a>
-        <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Save offline app</a>
+        <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Save offline app</a>
       </div>
       <h3>Try your first shortcut</h3>
       <ol>
@@ -78,12 +79,22 @@ scroll down 2</code></pre>
     </section>
     <section id="local">
       <h2>Run a local session</h2>
-      <p><a download href="../../ghayl-pilot-1.0.0-source.zip">Download the source ZIP</a> and its <a download href="../../ghayl-pilot-1.0.0-source.zip.sha256">SHA-256 checksum</a>. Extract the archive and open a terminal in the folder containing <code>package.json</code>. Use Node.js 22.13 or later. No npm packages are required.</p>
+      <p><a download href="../../ghayl-pilot-1.1.0-source.zip">Download the source ZIP</a> and its <a download href="../../ghayl-pilot-1.1.0-source.zip.sha256">SHA-256 checksum</a>. Extract the archive and open a terminal in the folder containing <code>package.json</code>. Use Node.js 22.13 or later. No npm packages are required.</p>
       <pre dir="ltr"><code>node --version
 node src/cli.mjs "open downloads"
 node src/server.mjs</code></pre>
       <p>The first command checks your Node version. The second previews opening Downloads. The third starts a local session with desktop input disabled.</p>
       <p>Open the full private link printed in your terminal on the same computer. Keep the link secret because it includes a session token. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in that terminal to stop the server.</p>
+    </section>
+    <section id="dashboard">
+      <h2>GhaylStack Dashboard</h2>
+      <p>Sign in and select <strong>Ghayl Pilot</strong> in the sidebar, or open <code>/pilot</code>. Your account needs <code>Permissions.Dashboard.View</code>. The page uses your organization’s language, branding and theme.</p>
+      <p>Enter one to five supported commands, one per line, using the <a href="#steps">sequence example</a>. The browser checks the list locally. It never sends your command text to a server or executes the steps.</p>
+      <h3>Install the dashboard page from source</h3>
+      <p>Check out GhaylStack at <code>v1.1.0</code> in a folder named <code>ghaylstack</code>. Extract the <a download href="../../ghayl-pilot-1.1.0-source.zip">Pilot 1.1.0 source ZIP</a> beside that folder. In the extracted Pilot folder, run the check first. If it succeeds, run the second command to install the integration.</p>
+      <pre dir="ltr"><code>node stack/install.mjs ../ghaylstack --check
+node stack/install.mjs ../ghaylstack</code></pre>
+      <p>Launch GhaylStack as usual and open <code>/pilot</code> with an authorized account. See the <a href="https://github.com/GhaylStack/ghayl-pilot/blob/v1.1.0/stack/README.md">integration guide</a> for details.</p>
     </section>
     <section id="mcp">
       <h2>Connect a read-only MCP client</h2>
@@ -137,7 +148,7 @@ args = ["C:/Ghayl/ghayl-pilot/src/mcp.mjs"]</code></pre>
 </main>
 <footer class="wrap">
   <a href="../../index.en.html">Ghayl Pilot home</a>
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">Release 1.0.0</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release 1.1.0</a>
   <a href="#start">Back to top ↑</a>
 </footer>
 </body>
