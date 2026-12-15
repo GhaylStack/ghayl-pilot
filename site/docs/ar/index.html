@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>غيل بايلوت 1.0.0 · دليل الاستخدام</title>
+  <title>غيل بايلوت 1.1.0 · دليل الاستخدام</title>
   <meta name="description" content="تعلّم اختصارات الحاسوب وراجع خمس خطوات دون اتصال، ثم اضبط غيل بايلوت للتشغيل المحلي أو ربط الوكلاء للقراءة فقط.">
   <link rel="alternate" hreflang="en" href="../en/index.html">
   <link rel="stylesheet" href="../guide.css">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 </head>
 <body>
 <a class="skip" href="#start">انتقل إلى الدليل</a>
 <header>
   <nav class="wrap" aria-label="المنتج">
-    <a class="brand" href="../../index.html">غيل بايلوت</a>
+    <a class="brand" href="../../index.html"><img src="../../mark.svg" width="34" height="34" alt="">غيل بايلوت</a>
     <a class="switch" lang="en" dir="ltr" hreflang="en" href="../en/index.html">English</a>
   </nav>
 </header>
@@ -25,6 +25,7 @@
     <a href="#commands">مرجع الأوامر</a>
     <a href="#steps">مراجعة الخطوات</a>
     <a href="#local">التشغيل المحلي</a>
+    <a href="#dashboard">لوحة تحكم غيل ستاك</a>
     <a href="#mcp">ربط الوكلاء عبر MCP</a>
     <a href="#control">التحكم بسطح المكتب</a>
     <a href="#models">الصوت والصور والتخطيط</a>
@@ -32,12 +33,12 @@
   </nav>
   <article>
     <section id="start">
-      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">الإصدار <bdi>1.0.0</bdi></a>
+      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">الإصدار <bdi>1.1.0</bdi></a>
       <h1>دليل استخدام غيل بايلوت</h1>
       <p class="intro">تعلّم اختصارًا أو راجع مجموعة أوامر بالعربية والإنجليزية. يعمل التطبيق المحفوظ على جهازك دون اتصال أو حساب أو نموذج ذكاء اصطناعي.</p>
       <div class="actions">
         <a class="primary" href="../../demo.html?lang=ar">جرّب في المتصفح</a>
-        <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.0.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">نزّل التطبيق للاستخدام دون اتصال</a>
+        <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">نزّل التطبيق للاستخدام دون اتصال</a>
       </div>
       <h3>جرّب أول اختصار</h3>
       <ol>
@@ -78,12 +79,22 @@
     </section>
     <section id="local">
       <h2>تشغيل جلسة محلية</h2>
-      <p>نزّل <a download href="../../ghayl-pilot-1.0.0-source.zip">ملف المصدر المضغوط</a> و<a download href="../../ghayl-pilot-1.0.0-source.zip.sha256">بصمة التحقق <bdi>SHA-256</bdi></a>. فك الضغط وافتح الطرفية في المجلد الذي يحتوي على <code>package.json</code>. تحتاج إلى <bdi>Node.js 22.13</bdi> أو أحدث، ولا تحتاج إلى تثبيت حزم <bdi>npm</bdi>.</p>
+      <p>نزّل <a download href="../../ghayl-pilot-1.1.0-source.zip">ملف المصدر المضغوط</a> و<a download href="../../ghayl-pilot-1.1.0-source.zip.sha256">بصمة التحقق <bdi>SHA-256</bdi></a>. فك الضغط وافتح الطرفية في المجلد الذي يحتوي على <code>package.json</code>. تحتاج إلى <bdi>Node.js 22.13</bdi> أو أحدث، ولا تحتاج إلى تثبيت حزم <bdi>npm</bdi>.</p>
       <pre dir="ltr"><code>node --version
 node src/cli.mjs "افتح التنزيلات"
 node src/server.mjs</code></pre>
       <p>يعرض الأمر الأول إصدار <bdi>Node.js</bdi> لديك. يعاين الثاني طلب فتح التنزيلات. يبدأ الثالث جلسة محلية مع تعطيل التحكم بسطح المكتب.</p>
       <p>افتح الرابط الخاص الذي تطبعه الطرفية كاملًا على الجهاز نفسه. احتفظ به لنفسك لأنه يتضمّن مفتاح الجلسة. لإيقاف الخادم، اضغط <bdi dir="ltr"><kbd>Ctrl</kbd> + <kbd>C</kbd></bdi> في الطرفية التي شغّلته منها.</p>
+    </section>
+    <section id="dashboard">
+      <h2>لوحة تحكم غيل ستاك</h2>
+      <p>سجّل الدخول واختر <strong>غيل بايلوت</strong> من القائمة الجانبية، أو افتح <code>/pilot</code>. يحتاج حسابك إلى صلاحية <code>Permissions.Dashboard.View</code>. تتبع الصفحة لغة مؤسستك وهويتها البصرية وإعدادات المظهر.</p>
+      <p>اكتب من أمر واحد إلى خمسة أوامر مدعومة، كل أمر في سطر، كما في <a href="#steps">مثال الخطوات</a>. يراجع المتصفح القائمة محليًا دون إرسال نص الأوامر إلى الخادم أو تنفيذ الخطوات.</p>
+      <h3>تثبيت صفحة بايلوت من المصدر</h3>
+      <p>جهّز مصدر <bdi>GhaylStack</bdi> عند الوسم <code>v1.1.0</code> في مجلد باسم <code>ghaylstack</code>. فك ضغط <a download href="../../ghayl-pilot-1.1.0-source.zip">مصدر بايلوت <bdi>1.1.0</bdi></a> في مجلد مجاور. افتح الطرفية داخل مجلد بايلوت المستخرج ونفّذ الأمر الأول للفحص. إذا نجح الفحص، نفّذ الأمر الثاني لتثبيت الصفحة.</p>
+      <pre dir="ltr"><code>node stack/install.mjs ../ghaylstack --check
+node stack/install.mjs ../ghaylstack</code></pre>
+      <p>شغّل غيل ستاك بالطريقة المعتادة وافتح <code>/pilot</code> بحساب يملك الصلاحية المطلوبة. راجع <a href="https://github.com/GhaylStack/ghayl-pilot/blob/v1.1.0/stack/README.md">دليل الدمج</a> للتفاصيل.</p>
     </section>
     <section id="mcp">
       <h2>ربط الوكلاء عبر MCP للقراءة فقط</h2>
@@ -137,7 +148,7 @@ args = ["C:/Ghayl/ghayl-pilot/src/mcp.mjs"]</code></pre>
 </main>
 <footer class="wrap">
   <a href="../../index.html">صفحة غيل بايلوت</a>
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.0.0">الإصدار <bdi>1.0.0</bdi></a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">الإصدار <bdi>1.1.0</bdi></a>
   <a href="#start">عودة إلى الأعلى ↑</a>
 </footer>
 </body>

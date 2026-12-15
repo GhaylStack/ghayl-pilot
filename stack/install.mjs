@@ -42,12 +42,12 @@ export function install(directory, check = false) {
     const entry = '\n          { path: "pilot", element: withSuspense(<PilotPage />) },';
     const anchor = '{ index: true, element: withSuspense(<OverviewPage />) },';
     if (!/element: <ProtectedRoute \/>[\s\S]*element: <AppShell \/>/.test(text.split(anchor)[0]) ||
-        (text.includes('path: "pilot"') && !text.includes(entry))) throw Error('Check protected /pilot route.');
+        (/\bpath\s*:\s*['"]\/?pilot\/?['"]/.test(text.replace(entry,'')))) throw Error('Check protected /pilot route.');
     return insert(insert(text,'const OverviewPage = lazyNamed(',lazy),anchor,entry,true);
   });
   plan('src/components/layout/nav-data.ts', text => {
     const row = '\n  { to: "/pilot", labelKey: "nav.pilot", icon: Compass, perm: "Permissions.Dashboard.View" },';
-    if (text.includes('to: "/pilot"') && !text.includes(row)) throw Error('Navigation conflict.');
+    if (/\bto\s*:\s*['"]\/pilot\/?['"]/.test(text.replace(row,''))) throw Error('Navigation conflict.');
     return insert(insert(text,'  CreditCard,','  Compass,\n'),'  { to: "/", labelKey: "nav.overview", icon: LayoutDashboard },',row,true);
   });
   for (const locale of ['ar-OM','en-US']) {
