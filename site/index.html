@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>غيل بايلوت · اختصارات الحاسوب بالعربية والإنجليزية</title>
+  <meta name="description" content="عاين أوامر الحاسوب، وتعلّم الاختصارات، وقرّر ما تودّ تنفيذه على جهازك. جرّب غيل بايلوت في المتصفّح.">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="pilot.css">
+  <noscript><style>.choices{display:none}small{padding-top:18px}</style></noscript>
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header><nav class="container" aria-label="القائمة الرئيسية">
+  <a class="logo" href="#main"><i aria-hidden="true"></i>غيل بايلوت</a>
+  <div class="links">
+    <a href="https://ghaylstack.github.io/products/ar/">المنتجات</a>
+    <a href="#case">التجربة</a>
+    <a href="#features">المزايا</a>
+    <a href="#start">التشغيل</a>
+    <a href="#docs">الدليل</a>
+    <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
+  </div>
+  <div class="tools">
+    <a id="language" lang="en" href="index.en.html">English</a>
+    <button id="theme" aria-label="المظهر الداكن" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
+<main id="main">
+  <section class="hero container">
+    <div class="pitch">
+      <div class="edition">غيل ستاك <span>·</span> نسخة تجريبية للمطوّرين <bdi>0.1.0</bdi></div>
+      <h1>اختصارات حاسوبك<br><em>بكلماتك أنت.</em></h1>
+      <p>اطلب الانتقال إلى التبويب التالي أو فتح التنزيلات بالعربية أو الإنجليزية. يعرض غيل بايلوت ما فهمه أولًا، وأنت تقرّر إن كنت تريد تنفيذه على جهازك.</p>
+      <div class="actions">
+        <a class="primary" href="demo.html?lang=ar">جرّب في المتصفّح <span aria-hidden="true">←</span></a>
+        <a class="download" download href="ghayl-pilot-0.1.0-source.zip"><i aria-hidden="true"></i>نزّل المصدر <bdi>ZIP</bdi></a>
+      </div>
+      <a class="more" download href="ghayl-pilot-0.1.0-source.zip.sha256">SHA-256</a> &nbsp; <a class="more" href="#start">التشغيل محليًا باستخدام <bdi>Node.js</bdi> <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="scenario" id="case" role="group" aria-labelledby="demoTitle" tabindex="-1">
+      <div class="art">
+        <canvas aria-hidden="true"></canvas>
+        <h2 id="demoTitle">جرّب أمرًا</h2>
+        <div class="example" aria-live="polite" aria-atomic="true">
+          <div class="outcome">الانتقال إلى التبويب التالي</div>
+          <p class="hint">في المتصفّح، اضغط <bdi dir="ltr"><kbd>Ctrl</kbd><kbd>Tab</kbd></bdi></p>
+        </div>
+      </div>
+      <div class="choices" role="group" aria-label="أوامر للتجربة">
+        <button aria-pressed="true" data-summary="الانتقال إلى التبويب التالي" data-hint="في المتصفّح، اضغط " data-keys="Ctrl,Tab">التبويب التالي</button>
+        <button aria-pressed="false" data-summary="تكبير عرض الصفحة" data-hint="في ويندوز ولينكس، اضغط " data-keys="Ctrl,+">كبّر الصفحة</button>
+        <button aria-pressed="false" data-summary="التمرير للأسفل خطوة واحدة" data-hint="ضع المؤشّر على الصفحة وحرّك عجلة الفأرة للأسفل خطوة واحدة.">نزّل شوي</button>
+      </div>
+      <small>يمكنك تجربة هذه الأمثلة من دون تغيير أي شيء على جهازك.</small>
+    </div>
+  </section>
+  <section class="features" id="features" aria-label="المزايا">
+    <div class="container columns">
+      <article><span class="symbol keyboard" aria-hidden="true"></span>
+        <h2>تعلّم الاختصار</h2><p>اختر «الإرشاد» لتعرف كيف تنفّذ الأمر بنفسك. جرّب «نزّل شوي» لتتعلّم طريقة التمرير مسافة قصيرة.</p>
+      </article>
+      <article><span class="symbol sound" aria-hidden="true"></span>
+        <h2>راجع ما قلته</h2><p>شغّل خادم <bdi>Whisper</bdi> محليًا وسجّل أمرًا صوتيًا قصيرًا. يمكنك تصحيح النص قبل معاينة الأمر.</p>
+      </article>
+      <article><span class="symbol focus" aria-hidden="true"></span>
+        <h2>اسأل عن صورة</h2><p>اختر صورة <bdi>PNG</bdi> واطلب إرشادات من نموذج رؤية محلي عبر <bdi>Ollama</bdi>. يكتفي بايلوت بعرض الإجابة.</p>
+      </article>
+    </div>
+  </section>
+  <section class="container setup" id="start">
+    <div>
+      <h2>شغّل بايلوت على جهازك</h2>
+      <p>ثبّت <bdi>Node.js 22.13</bdi> أو أحدث. <a download href="ghayl-pilot-0.1.0-source.zip">نزّل الشيفرة المصدرية</a> وفكّ الضغط، ثم افتح الطرفية في المجلد الذي يحتوي على <code>package.json</code>.</p>
+    </div>
+    <div>
+      <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="نُسخ" data-error="حدّد الأمر لنسخه" hidden>نسخ</button></div>
+      <p class="fine">افتح الرابط الخاص الذي يظهر في الطرفية واحتفظ به لنفسك. جرّب «افتح الحاسبة» في وضع المعاينة. لإيقاف الخادم اضغط <bdi>Ctrl+C</bdi> في الطرفية.</p>
+    </div>
+  </section>
+  <section class="container guide" id="docs">
+    <h2>دليل الاستخدام</h2>
+    <div>
+      <details><summary>ما الذي أستطيع تجربته في المتصفّح؟</summary>
+        <p>تفسّر <a href="demo.html?lang=ar">تجربة المتصفّح</a> الأوامر النصية المدعومة وتشرحها من دون الوصول إلى سطح المكتب أو الميكروفون. يمسح تحديث الصفحة سجل الجلسة.</p>
+      </details>
+      <details><summary>كيف أسمح بتنفيذ إجراء واحد؟</summary>
+        <p>أوقف الخادم المحلي ثم شغّله بالأمر <code>node src/server.mjs --control</code>. افتح الرابط الخاص الجديد وعاين أمرًا مدعومًا، ثم اختر «مراجعة التنفيذ». لفتح تطبيق اختر «السماح مرة واحدة» وسيُرسل الطلب فورًا.</p>
+        <p>للاختصارات والتمرير، انتقل إلى النافذة المطلوبة خلال أربع ثوانٍ وانتظر حتى يتعرّف عليها بايلوت. عُد إلى بايلوت واختر «السماح مرة واحدة»، ثم عُد إلى النافذة نفسها خلال أربع ثوانٍ. للتمرير، ضع المؤشّر فوقها. تحقّق من النتيجة على جهازك. تقتصر كتابة النصوص على المعاينة.</p>
+      </details>
+      <details><summary>ما متطلبات التحكّم بسطح المكتب؟</summary>
+        <p>يستخدم ويندوز <bdi>Windows PowerShell</bdi>. على ماك، اسمح بتسهيلات الاستخدام والأتمتة لتشغيل الاختصارات. التمرير بالعجلة غير متاح على ماك. يتطلّب إدخال لوحة المفاتيح والفأرة على لينكس جلسة <bdi>X11</bdi> وأداة <code>xdotool</code>. التحكّم تجريبي على الأنظمة الثلاثة.</p>
+      </details>
+      <details><summary>كيف أجهّز الصوت والصور وربط الوكلاء؟</summary>
+        <p>للصوت، شغّل خادم <bdi>Whisper</bdi> محليًا على المنفذ <bdi>8178</bdi> بالمسار <code>/v1/audio/transcriptions</code>. للصور، شغّل <bdi>Ollama</bdi> على المنفذ <bdi>11434</bdi> مع نموذج <code>qwen2.5vl:3b</code> أو حدّد نموذج رؤية مثبتًا في <code>GHAYL_VISION_MODEL</code>. لاقتراح خطة من خمس خطوات كحد أقصى، استخدم <code>qwen2.5:3b</code> أو حدّد <code>GHAYL_PLANNER_MODEL</code>. راجع كل خطوة على حدة. تُنزّل هذه النماذج بشكل منفصل.</p>
+        <p>لربط عميل <bdi>MCP</bdi>، اختر <code>node</code> كأمر تشغيل ومرّر إليه المسار الكامل لملف <code>src/mcp.mjs</code>. يدعم هذا الاتصال استعراض الأوامر ومعاينتها فقط.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <a class="logo" href="#main"><i aria-hidden="true"></i>غيل بايلوت</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
+  <a href="https://ghaylstack.github.io/products/ar/">كل منتجات غيل <span aria-hidden="true">↖</span></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ghayl Pilot · Desktop shortcuts in Arabic and English</title>
+  <meta name="description" content="Preview a desktop command, learn its shortcut and decide whether to run it on your computer. Try Ghayl Pilot in your browser.">
+  <link rel="alternate" hreflang="ar" href="index.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="pilot.css">
+  <noscript><style>.choices{display:none}small{padding-top:18px}</style></noscript>
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="container" aria-label="Main">
+  <a class="logo" href="#main"><i aria-hidden="true"></i>Ghayl Pilot</a>
+  <div class="links">
+    <a href="https://ghaylstack.github.io/products/en/">Products</a>
+    <a href="#case">Try it</a>
+    <a href="#features">Features</a>
+    <a href="#start">Setup</a>
+    <a href="#docs">Guide</a>
+    <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
+  </div>
+  <div class="tools">
+    <a id="language" lang="ar" href="index.html">العربية</a>
+    <button id="theme" aria-label="Dark theme" aria-pressed="false" hidden><i aria-hidden="true"></i></button>
+  </div>
+</nav></header>
+<main id="main">
+  <section class="hero container">
+    <div class="pitch">
+      <div class="edition">GhaylStack <span>·</span> Developer preview <bdi>0.1.0</bdi></div>
+      <h1>Desktop shortcuts<br><em>in your words.</em></h1>
+      <p>Ask for the next tab or open Downloads in Arabic or English. Pilot shows the action first. On your computer, you decide whether to run it.</p>
+      <div class="actions">
+        <a class="primary" href="demo.html?lang=en">Try in browser <span aria-hidden="true">→</span></a>
+        <a class="download" download href="ghayl-pilot-0.1.0-source.zip"><i aria-hidden="true"></i>Download source ZIP</a>
+      </div>
+      <a class="more" download href="ghayl-pilot-0.1.0-source.zip.sha256">SHA-256</a> &nbsp; <a class="more" href="#start">Run locally with Node.js <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="scenario" id="case" role="group" aria-labelledby="demoTitle" tabindex="-1">
+      <div class="art">
+        <canvas aria-hidden="true"></canvas>
+        <h2 id="demoTitle">Try a command</h2>
+        <div class="example" aria-live="polite" aria-atomic="true">
+          <div class="outcome">Switch to the next tab</div>
+          <p class="hint">In the browser, press <bdi dir="ltr"><kbd>Ctrl</kbd><kbd>Tab</kbd></bdi></p>
+        </div>
+      </div>
+      <div class="choices" role="group" aria-label="Sample commands">
+        <button aria-pressed="true" data-summary="Switch to the next tab" data-hint="In the browser, press " data-keys="Ctrl,Tab">Next tab</button>
+        <button aria-pressed="false" data-summary="Enlarge this page" data-hint="On Windows and Linux, press " data-keys="Ctrl,+">Zoom in</button>
+        <button aria-pressed="false" data-summary="Scroll down one step" data-hint="Point at the page and roll the mouse wheel down one notch.">Scroll down a bit</button>
+      </div>
+      <small>This example leaves your desktop untouched.</small>
+    </div>
+  </section>
+  <section class="features" id="features" aria-label="Features">
+    <div class="container columns">
+      <article><span class="symbol keyboard" aria-hidden="true"></span>
+        <h2>Learn the shortcut</h2><p>Switch to Guide to see how to do the task yourself. Try a phrase like <bdi lang="ar">«نزّل شوي»</bdi> for a short scroll.</p>
+      </article>
+      <article><span class="symbol sound" aria-hidden="true"></span>
+        <h2>Review what you said</h2><p>With a local Whisper server, record a short command and correct the transcript before you preview it.</p>
+      </article>
+      <article><span class="symbol focus" aria-hidden="true"></span>
+        <h2>Ask about an image</h2><p>Choose a PNG and ask a local Ollama vision model for directions. Pilot never acts on the answer.</p>
+      </article>
+    </div>
+  </section>
+  <section class="container setup" id="start">
+    <div>
+      <h2>Run it on your computer</h2>
+      <p>Install Node.js 22.13 or later. <a download href="ghayl-pilot-0.1.0-source.zip">Download the source</a>, extract it, then open a terminal in the folder containing <code>package.json</code>.</p>
+    </div>
+    <div>
+      <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="Copied" data-error="Select the command to copy" hidden>Copy</button></div>
+      <p class="fine">Open the private link printed in your terminal. Try “open calculator” in preview mode. Press <bdi>Ctrl+C</bdi> in the terminal to stop the server.</p>
+    </div>
+  </section>
+  <section class="container guide" id="docs">
+    <h2>Using Pilot</h2>
+    <div>
+      <details><summary>What works in the browser?</summary>
+        <p>The <a href="demo.html?lang=en">browser preview</a> understands supported text commands and explains them. It has no desktop or microphone access. Reloading clears the session history.</p>
+      </details>
+      <details><summary>How do I approve one action?</summary>
+        <p>Stop the local server, then start it with <code>node src/server.mjs --control</code>. Open the new private link. Preview a command and choose <strong>Review action</strong>. To launch an app, choose <strong>Allow once</strong>. The request is sent immediately.</p>
+        <p>For shortcuts and scrolling, switch to the target window within four seconds and wait for Pilot to identify it. Return to Pilot, choose <strong>Allow once</strong>, then switch back to the same window within four seconds. For scrolling, place your pointer over the window. Check the result yourself. Text entry is preview only.</p>
+      </details>
+      <details><summary>Which desktop controls can I try?</summary>
+        <p>Windows uses Windows PowerShell. On macOS, enable Accessibility and Automation for keyboard shortcuts. Wheel scrolling is unavailable there. Linux keyboard and mouse input requires X11 and <code>xdotool</code>. Desktop control is experimental on all three systems.</p>
+      </details>
+      <details><summary>What do voice, images and MCP need?</summary>
+        <p>Start a local Whisper server on port 8178 with <code>/v1/audio/transcriptions</code> for voice. For image questions, run Ollama on port 11434 with <code>qwen2.5vl:3b</code> or set <code>GHAYL_VISION_MODEL</code> to an installed vision model. For a plan of up to five steps, use <code>qwen2.5:3b</code> or set <code>GHAYL_PLANNER_MODEL</code>. Review each step separately. These models are separate downloads.</p>
+        <p>For an MCP client, use <code>node</code> with the full path of <code>src/mcp.mjs</code> as its argument. This connection can list commands and preview them only.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <a class="logo" href="#main"><i aria-hidden="true"></i>Ghayl Pilot</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot">GitHub</a>
+  <a href="https://ghaylstack.github.io/products/en/">All Ghayl products <span aria-hidden="true">↗</span></a>
+</footer>
+</body>
+</html>
