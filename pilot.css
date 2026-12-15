@@ -77,7 +77,9 @@ article h2 {font-size:1.29rem; margin:12px 0 6px}
 .symbol::before,.symbol::after {content:""; position:absolute}
 .keyboard::before {inset:2px 0; border:2px solid currentColor; border-radius:5px; background:radial-gradient(circle,currentColor 1.4px,transparent 1.6px) 0 1px/6px 6px; background-clip:content-box; padding:2px 0 8px}
 .keyboard::after {inset:20px 9px auto; height:2px; background:currentColor}
-.sound::before {height:28px; width:3px; left:14px; top:0; border-radius:9px; background:currentColor; box-shadow:-6px 5px 0 -0.3px currentColor,6px 4px 0 -0.3px currentColor,-12px 10px 0 -0.3px currentColor,12px 10px 0 -0.3px currentColor; clip-path:polygon(-500% 0,600% 0,600% 65%,400% 65%,400% 84%,200% 84%,200% 100%,-100% 100%,-100% 84%,-300% 84%,-300% 65%,-500% 65%)}
+.steps::before,.steps::after {top:4px; height:3px; width:4px; border-radius:2px; background:currentColor; box-shadow:0 9px currentColor,0 18px currentColor}
+.steps::before {inset-inline-start:1px}
+.steps::after {inset-inline-start:10px; width:22px}
 .focus::before {inset:0 2px; border:2px solid currentColor; border-radius:7px; mask:conic-gradient(from 45deg,#000 22deg,transparent 22deg 68deg,#000 68deg 112deg,transparent 112deg 158deg,#000 158deg 202deg,transparent 202deg 248deg,#000 248deg 292deg,transparent 292deg 338deg,#000 338deg)}
 .focus::after {inset:8px 10px; border:2px solid currentColor; border-radius:50%}
 .setup,.guide {padding-block:65px; align-items:start; border-bottom:1px solid var(--border)}
@@ -97,6 +99,11 @@ summary::after {content:"+"; position:absolute; inset-inline-end:4px; top:50%; t
 details[open] summary::after {content:"−"}
 details:first-child {margin-top:-14px}
 details p {margin-bottom:18px}
+.resources {display:flex; gap:0 22px; flex-wrap:wrap; align-items:center}
+.guide pre {background:var(--surface); color:var(--ink); border:1px solid var(--border); padding:12px 18px; border-radius:12px; white-space:pre-wrap}
+.guide pre code {font:inherit; font-family:ui-monospace,Consolas,monospace}
+.guide pre:lang(ar) code {font:inherit; direction:rtl}
+.guide pre:lang(ar) {font:inherit}
 footer .logo {font-size:1.11rem}
 footer .logo i {width:27px; height:27px}
 @media(max-width:1000px) {
