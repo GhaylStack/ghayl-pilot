@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ghayl Pilot</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:light;--bg:#f3f7fa;--paper:#fff;--ink:#0a2136;--muted:#506779;--line:#d8e3eb;--accent:#046862;--lite:#e3f6f1;--btn:#075e5b;--err:#a13139;--shell:#f6f9fc}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071420;--paper:#102336;--ink:#f3f7fb;--muted:#afc0d1;--line:#274156;--accent:#71e7d0;--lite:#103b40;--btn:#0e716b;--err:#ff9393;--shell:#0d1c2c}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.65 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;padding:8px 15px;min-height:40px;font-weight:600;font-size:14px;border:1px solid transparent;border-radius:11px}
+button:hover{background:var(--lite);color:var(--accent)}button:disabled{cursor:wait;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid #108cba;outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.top,.row,li,.logo,.tools,.mode,.actions{display:flex;align-items:center}.top,.row,li{justify-content:space-between}
+.top,main{width:min(900px,92%);margin:auto}.top{height:76px;direction:ltr}.logo{font-size:23px;letter-spacing:-.8px;font-weight:750;gap:5px}.logo strong{color:var(--accent);font-weight:550}.mark{display:inline-block;width:34px;height:34px;margin-right:6px;background:linear-gradient(140deg,#08caab,#006b70);clip-path:polygon(6% 9%,96% 39%,28% 50%,10% 92%,100% 41%,37% 79%)}
+.tools{gap:6px}.tools button{border-color:var(--line)}.circle{width:42px;height:42px;padding:0;font-size:22px}
+main{margin:34px auto 22px}#mast{position:relative;isolation:isolate;overflow:hidden;border-radius:24px 24px 0 0;background:linear-gradient(115deg,#063450,#071929 78%);color:#fff}
+#mast canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}html[dir=ltr] canvas{transform:scaleX(-1)}.intro{padding:32px 40px 40px;width:70%}.mode{gap:8px;font-size:14px;color:#97eddb;font-weight:550}
+.led{width:8px;height:8px;border-radius:50%;background:#4cede0;box-shadow:0 0 12px #3efad892}
+h1{font-size:clamp(28px,4.8vw,42px);line-height:1.35;letter-spacing:-.025em;margin:12px 0 6px}html[lang=ar] h1{letter-spacing:0}
+p{margin:0}.intro p{color:#c4dbe9;font-size:16px}
+.workspace{background:var(--paper);padding:24px 36px 32px;border:1px solid var(--line);border-top:none;border-radius:0 0 24px 24px;box-shadow:0 10px 28px #05203606}
+nav{display:flex;width:fit-content;gap:4px;margin-bottom:20px;border-bottom:1px solid var(--line)}nav button{color:var(--muted);border-radius:0;border-bottom:2px solid transparent;padding:8px 18px}
+nav button[aria-pressed=true]{border-color:transparent;border-bottom-color:var(--accent);color:var(--accent)}
+.inputline{display:flex;align-items:center;gap:8px;background:var(--shell);border:1px solid var(--line);padding:9px;border-radius:16px}
+.inputline:focus-within{box-shadow:0 0 0 3px #0fb59620;border-color:var(--accent)}
+#command{flex:1;width:20px;font-size:18px;border:0;background:none;outline:none;padding:8px 12px}#command::placeholder{color:var(--muted);opacity:.9}
+.primary{background:var(--btn);color:white;padding:10px 23px;min-height:46px}.primary:hover{background:#0b8076;color:white}
+#mic{color:var(--accent)}#mic svg{width:22px}#mic.active{background:#fee2e2;color:#b11e1e}#mic.active svg{display:none}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.examples button{font-size:14px;border-color:var(--line);font-weight:500;min-height:34px;padding:5px 13px;border-radius:22px}
+small,#empty,footer{color:var(--muted);font-size:14px}#notice{display:block}#attachment{display:grid;gap:8px;padding:0 0 18px}#file{max-width:100%}
+#result{margin-top:22px;background:var(--lite);padding:18px 22px;border-radius:14px;overflow-wrap:anywhere}#kind{color:var(--accent);font-size:13px;font-weight:700}#result.warn #kind{color:var(--err)}
+h2{font-size:18px;margin:0;font-weight:650}#summary{margin:3px 0}#details{white-space:pre-wrap}.actions{gap:10px}.actions:has(button:not([hidden])){margin-top:16px}
+#cancel{border-color:var(--line);background:var(--paper)}.session{padding:25px 12px 15px}
+#empty{padding:8px 0}ol{padding:0;margin:0}li{padding:12px 0;border-bottom:1px solid var(--line);gap:12px;font-size:15px}li small{margin-inline-start:auto}
+time{color:var(--muted);font:13px monospace}#clear{color:var(--accent)}footer{padding:14px 12px;border-top:1px solid var(--line)}
+@media(max-width:620px){main{margin-top:18px}.top{height:62px}.intro{padding:24px 20px;width:100%}.intro p{max-width:84%;font-size:14px}canvas{opacity:.32}.workspace{padding:18px 14px 22px}nav{width:100%;gap:0}nav button{padding:7px 10px;font-size:13px;flex:auto}.inputline{gap:3px;padding:5px}#command{font-size:16px;padding:8px 5px}.primary{padding:8px 12px}.examples{gap:6px}.examples button{font-size:13px;padding:4px 10px}.logo{font-size:20px}.tools button{font-size:13px;padding:7px 10px}.tools #theme{font-size:20px}.circle{width:36px;height:40px}.session{padding-inline:4px}li{gap:6px;font-size:14px}li small{font-size:12px}}
+nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);background:var(--lite)}
+@media(max-width:430px){nav button{padding:6px 8px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo" dir="ltr"><i class="mark"></i>Ghayl <strong>Pilot</strong></div>
+  <div class="tools"><button id="lang">English</button><button id="theme" class="circle" aria-label="المظهر">◐</button></div>
+</div></header>
+<main>
+ <section id="mast">
+   <canvas id="wave" aria-hidden="true"></canvas>
+   <div class="intro">
+    <div class="mode"><span class="led"></span><span id="state"></span></div>
+    <h1 id="hero"></h1><p id="subtitle"></p>
+   </div>
+ </section>
+ <section class="workspace">
+  <nav id="modes"><button id="preview" data-mode="preview" aria-pressed="true"></button><button id="guide" data-mode="guide" aria-pressed="false"></button><button id="vision" data-mode="vision" aria-pressed="false" hidden></button><button id="plan" data-mode="plan" aria-pressed="false" hidden></button></nav>
+  <form id="form" autocomplete="off">
+   <div id="attachment" hidden><label for="file" id="filelabel"></label><input id="file" type="file" accept="image/png"></div>
+   <div class="inputline">
+    <input dir="auto" id="command" maxlength="512" required spellcheck="false" autocomplete="off">
+    <button type="button" class="circle" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span id="rec" hidden>■</span></button>
+    <button class="primary" id="submit"></button>
+   </div>
+  </form>
+  <div class="examples" id="examples"></div>
+  <small id="notice"></small>
+  <div id="steps" class="examples" hidden></div>
+  <section id="result" role="status" aria-live="polite" hidden>
+   <div><span id="kind"></span><h2 id="summary"></h2><p id="details" dir="auto"></p></div>
+   <div class="actions"><button class="primary" id="run" hidden></button><button id="cancel" hidden></button></div>
+  </section>
+ </section>
+ <section class="session"><div class="row"><h2 id="history"></h2><button id="clear" hidden></button></div><ol id="list"></ol><p id="empty"></p></section>
+ <footer id="foot"></footer>
+</main>
+<script type="module">/** All matching happens locally. Dictated content retains its original spelling. */
+function normalize(value) {
+  return value.toLowerCase()
+    .replace(/[\u0640\u064B-\u065F\u0670]/gu, '')
+    .replace(/[أإآٱ]/gu, 'ا')
+    .replace(/[٠-٩۰-۹]/gu, digit => String(digit.charCodeAt(0) & 15))
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
+const commands = new Map();
+function register(action, phrases) {
+  for (const phrase of phrases) commands.set(normalize(phrase), action);
+}
+
+register({ type: 'stop' }, [
+  'stop', 'cancel', 'halt', 'توقف', 'وقف', 'أوقف', 'توقفي', 'إلغاء', 'الغ', 'بس', 'خلاص',
+  'قف', 'ألغ الأمر', 'أوقف التنفيذ', 'وقف الحين', 'بس وقف', 'خلاص وقف', 'وقف تو',
+]);
+register({ type: 'help' }, [
+  'help', 'show commands', 'list commands', 'مساعدة', 'مساعده', 'ساعدني', 'الأوامر', 'اعرض الأوامر', 'وش الأوامر',
+  'إيش الأوامر', 'ويش الأوامر', 'مو الأوامر', 'ورني الأوامر', 'اعرض قائمة الأوامر',
+]);
+
+for (const [target, english, arabic] of [
+  ['calculator', ['calculator'], ['الحاسبة', 'الحاسبه', 'حاسبة', 'الآلة الحاسبة', 'الآله الحاسبه']],
+  ['files', ['files', 'file manager', 'file explorer'], ['الملفات', 'مدير الملفات', 'مستكشف الملفات']],
+  ['downloads', ['downloads', 'downloads folder'], ['التنزيلات', 'التحميلات', 'مجلد التنزيلات', 'مجلد التحميلات']],
+  ['browser', ['browser', 'web browser'], ['المتصفح', 'متصفح الإنترنت']],
+]) {
+  const action = { type: 'open', target };
+  for (const name of english) register(action, ['open ' + name, 'open the ' + name]);
+  for (const name of arabic) {
+    register(action, ['افتح ' + name, 'افتح لي ' + name, 'افتحلي ' + name]);
+    if (target === 'files' || target === 'downloads') {
+      const destination = 'ل' + name.replace(/^ال/u, 'ل');
+      register(action, ['ودني ' + destination, 'روح ' + destination]);
+    } else {
+      register(action, ['شغل ' + name, 'شغل لي ' + name]);
+    }
+  }
+}
+
+register({ type: 'tab', direction: 'next' }, [
+  'next tab', 'switch to next tab', 'go to the next tab', 'التبويب التالي', 'التبويب اللي بعده', 'التبويب الجاي',
+  'علامة التبويب التالية', 'روح للتبويب التالي', 'انتقل للتبويب التالي', 'التاب التالي',
+  'انتقل إلى التبويب التالي', 'التاب اللي بعده', 'روح للتاب اللي بعده', 'ودني للتبويب الجاي',
+]);
+register({ type: 'tab', direction: 'previous' }, [
+  'previous tab', 'switch to previous tab', 'go to the previous tab', 'التبويب السابق', 'التبويب اللي قبله',
+  'علامة التبويب السابقة', 'ارجع للتبويب السابق', 'انتقل للتبويب السابق', 'التاب السابق',
+  'انتقل إلى التبويب السابق', 'التاب اللي قبله', 'ارجع للتاب اللي قبله', 'ردني للتبويب اللي قبله',
+]);
+register({ type: 'zoom', direction: 'in' }, [
+  'zoom in', 'zoom in once', 'zoom in on the page', 'كبر', 'تكبير', 'كبر الصفحة', 'كبر العرض',
+  'كبر شوي', 'كبر لي الصفحة', 'زوم إن',
+]);
+register({ type: 'zoom', direction: 'out' }, [
+  'zoom out', 'zoom out once', 'zoom out on the page', 'صغر', 'تصغير', 'صغر الصفحة', 'صغر العرض',
+  'صغر شوي', 'صغر لي الصفحة', 'زوم آوت',
+]);
+
+const scroll = new Map();
+for (const [direction, words, shortcuts] of [
+  ['up', ['فوق', 'لفوق', 'للأعلى', 'إلى الأعلى', 'لأعلى', 'الأعلى'], ['اطلع فوق', 'طلع الصفحة فوق', 'حرك الصفحة لفوق']],
+  ['down', ['تحت', 'لتحت', 'للأسفل', 'إلى الأسفل', 'لأسفل', 'الأسفل'], ['انزل تحت', 'نزل تحت', 'نزل الصفحة تحت', 'حرك الصفحة لتحت']],
+]) {
+  scroll.set('scroll ' + direction, direction);
+  for (const word of words) {
+    scroll.set(normalize('مرر ' + word), direction);
+    scroll.set(normalize('مرر الصفحة ' + word), direction);
+  }
+  for (const phrase of shortcuts) scroll.set(normalize(phrase), direction);
+}
+
+// Keep short directional verbs scoped to an explicit scroll amount.
+for (const phrase of ['انزل', 'نزل', 'اطلع', 'طلع']) {
+  const direction = ['انزل', 'نزل'].includes(phrase) ? 'down' : 'up';
+  register({ type: 'scroll', direction, amount: 1 }, [phrase + ' شوي', phrase + ' شوية', phrase + ' شويه']);
+}
+
+// Reject likely follow-up directives. Dictation is always one literal payload.
+const chainedEnglish = /(?:\b(?:and|then|afterwards) |[,&;.!] *)(?:open|click|press|scroll|type|send|submit|delete|stop|switch|close|zoom|run|execute|next|previous)\b/u;
+const chainedArabic = /(?:(?:^|[ ,،؛;.!])(?:ثم |بعدين |بعدها |و ?)|[،؛;] *)(?:افتح|افتحلي|انقر|اضغط|مرر|اكتب|ارسل|احذف|توقف|بدل|اغلق|شغل|نفذ|كبر|صغر|روح|ودني|انزل|اطلع)(?: |$)/u;
+
+/**
+ * Returns a new action or null. Reject control characters, including newlines
+ * and bidirectional overrides, in the verb and the payload alike.
+ */
+function parseCommand(text) {
+  if (typeof text !== 'string' || text.length > 512 || /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(text)) {
+    return null;
+  }
+  const input = text.trimStart();
+  const verb = input.match(/^(\S+) /u);
+  if (verb && ['type', 'اكتب'].includes(normalize(verb[1]))) {
+    const payload = input.slice(verb[0].length);
+    const check = normalize(payload);
+    if (!check || chainedEnglish.test(check) || chainedArabic.test(check)) return null;
+    return { type: 'type', text: payload };
+  }
+
+  const phrase = normalize(input)
+    .replace(/[.!]$/u, '')
+    .trimEnd()
+    .replace(/^(?:please |لو سمحت |من فضلك |لو تكرمت )/u, '');
+  const fixed = commands.get(phrase);
+  if (fixed) return { ...fixed };
+
+  const suffix = phrase.startsWith('scroll ')
+    ? phrase.match(/ (10|[1-9]|a bit|a little)$/u)
+    : phrase.match(/ (10|[1-9]|شوي|شوية|شويه|قليلا)$/u);
+  const base = suffix ? phrase.slice(0, suffix.index) : phrase;
+  const direction = scroll.get(base);
+  if (!direction) return null;
+  const amount = suffix ? Number(suffix[1]) || 1 : 3;
+  return { type: 'scroll', direction, amount };
+}
+
+
+
+const pair = (ar, en) => ({ar, en});
+const names = {
+  files: pair('مدير الملفات', 'file manager'), downloads: pair('مجلد التنزيلات', 'Downloads folder'),
+  calculator: pair('الآلة الحاسبة', 'calculator'), browser: pair('المتصفح', 'browser')
+};
+function outcome(status, summary, action = null, canExecute = false, guide = summary) {
+  return {status, action, summary, canExecute, guide};
+}
+function planCommand(text) {
+  const rejected = outcome('blocked',pair('الأمر غير مدعوم. جرّب أمرًا واحدًا من الأمثلة.', 'Unsupported command. Try one of the examples.'));
+  if (typeof text !== 'string' || text.length > 512 || /[\u0000-\u001F\u007F-\u009F\u2028-\u202E\u2066-\u2069]/u.test(text)) return rejected;
+  const a = parseCommand(text);
+  if (!a) return rejected;
+  const ready = (summary,guide) => outcome('ready',summary,a,true,guide);
+  switch(a.type) {
+    case 'open': {
+      const n = names[a.target];
+      return ready(pair('فتح '+n.ar,'Open '+n.en),pair('استخدم البحث في جهازك للوصول إلى '+n.ar+' ثم افتحه.','Use system search to find the '+n.en+' and open it.'));
+    }
+    case 'scroll': {
+      const down=a.direction==='down';
+      return ready(pair('تمرير '+(down?'للأسفل':'للأعلى')+' بمقدار '+a.amount,'Scroll '+a.direction+' by '+a.amount),
+        pair('حرّك المؤشر فوق المحتوى ثم أدر عجلة الفأرة '+(down?'للأسفل.':'للأعلى.'),'Point to the content and roll the mouse wheel '+a.direction+'.'));
+    }
+    case 'tab': {
+      const next=a.direction==='next';
+      return ready(pair(next?'الانتقال إلى التبويب التالي':'الانتقال إلى التبويب السابق',next?'Next tab':'Previous tab'),
+        pair('من داخل المتصفح اضغط '+(next?'Ctrl + Tab':'Ctrl + Shift + Tab'),'In the browser press '+(next?'Ctrl + Tab':'Ctrl + Shift + Tab')));
+    }
+    case 'zoom': {
+      const plus=a.direction==='in', key=plus?'+':'−';
+      return ready(pair(plus?'تكبير العرض':'تصغير العرض',plus?'Zoom in':'Zoom out'),
+        pair('اضغط Ctrl مع '+key+'، أو استخدم ⌘ على ماك.','Press Ctrl and '+key+', or use ⌘ on Mac.'));
+    }
+    case 'type':
+      return outcome('ready',pair('معاينة نص للكتابة فقط','Text preview only'),a,false,
+        pair('راجع النص ثم أدخله يدويًا في الحقل المطلوب.','Review your text and enter it manually in the destination field.'));
+    case 'help': return outcome('help',pair('جرّب «افتح الحاسبة» أو «مرر للأسفل».','Try “open calculator” or “scroll down”.'));
+    case 'stop': return outcome('stop',pair('توقّف','Stop'));
+    default: return rejected;
+  }
+}
+
+
+const $=id=>document.getElementById(id);
+const token='';
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',mode='preview',enabled=false,connected=false,platform='',logs=[],busy=false,serial=0,recorder=null,active=null;
+const tr=(a,b)=>lang==='ar'?a:b;
+const label=(id,a,b)=>$(id).textContent=tr(a,b);
+const setMode=value=>{mode=value;reset();$('steps').hidden=true;$('command').value='';render();};
+async function request(op,body={},signal){
+  if(!token)throw Error();
+  const res=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body),signal});
+  if(!res.ok)throw Error();
+  return res.json();
+}
+function draw(){
+ const c=$('wave'),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;
+ c.width=w*2;c.height=h*2;g.scale(2,2);
+ const fill=g.createLinearGradient(0,0,w*.5,0);
+ fill.addColorStop(0,'#147bd08c');fill.addColorStop(.21,'#55f8cd');fill.addColorStop(.56,'#36becb');fill.addColorStop(1,'#0eabcd00');
+ g.strokeStyle=fill;g.lineWidth=1;
+ for(let j=0;j<34;j++){
+   g.beginPath();
+   for(let x=0;x<w*.5;x+=1){
+     const u=x/(w*.5),v=j/33;
+     const y=h*.52+h*.3*Math.sin(9*u+v*2.7)*Math.sin(u*3.6+.2)+h*.085*Math.cos(u*12-v*2);
+     g.lineTo(x,y);
+   }g.globalAlpha=.35+Math.sin(j*.11)*.5;g.stroke();
+ }
+}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=tr('rtl','ltr');
+ label('lang','English','العربية');
+ $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
+ label('state',enabled?'التحكم متاح بموافقتك':connected?'جلسة محلية':'تجربة محلية',enabled?'Control with approval':connected?'Local session':'Offline preview');
+ label('hero',mode==='vision'?'اسأل عن صورة':mode==='guide'?'كيف أنفّذ الأمر؟':'ما الذي تريد تنفيذه؟',mode==='vision'?'Ask about an image':mode==='guide'?'How do I do this?':'What would you like to do?');
+ label('subtitle',mode==='vision'?'اختر لقطة شاشة للحصول على إرشادات.':'جرّب أمرًا بالعربية أو الإنجليزية.',mode==='vision'?'Select a screenshot for guidance.':'Try a command in Arabic or English.');
+ label('preview','الأوامر','Commands');label('guide','الإرشاد','Guide');label('vision','تحليل صورة','Image help');
+ $('vision').hidden=!connected;$('plan').hidden=!connected;label('plan','تخطيط','Plan');
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+ $('attachment').hidden=mode!=='vision';$('mic').hidden=!connected||mode==='vision';
+ label('filelabel','لقطة PNG حتى ٣ ميجابايت','PNG screenshot up to 3 MB');
+ $('mic').title=tr('تسجيل صوت محلي حتى ٢٥ ثانية','Record locally for up to 25 seconds');
+ $('mic').setAttribute('aria-label',$('mic').title);
+ $('command').placeholder=mode==='vision'?tr('أين زر البحث؟','Where is the search button?'):tr('مثلاً، افتح التنزيلات','Try “open downloads”');
+ $('command').setAttribute('aria-label',tr('اكتب طلبك','Enter your request'));
+ $('command').maxLength=mode==='vision'?500:512;
+ $('submit').textContent=mode==='vision'?tr('اسأل','Ask'):mode==='preview'?tr('معاينة','Preview'):tr('اشرح','Explain');
+ $('examples').replaceChildren();
+ const examples=mode==='vision'?tr(['أين زر البحث؟','اشرح هذه الشاشة'],['Where is search?','Explain this screen']):tr(['افتح الحاسبة','نزّل شوي','التبويب التالي','كبّر الصفحة'],['Open calculator','Scroll down a bit','Next tab','Zoom in']);
+ for(const text of examples){
+   const btn=document.createElement('button');btn.textContent=text;
+   btn.onclick=()=>{reset();$('command').value=text;if(mode!=='vision')$('form').requestSubmit();else $('command').focus();};
+   $('examples').append(btn);
+ }
+ $('notice').textContent=mode==='vision'?tr('تُرسل الصورة عند الطلب إلى Ollama المحلي للإرشاد فقط.','Your chosen image goes to local Ollama for guidance only.'):
+   mode==='guide'?tr('يشرح هذا الوضع الخطوة من دون تنفيذها.','Guide explains each step without taking action.'):
+   enabled?tr('راجع الإجراء قبل الموافقة. يمكنك الإلغاء بزر Esc من هذه الصفحة.','Review before approving. Esc cancels while this page has focus.'):
+   connected?tr('المعاينة فقط. يتطلب الميكروفون خادم Whisper محليًا.','Preview only. Voice needs a local Whisper server.'):
+   tr('تجرّب هنا فهم الأوامر فقط. لا تصل هذه الصفحة إلى جهازك أو ميكروفونك.','This preview only interprets commands. It has no desktop or microphone access.');
+ if(mode==='plan'){
+   label('hero','خطّط لمهمة','Plan a task');
+   label('subtitle','راجع كل خطوة واختر ما تريد تجربته.','Review each step and choose one to try.');
+   label('submit','خطّط','Plan');
+   $('mic').hidden=true;
+   $('examples').replaceChildren();
+   $('command').placeholder=tr('افتح المتصفح ثم كبّر الصفحة','Open browser, then zoom in');
+   label('notice','يحتاج التخطيط إلى نموذج Ollama محلي. لا تُنفَّذ الخطوات تلقائيًا.','Requires local Ollama. Steps never run automatically.');
+ }
+ label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
+ label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
+ label('foot','يبقى السجل في ذاكرة الصفحة ويُمسح عند إعادة تحميلها.','History stays in page memory and clears on reload.');
+ label('cancel','إلغاء','Cancel');renderLog();draw();
+}
+function renderLog(){
+ $('list').replaceChildren();$('empty').hidden=logs.length>0;$('clear').hidden=!logs.length;
+ for(const entry of logs){
+   const li=document.createElement('li'),title=document.createElement('span'),kind=document.createElement('small'),time=document.createElement('time');
+   title.textContent=entry.summary[lang];kind.textContent=entry.kind[lang];time.textContent=entry.time;time.dir='ltr';
+   li.append(title,kind,time);$('list').append(li);
+ }
+}
+function remember(plan,ar,en){
+ logs.unshift({summary:plan.summary,kind:{ar,en},time:new Date().toTimeString().slice(0,5)});logs=logs.slice(0,8);renderLog();
+}
+function show(kind,summary,details='',warn=false){
+ $('result').hidden=false;$('result').classList.toggle('warn',warn);
+ $('kind').textContent=kind;$('summary').textContent=summary;$('details').textContent=details;
+ $('run').hidden=true;$('cancel').hidden=!busy;
+}
+function lock(value){
+ busy=value;
+ for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file'))b.disabled=value;
+ $('cancel').hidden=!value;
+}
+function reset(){
+ serial++;$('run').onclick=null;$('result').hidden=true;$('run').hidden=true;
+}
+function abort(){
+ reset();active?.abort();active=null;
+ if(recorder)recorder.cancel();
+ lock(false);
+ if(connected)request('stop').catch(()=>{});
+ show(tr('إلغاء','Cancel'),tr('أُلغي الطلب. لا يمكن التراجع عن أمر وصل إلى النظام.','Cancelled. Already dispatched actions cannot be undone.'));
+}
+async function verify(plan,text){
+ const id=++serial;
+ lock(true);active=new AbortController();
+ try{
+  if(plan.action.type!=='open')show(tr('تحديد النافذة','Select target'),tr('انتقل للنافذة المطلوبة خلال ٤ ثوانٍ.','Focus the target window within 4 seconds.'),tr('ابقَ هناك حتى يكتمل التحديد، ثم عُد للموافقة.','Hold focus until capture finishes, then return to approve.'));
+  const ready=await request('prepare',{text},active.signal);if(id!==serial)return;
+  show(tr('تأكيد الإجراء','Confirm action'),ready.summary[lang],plan.action.type==='open'?tr('سيُرسل طلب الفتح فور الموافقة.','The launch request is sent on approval.'):tr('بعد الموافقة عُد خلال ٤ ثوانٍ إلى النافذة التي اخترتها. ضع المؤشر فوقها للتمرير.','After approval, return to the same window within 4 seconds. For scrolling, place the pointer over it.'));
+  $('run').hidden=false;label('run','السماح مرة واحدة','Allow once');
+  $('run').onclick=async()=>{
+    show(tr('تنفيذ','Dispatch'),plan.action.type==='open'?tr('جارٍ الفتح…','Opening…'):tr('انتقل الآن إلى النافذة المطلوبة.','Focus your target now.'));
+    try{
+     await request('confirm',{ticket:ready.ticket},active.signal);if(id!==serial)return;
+     remember(plan,'أُرسل','Sent');show(tr('أُرسل الأمر للنظام','Dispatched to OS'),ready.summary[lang],tr('تحقق من النتيجة على جهازك.','Check the result on your device.'));
+    }catch{if(id===serial)error();}
+    finally{if(id===serial)lock(false);}
+  };
+ }catch{if(id===serial){lock(false);error();}}
+}
+function error(){
+ show(tr('تعذّر التنفيذ','Unavailable'),tr('تحقّق من الصلاحيات أو أعد المعاينة.','Check permissions or preview the command again.'),'',true);
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const text=$('command').value;
+ if(mode==='vision')return askImage(text);
+ if(mode==='plan')return askPlan(text);
+ const plan=planCommand(text);
+ if(plan.status==='stop'){abort();return;}
+ if(plan.status!=='ready'){show(tr('الأوامر','Commands'),plan.summary[lang],'',plan.status==='blocked');return;}
+ const guide=mode==='guide';
+ remember(plan,guide?'إرشاد':'معاينة',guide?'Guide':'Preview');
+ show(guide?tr('الإرشاد','Guide'):tr('المعاينة','Preview'),plan.summary[lang],guide?plan.guide[lang]:plan.action.type==='type'?plan.action.text:tr('لم يُنفّذ أي إجراء.','No action taken.'));
+ if(!guide&&enabled&&plan.canExecute){
+   if(platform==='darwin'&&plan.action.type==='scroll'){$('details').textContent=tr('التمرير غير متاح على ماك.','Scrolling is unavailable on Mac.');return;}
+   $('run').hidden=false;label('run','مراجعة التنفيذ','Review action');$('run').onclick=()=>verify(plan,text);
+ }
+};
+async function askPlan(text){
+ const id=++serial;lock(true);active=new AbortController();
+ $('steps').replaceChildren();$('steps').hidden=true;
+ show('Ollama',tr('جارٍ إعداد الخطوات…','Planning…'));
+ try{
+   const {steps}=await request('plan',{text,lang},active.signal);
+   if(id!==serial)return;
+   if(!Array.isArray(steps)||!steps.length||steps.length>5||steps.some(s=>!planCommand(s).canExecute))throw Error();
+   for(const [i,step] of steps.entries()){
+    const btn=document.createElement('button');
+    btn.textContent=(i+1)+' · '+planCommand(step).summary[lang];
+    btn.onclick=()=>{
+      if(busy)return;
+      mode='preview';reset();render();$('steps').hidden=false;
+      $('command').value=step;$('form').requestSubmit();
+    };
+    $('steps').append(btn);
+   }
+   $('steps').hidden=false;
+   show('Ollama',tr('اختر خطوة لمعاينتها.','Select one step to preview.'));
+ }catch{if(id===serial)show('Ollama',tr('تعذّر إعداد خطوات مدعومة. تحقق من نموذج التخطيط المحلي.','No supported plan available. Check your local model.'),'',true);}
+ finally{if(id===serial)lock(false);}
+}
+function base64(bytes){
+ let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);
+}
+async function askImage(question){
+ const file=$('file').files[0];
+ if(!file||file.type!=='image/png'||file.size>3145728)return show('PNG',tr('اختر صورة PNG لا تتجاوز ٣ ميجابايت.','Select a PNG up to 3 MB.'),'',true);
+ const id=++serial;lock(true);active=new AbortController();
+ show('Ollama',tr('جارٍ فحص الصورة محليًا…','Reading image locally…'));
+ try{
+  const bytes=base64(new Uint8Array(await file.arrayBuffer()));if(id!==serial)return;
+  const r=await request('vision',{bytes,question,lang},active.signal);
+  if(id===serial)show('Ollama',tr('إرشاد من النموذج','Model guidance'),r.text);
+ }catch{if(id===serial)show('Ollama',tr('تعذّر تحليل الصورة. تحقق من الملف ونموذج الرؤية المحلي.','Check the image and your local vision model.'),'',true);}
+ finally{if(id===serial)lock(false);}
+}
+function wav(samples){
+ const out=new ArrayBuffer(44+samples.length*2),dv=new DataView(out);
+ const put=(offset,text)=>[...text].forEach((c,i)=>dv.setUint8(offset+i,c.charCodeAt(0)));
+ put(0,'RIFF');dv.setUint32(4,out.byteLength-8,true);put(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);put(36,'data');dv.setUint32(40,samples.length*2,true);
+ samples.forEach((s,i)=>dv.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true));
+ return base64(new Uint8Array(out));
+}
+function recordAudio(){
+ return new Promise(async (resolve,reject)=>{
+   let stream,timer;
+   const cleanup=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());recorder=null;$('rec').hidden=true;$('mic').classList.remove('active');};
+   const id=serial;
+   try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(id!==serial){stream.getTracks().forEach(t=>t.stop());return reject(Error());}
+    const parts=[],r=new MediaRecorder(stream);
+    r.ondataavailable=e=>parts.push(e.data);
+    r.onstop=()=>{cleanup();resolve(new Blob(parts,{type:r.mimeType}));};
+    r.onerror=()=>{cleanup();reject(Error());};
+    r.start();timer=setTimeout(()=>{if(r.state==='recording')r.stop();},25000);
+    recorder={stop:()=>{if(r.state==='recording')r.stop();},cancel:()=>{if(r.state==='recording')r.stop();}};
+    $('rec').hidden=false;$('mic').classList.add('active');$('mic').disabled=false;
+    show('Whisper',tr('تحدّث الآن واضغط المربع لإنهاء التسجيل.','Speak, then press the square to finish.'));
+   }catch(err){cleanup();reject(err);}
+ });
+}
+$('mic').onclick=async()=>{
+ if(recorder){recorder.stop();return;}
+ if(busy)return;
+ const id=++serial;lock(true);active=new AbortController();
+ show('Whisper',tr('في انتظار إذن الميكروفون…','Waiting for microphone permission…'));
+ try{
+   const clip=await recordAudio();if(id!==serial)return;
+   $('mic').disabled=true;show('Whisper',tr('جارٍ تحويل الصوت إلى نص…','Transcribing locally…'));
+   const ctx=new OfflineAudioContext(1,1,16000);
+   const buffer=await ctx.decodeAudioData(await clip.arrayBuffer());if(id!==serial)return;
+   const {text}=await request('voice',{lang,bytes:wav(buffer.getChannelData(0))},active.signal);
+   if(id!==serial)return;
+   if(text.length>512)throw Error();
+   $('command').value=text;
+   show('Whisper',tr('راجع النص قبل المتابعة.','Review the transcript before continuing.'));
+ }catch{if(id===serial)show('Whisper',tr('تحقق من إذن الميكروفون وخادم Whisper المحلي.','Check microphone access and your local Whisper server.'),'',true);}
+ finally{if(id===serial)lock(false);}
+};
+$('clear').onclick=()=>{logs=[];renderLog();};
+$('lang').onclick=()=>{lang=tr('en','ar');$('steps').hidden=true;reset();render();};
+$('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
+$('command').oninput=reset;$('file').onchange=reset;
+$('cancel').onclick=abort;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else reset();}});
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+window.addEventListener('resize',draw);
+window.addEventListener('pagehide',()=>{if(busy){active?.abort();recorder?.cancel();}});
+render();
+if(token)request('status').then(info=>{enabled=info.enabled;platform=info.platform;connected=true;render();}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name: Bug report • بلاغ خلل
+description: Describe a failure with synthetic data. استخدم بيانات تجريبية فقط.
+title: "[Bug] "
+body:
+  - type: input
+    id: setup
+    attributes:
+      label: Pilot version, OS and Node version • الإصدارات
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected and observed results • الخطوات والنتيجة
+      description: Do not include tokens, private screenshots or recordings.
+    validations:
+      required: true

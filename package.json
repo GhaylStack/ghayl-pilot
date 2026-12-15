@@ -1,0 +1,15 @@
+{
+  "name": "ghayl-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Arabic and English desktop commands with explicit one-step control",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "pilot": "node src/cli.mjs",
+    "mcp": "node src/mcp.mjs",
+    "test": "node --test",
+    "preview": "node scripts/build-preview.mjs"
+  }
+}
