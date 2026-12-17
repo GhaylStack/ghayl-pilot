@@ -29,7 +29,7 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,watc
     modelRequest?.abort();
   }
   function status(){
-    return {enabled:enabled&&!halted,halted,shortcut:!!closeWatcher&&!halted,platform:process.platform,version:'1.2.0-rc.1'};
+    return {enabled:enabled&&!halted,halted,shortcut:!!closeWatcher&&!halted,platform:process.platform,version:'1.2.0'};
   }
   const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
     res.setHeader('Cache-Control','no-store');

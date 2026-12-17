@@ -7,9 +7,9 @@
 
 <p align="center" dir="rtl">
   <a href="https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=ar"><strong>جرّب الإصدار المستقر</strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><strong>نزّل الإصدار المستقر</strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/ghayl-pilot-1.1.0-source.zip"><strong>حزمة المصدر ZIP · <bdi>v1.1.0</bdi></strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/ghayl-pilot-1.1.0-source.zip.sha256">بصمة الحزمة SHA-256</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/Ghayl-Pilot.html"><strong>نزّل الإصدار المستقر</strong></a> ·
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/ghayl-pilot-1.2.0-source.zip"><strong>حزمة المصدر ZIP · <bdi>v1.2.0</bdi></strong></a> ·
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/ghayl-pilot-1.2.0-source.zip.sha256">بصمة الحزمة SHA-256</a>
 </p>
 
 <p align="center" dir="rtl">
@@ -17,7 +17,7 @@
   <a href="https://ghaylstack.github.io/ghayl-pilot/">جولة في المنتج</a> ·
   <a href="https://ghaylstack.github.io/ghayl-pilot/docs/ar/">دليل المستخدم</a> ·
   <a href="stack/README.md">إعداد لوحة التحكم</a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">ملاحظات الإصدار</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.2.0">ملاحظات الإصدار</a>
 </p>
 
 <p align="center">
@@ -27,9 +27,9 @@
 
 <div dir="rtl">
 
-## استكشف بايلوت · النسخة المرشحة <bdi>1.2.0-rc.1</bdi>
+## استكشف بايلوت · الإصدار <bdi>1.2.0</bdi>
 
-تقود الروابط أعلاه إلى الإصدار المستقر. لتجربة النسخة المرشحة اختر **Code → Download ZIP** من هذا الفرع، وفكّ الضغط ثم افتح **Ghayl-Pilot.html** في المتصفح.
+[جرّب خطوات القراءة](https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=ar&mode=steps) أو نزّل **Ghayl-Pilot.html** وافتحه دون اتصال. [بصمة التحقق من التطبيق](https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/Ghayl-Pilot.html.sha256).
 
 [![مكتبة الأوامر ومراجعة الخطوات ومحاكاة المتصفح بالمظهر الفاتح](branding/showcase/pilot-ar.png)](branding/showcase/pilot-ar.png)
 
@@ -74,7 +74,7 @@ flowchart RL
 
 ## أضف بايلوت إلى لوحة تحكم غيل
 
-ضع نسخة نظيفة من [غيل ستاك 1.1.0](https://github.com/GhaylStack/ghaylstack/tree/v1.1.0) في مجلد اسمه `ghaylstack` بجوار مجلد `ghayl-pilot-1.1.0` بعد فك ضغط الحزمة. استخدم Node.js 24 من داخل مجلد بايلوت. يفحص الأمر الأول توافق النسخة. إذا نجح الفحص، شغّل الأمر الثاني لتعديل ملفات غيل ستاك.
+ضع نسخة نظيفة من [غيل ستاك 1.1.0](https://github.com/GhaylStack/ghaylstack/tree/v1.1.0) في مجلد اسمه `ghaylstack` بجوار مجلد `ghayl-pilot-1.2.0` بعد فك ضغط الحزمة. استخدم Node.js 24 من داخل مجلد بايلوت. يفحص الأمر الأول توافق النسخة. إذا نجح الفحص، شغّل الأمر الثاني لتعديل ملفات غيل ستاك.
 
 <div dir="ltr">
 
@@ -111,7 +111,7 @@ node src/server.mjs
 - **التحكم بسطح المكتب** يحتاج إلى تفعيل منفصل وموافقة على كل إجراء. تحقّق من النتيجة في التطبيق المقصود. لا يميّز فحص النافذة بين التبويبات ولا يمنع كل تغيّر في التركيز. لا يتاح التمرير بالعجلة على macOS، ولا إدخال لوحة المفاتيح أو العجلة في Wayland.
 - **الصوت والإرشاد بالصور واقتراح الخطوات** تحتاج إلى إعداد خدمات Whisper أو Ollama المحلية ونماذج متوافقة بحسب الميزة. يمكنك تعديل النص المفرّغ من الصوت واختيار الصورة بنفسك. لا يلتقط بايلوت الشاشة باستمرار.
 
-في النسخة المرشحة، يتطلّب التحكم بخادم ويندوز توفّر الاختصار Ctrl+Alt+F9. اضغطه لتعطيل التحكم طوال الجلسة. لا يشمل الاختصار سطر الأوامر المستقل والأنظمة الأخرى. لا يتوفر مثبّت موقّع أو تحكم تلقائي في الخلفية. اقرأ [دليل التشغيل](docs/ar/GUIDE.md) قبل تفعيل التحكم بالجهاز.
+يتطلّب التحكم بخادم ويندوز توفّر الاختصار Ctrl+Alt+F9. اضغطه لتعطيل التحكم طوال الجلسة. لا يشمل الاختصار سطر الأوامر المستقل والأنظمة الأخرى. لا يتوفر مثبّت موقّع أو تحكم تلقائي في الخلفية. اقرأ [دليل التشغيل](docs/ar/GUIDE.md) قبل تفعيل التحكم بالجهاز.
 
 [ابدأ هنا](START-HERE.md) · [خطة التطوير](docs/ar/PLAN.md) · [بيئة التطوير](DEVELOPMENT.md) · [المساهمة](CONTRIBUTING.md) · [فحوص الإصدار](RELEASE-CHECKLIST.md) · [الأمان](SECURITY.md)
 

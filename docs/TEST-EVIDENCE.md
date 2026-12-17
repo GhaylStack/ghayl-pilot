@@ -1,6 +1,6 @@
 # Verification · نتائج الاختبارات
 
-## Ghayl Pilot 1.2.0-rc.1
+## Ghayl Pilot 1.2.0
 
 Local checks used Windows, Node.js 26.13.1, Python 3.13 and Chromium via Playwright. The repository workflows use Node.js 24. See the [current runs](https://github.com/GhaylStack/ghayl-pilot/actions) for hosted results.
 

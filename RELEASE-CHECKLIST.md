@@ -28,3 +28,11 @@
 - Run Dashboard lint, the production build, and Chromium tests for both languages and access states.
 - Confirm the hosted preview, offline bundle and handbook use the official Ghayl mark.
 - Keep tenant deployments separate from public release distribution.
+
+## 1.2.0 · Command library and simulation
+
+- Check both languages, sample tabs, step editing and keyboard controls without network access.
+- Confirm the Dashboard, MCP and offline preview have no desktop dispatch capability.
+- Match the checked commit to the release tag. Compare the packaged files with a clean checkout.
+- Verify both SHA-256 files after downloading from the release and the bilingual site. Preserve previous archives.
+- Keep Windows server control, foreground detection and local models experimental.

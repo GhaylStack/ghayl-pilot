@@ -54,6 +54,9 @@ for lang in ('ar','en'):
     p=web/('index.html' if lang=='ar' else 'index.en.html')
     assert {'case','start'}<=pages[p.resolve()].ids
     assert (web/'docs'/lang/'index.html').is_file()
+    release='https://github.com/GhaylStack/ghayl-pilot/releases/tag/v'+version
+    assert release in pages[p.resolve()].links
+    assert release in pages[(web/'docs'/lang/'index.html').resolve()].links
     assert name in pages[p.resolve()].links
     assert 'Ghayl-Pilot.html' in pages[p.resolve()].links
     assert 'Ghayl-Pilot.html.sha256' in pages[p.resolve()].links

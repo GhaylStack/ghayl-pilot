@@ -1,8 +1,8 @@
 # Start here · ابدأ هنا
 
-**النسخة المرشحة 1.2.0-rc.1** · اختر «خطوات» ثم «تصفّح وقراءة». انتقل بين الخطوات وجرّب الإضافة من المكتبة أو تغيير الترتيب. تظهر النتائج داخل محاكاة. تبقى نوافذ الحاسوب كما هي.
+**الإصدار 1.2.0** · اختر «خطوات» ثم «تصفّح وقراءة». انتقل بين الخطوات وجرّب الإضافة من المكتبة أو تغيير الترتيب. تظهر النتائج داخل محاكاة. تبقى نوافذ الحاسوب كما هي.
 
-**Candidate 1.2.0-rc.1** · Select **Steps → Browse and read**. Choose a step, reorder the list or add a command from the library. The simulation leaves your desktop unchanged.
+**Release 1.2.0** · Select **Steps → Browse and read**. Choose a step, reorder the list or add a command from the library. The simulation leaves your desktop unchanged.
 
 افتح `Ghayl-Pilot.html` في متصفح حديث. اكتب «نزّل شوي»، ثم اختر وضع الإرشاد. لتجربة الجلسة المحلية افتح الطرفية داخل مجلد المشروع بعد فك الضغط وشغّل الأوامر أدناه. استخدم Node.js 24 أو إصدارًا متوافقًا بدءًا من 22.13. لا يلزم تثبيت حزم npm.
 

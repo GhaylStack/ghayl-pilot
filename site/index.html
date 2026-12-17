@@ -32,7 +32,7 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">معاينة <bdi>1.2.0-rc.1</bdi> <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">المستقر <bdi>1.1.0</bdi> ↖</a></div>
+      <div class="edition">غيل ستاك <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.2.0">المستقر <bdi>1.2.0</bdi> ↖</a></div>
       <h1>اختصارات حاسوبك<br><em>بكلماتك أنت.</em></h1>
       <p>اكتب «التبويب التالي» أو «افتح التنزيلات» بالعربية أو الإنجليزية. يشرح بايلوت كل خطوة ويعرض اختصارها. نزّل التطبيق في ملف واحد لاستخدامه دون اتصال.</p>
       <div class="actions">
@@ -42,8 +42,8 @@
       <div class="resources">
         <a class="more" href="demo.html?lang=ar&amp;mode=steps">جرّب المحاكاة ←</a>
         <a class="more" download href="Ghayl-Pilot.html.sha256">بصمة التطبيق</a>
-        <a class="more" download href="ghayl-pilot-1.2.0-rc.1-source.zip">المصدر <bdi>ZIP</bdi></a>
-        <a class="more" download href="ghayl-pilot-1.2.0-rc.1-source.zip.sha256" aria-label="تنزيل بصمة SHA-256 لحزمة المصدر"><bdi>SHA-256</bdi></a>
+        <a class="more" download href="ghayl-pilot-1.2.0-source.zip">المصدر <bdi>ZIP</bdi></a>
+        <a class="more" download href="ghayl-pilot-1.2.0-source.zip.sha256" aria-label="تنزيل بصمة SHA-256 لحزمة المصدر"><bdi>SHA-256</bdi></a>
         <a class="more" href="docs/ar/">التوثيق <span aria-hidden="true">←</span></a>
         <a class="more" href="docs/ar/#dashboard">داخل غيل ستاك ←</a>
       </div>
@@ -82,7 +82,7 @@
     <div>
       <h2>ابدأ بملف واحد</h2>
       <p><a href="Ghayl-Pilot.html" download="Ghayl-Pilot.html">نزّل <bdi>Ghayl-Pilot.html</bdi></a> وافتحه في المتصفّح. عاين الأوامر النصية وتعلّم الاختصارات وخطّط لخطواتك دون حساب أو نموذج ذكاء اصطناعي أو خادم.</p>
-      <p class="fine">لتشغيل الخادم المحلي، ثبّت <bdi>Node.js 22.13</bdi> أو أحدث. <a download href="ghayl-pilot-1.2.0-rc.1-source.zip">نزّل حزمة المصدر</a> وفكّ الضغط، ثم افتح الطرفية في المجلد الذي يحتوي على <code>package.json</code> وشغّل الأمر الموضّح هنا.</p>
+      <p class="fine">لتشغيل الخادم المحلي، ثبّت <bdi>Node.js 22.13</bdi> أو أحدث. <a download href="ghayl-pilot-1.2.0-source.zip">نزّل حزمة المصدر</a> وفكّ الضغط، ثم افتح الطرفية في المجلد الذي يحتوي على <code>package.json</code> وشغّل الأمر الموضّح هنا.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="نُسخ" data-error="حدّد الأمر لنسخه" hidden>نسخ</button></div>
@@ -104,15 +104,15 @@
 كبّر الصفحة</code></pre>
         <p>اضغط «راجع» ثم اختر كل خطوة لمعاينتها على حدة. تدعم الخطة فتح التطبيقات والمجلدات والتنقّل بين التبويبات وتغيير التكبير والتمرير. يمنع وجود سطر فارغ أو غير مدعوم معاينة الخطة بالكامل. لا تُنفَّذ أي خطوة تلقائيًا.</p>
       </details>
-      <details><summary>ما المزايا المستقرّة في الإصدار <bdi>1.1.0</bdi>؟</summary>
-        <p>يشمل الإصدار المستقر الأوامر النصية المحلية وتخطيط الخطوات دون اتصال والمعاينة والإرشاد خطوة بخطوة وخادم <bdi>MCP</bdi> للقراءة فقط. يتيح الخادم المحلي مزايا تجريبية اختيارية تشمل التحكّم بسطح المكتب وتحويل الصوت إلى نص واقتراح الخطط بالنماذج والأسئلة عن الصور.</p>
+      <details><summary>ما المزايا المستقرّة في الإصدار <bdi>1.2.0</bdi>؟</summary>
+        <p>يشمل الإصدار المستقر مكتبة الأوامر باللغتين والمحاكاة دون اتصال وتعديل الخطوات وتكامل لوحة غيل والإرشاد وخادم <bdi>MCP</bdi> للقراءة فقط. يتيح الخادم المحلي مزايا تجريبية اختيارية تشمل التحكّم بسطح المكتب وتحويل الصوت إلى نص واقتراح الخطط بالنماذج والأسئلة عن الصور.</p>
       </details>
       <details><summary>كيف أجرّب التحكّم بسطح المكتب؟</summary>
         <p>أوقف الخادم المحلي ثم شغّله بالأمر <code>node src/server.mjs --control</code>. افتح الرابط الخاص الجديد وعاين أمرًا مدعومًا، ثم اختر «مراجعة التنفيذ». لفتح تطبيق اختر «السماح مرة واحدة» وسيُرسل الطلب فورًا.</p>
         <p>للاختصارات والتمرير، انتقل إلى النافذة المطلوبة خلال أربع ثوانٍ وانتظر حتى يتعرّف عليها بايلوت. عُد إلى بايلوت واختر «السماح مرة واحدة»، ثم عُد إلى النافذة نفسها خلال أربع ثوانٍ. للتمرير، ضع المؤشّر فوقها. تحقّق من النتيجة على جهازك. تقتصر كتابة النصوص على المعاينة.</p>
       </details>
       <details><summary>ما متطلبات التحكّم التجريبي بسطح المكتب؟</summary>
-        <p>يستخدم ويندوز <bdi>Windows PowerShell</bdi>. على ماك، اسمح بتسهيلات الاستخدام والأتمتة لتشغيل الاختصارات. التمرير بالعجلة غير متاح على ماك. يتطلّب إدخال لوحة المفاتيح والفأرة على لينكس جلسة <bdi>X11</bdi> وأداة <code>xdotool</code>. التحكّم تجريبي على الأنظمة الثلاثة.</p>
+        <p>يتطلّب التحكم على ويندوز توفّر اختصار الإيقاف <bdi>Ctrl+Alt+F9</bdi> ويستخدم <bdi>Windows PowerShell</bdi>. على ماك، اسمح بتسهيلات الاستخدام والأتمتة لتشغيل الاختصارات. التمرير بالعجلة غير متاح على ماك. يتطلّب إدخال لوحة المفاتيح والفأرة على لينكس جلسة <bdi>X11</bdi> وأداة <code>xdotool</code>. التحكّم تجريبي على الأنظمة الثلاثة.</p>
       </details>
       <details><summary>كيف أجرّب نماذج الصوت والتخطيط والصور الاختيارية؟</summary>
         <p>للصوت، شغّل خادم <bdi>Whisper</bdi> محليًا على المنفذ <bdi>8178</bdi> بالمسار <code>/v1/audio/transcriptions</code>. للصور، شغّل <bdi>Ollama</bdi> على المنفذ <bdi>11434</bdi> مع نموذج <code>qwen2.5vl:3b</code> أو حدّد نموذج رؤية مثبتًا في <code>GHAYL_VISION_MODEL</code>. لاقتراح خطة من خمس خطوات كحد أقصى، استخدم <code>qwen2.5:3b</code> أو حدّد <code>GHAYL_PLANNER_MODEL</code>. راجع كل خطوة على حدة. تُنزّل هذه النماذج بشكل منفصل.</p>

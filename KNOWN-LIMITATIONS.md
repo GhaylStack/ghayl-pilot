@@ -1,6 +1,6 @@
 # Known limitations · القيود المعروفة
 
-## 1.2.0-rc.1
+## 1.2.0
 
 - The offline app, dashboard and MCP offer local previews only. Simulated tabs start at 100% zoom and 50% scroll. Each zoom step adds or subtracts ten percentage points. Each wheel notch changes position by five points within 0–100%. The values do not predict an application's behavior.
 - Windows server control is experimental. Ctrl+Alt+F9 depends on Windows registration and a running listener. It disables future approvals for this session and requests cancellation. An action may already be in flight. Neither this shortcut nor Esc can recall input. The CLI and other operating systems lack this global shortcut.

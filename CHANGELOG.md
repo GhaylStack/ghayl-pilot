@@ -1,4 +1,4 @@
-# 1.2.0-rc.1 · Release candidate · نسخة مرشحة
+# 1.2.0 · Command library and simulation · مكتبة الأوامر والمحاكاة
 
 Search ten bilingual command examples, build and reorder a five-step sequence, and review a simulated browser in the standalone app or GhaylStack Dashboard. Windows server control adds Ctrl+Alt+F9 and a foreground process check after launch. The build includes SHA-256 files for both the offline app and source archive. See [test scope](docs/TEST-EVIDENCE.md).
 

@@ -118,7 +118,7 @@ function handle(request) {
     return output(id, {
       protocolVersion: '2025-06-18',
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: 'ghayl-pilot', version: '1.2.0-rc.1' },
+      serverInfo: { name: 'ghayl-pilot', version: '1.2.0' },
       instructions: 'Read-only previews. No desktop actions or input capture.'
     });
   }

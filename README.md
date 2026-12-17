@@ -6,10 +6,10 @@
 Type <bdi dir="rtl">نزّل شوي</bdi> or <code>scroll down a bit</code>. Ghayl Pilot shows how far the page would scroll. Review up to five steps on your computer or in the GhaylStack dashboard.</p>
 
 <p align="center">
-  <a href="https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=en"><strong>Try stable v1.1.0</strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><strong>Download stable v1.1.0</strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/ghayl-pilot-1.1.0-source.zip"><strong>Source ZIP · v1.1.0</strong></a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/ghayl-pilot-1.1.0-source.zip.sha256">ZIP SHA-256</a>
+  <a href="https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=en"><strong>Try v1.2.0</strong></a> ·
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/Ghayl-Pilot.html"><strong>Download v1.2.0</strong></a> ·
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/ghayl-pilot-1.2.0-source.zip"><strong>Source ZIP · v1.2.0</strong></a> ·
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/ghayl-pilot-1.2.0-source.zip.sha256">ZIP SHA-256</a>
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@ Type <bdi dir="rtl">نزّل شوي</bdi> or <code>scroll down a bit</code>. Gha
   <a href="https://ghaylstack.github.io/ghayl-pilot/index.en.html">Product tour</a> ·
   <a href="https://ghaylstack.github.io/ghayl-pilot/docs/en/">Handbook</a> ·
   <a href="stack/README.md">Dashboard setup</a> ·
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release notes</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.2.0">Release notes</a>
 </p>
 
 <p align="center">
@@ -25,9 +25,9 @@ Type <bdi dir="rtl">نزّل شوي</bdi> or <code>scroll down a bit</code>. Gha
   <a href="https://github.com/GhaylStack/ghayl-pilot/actions/workflows/ci.yml"><img alt="Product CI" src="https://github.com/GhaylStack/ghayl-pilot/actions/workflows/ci.yml/badge.svg?branch=main"></a>
 </p>
 
-## Explore Pilot · 1.2.0-rc.1
+## Explore Pilot · 1.2.0
 
-The links above point to the stable release. For the candidate, choose **Code → Download ZIP** on this branch, extract the archive and open **Ghayl-Pilot.html**.
+[Try the reading sequence](https://ghaylstack.github.io/ghayl-pilot/demo.html?lang=en&mode=steps) or download **Ghayl-Pilot.html** and open it offline. [Verify the app checksum](https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.2.0/Ghayl-Pilot.html.sha256).
 
 [![Steps, bilingual command search and a simulated browser in dark mode](branding/showcase/pilot-en.png)](branding/showcase/pilot-en.png)
 
@@ -72,7 +72,7 @@ scroll down a bit
 
 ## Add Pilot to the GhaylStack dashboard
 
-Use a clean [GhaylStack v1.1.0 checkout](https://github.com/GhaylStack/ghaylstack/tree/v1.1.0) named `ghaylstack` alongside the extracted `ghayl-pilot-1.1.0` directory. With Node.js 24, run the compatibility check from the Pilot directory. If it passes, run the second command to update the GhaylStack source.
+Use a clean [GhaylStack v1.1.0 checkout](https://github.com/GhaylStack/ghaylstack/tree/v1.1.0) named `ghaylstack` alongside the extracted `ghayl-pilot-1.2.0` directory. With Node.js 24, run the compatibility check from the Pilot directory. If it passes, run the second command to update the GhaylStack source.
 
 ~~~sh
 node stack/install.mjs ../ghaylstack --check
@@ -101,6 +101,6 @@ The [read-only MCP tools](docs/en/GUIDE.md#mcp) expose command and sequence prev
 - **Desktop control** requires a separate opt-in session and approval for each action. Check the result in the target app. Window checks cannot distinguish tabs or eliminate every focus change. macOS wheel input and Wayland keyboard and wheel input are unavailable.
 - **Voice, image guidance and suggested steps** need separately configured local Whisper or Ollama services and compatible models. You can edit the transcript and choose which image to share. Pilot never captures the screen continuously.
 
-Windows server control in this candidate requires Ctrl+Alt+F9 to be available. Press it to disable control for the session. The standalone CLI and other platforms have no global stop key. Signed installation and autonomous background control remain out of scope. Read the [operator guide](docs/en/GUIDE.md) before enabling desktop input.
+Windows server control requires Ctrl+Alt+F9 to be available. Press it to disable control for the session. The standalone CLI and other platforms have no global stop key. Signed installation and autonomous background control remain out of scope. Read the [operator guide](docs/en/GUIDE.md) before enabling desktop input.
 
 [Quick start](START-HERE.md) · [Roadmap](docs/en/PLAN.md) · [Development](DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Release checks](RELEASE-CHECKLIST.md) · [Security](SECURITY.md)
