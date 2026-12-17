@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet('capture', 'calculator', 'files', 'downloads', 'browser', 'scroll-up', 'scroll-down',
+    [ValidateSet('watch-stop', 'capture', 'calculator', 'files', 'downloads', 'browser', 'scroll-up', 'scroll-down',
                  'tab-next', 'tab-previous', 'zoom-in', 'zoom-out')]
     [string] $Action,
     [Parameter(Position = 1)]
@@ -13,13 +13,6 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-
-switch ($Action) {
-    'calculator' { Start-Process -FilePath "$env:SystemRoot\System32\calc.exe"; exit 0 }
-    'files'      { Start-Process -FilePath "$env:SystemRoot\explorer.exe"; exit 0 }
-    'downloads'  { Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList 'shell:Downloads'; exit 0 }
-    'browser'    { Start-Process -FilePath 'microsoft-edge:about:blank'; exit 0 }
-}
 
 # Group a shortcut into a single SendInput call, including the key releases.
 # The union preserves the native INPUT layout on both x86 and x64.
@@ -105,6 +98,48 @@ public static class PilotInput {
         return hit != IntPtr.Zero && GetAncestor(hit, 2 /* GA_ROOT */) == window;
     }
 
+    // Listen for Ctrl+Alt+F9 only. No keyboard hook or keystroke recording.
+    [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hwnd, int id, uint mods, uint key);
+    [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hwnd, int id);
+    [DllImport("user32.dll")] static extern int GetMessageW(IntPtr msg, IntPtr hwnd, uint min, uint max);
+
+    public static int Watch() {
+        if (!RegisterHotKey(IntPtr.Zero, 1, 0x4003, 0x78)) return 1;
+        IntPtr buffer = Marshal.AllocHGlobal(64); // MSG on 32-bit and 64-bit Windows
+        try {
+            // Release the registration if the parent disappears.
+            var parent = new System.Threading.Thread(() => {
+                try { Console.ReadLine(); } finally { Environment.Exit(0); }
+            });
+            parent.IsBackground = true;
+            parent.Start();
+            Console.WriteLine("READY");
+            Console.Out.Flush();
+            if (GetMessageW(buffer, IntPtr.Zero, 0x0312, 0x0312) <= 0) return 2;
+            Console.WriteLine("STOP");
+            Console.Out.Flush();
+            return 0;
+        } finally {
+            UnregisterHotKey(IntPtr.Zero, 1);
+            Marshal.FreeHGlobal(buffer);
+        }
+    }
+
+    // Observe a changed, stable foreground process only. Never inspect window text.
+    public static bool ChangedTo(string before, string expected) {
+        string current = Capture();
+        if (String.IsNullOrEmpty(before) || current == null || before == current) return false;
+        try {
+            int pid = Int32.Parse(current.Split(':')[1]);
+            using (var p = System.Diagnostics.Process.GetProcessById(pid)) {
+                string name = p.ProcessName.ToLowerInvariant();
+                bool match = expected == "calculator" ? (name == "calculatorapp" || name == "calculator") :
+                             expected == "browser" ? name == "msedge" : name == "explorer";
+                return match && current == Identity(GetForegroundWindow());
+            }
+        } catch { return false; }
+    }
+
     public static int Run(string action, int amount, string target) {
         Input[] events;
         switch (action) {
@@ -145,6 +180,26 @@ public static class PilotInput {
     }
 }
 '@
+
+if ($Action -eq 'watch-stop') { exit ([PilotInput]::Watch()) }
+
+if ($Action -in @('calculator', 'files', 'downloads', 'browser')) {
+    $before = [PilotInput]::Capture()
+    switch ($Action) {
+        'calculator' { Start-Process -FilePath "$env:SystemRoot\System32\calc.exe" }
+        'files'      { Start-Process -FilePath "$env:SystemRoot\explorer.exe" }
+        'downloads'  { Start-Process -FilePath "$env:SystemRoot\explorer.exe" -ArgumentList 'shell:Downloads' }
+        'browser'    { Start-Process -FilePath 'microsoft-edge:about:blank' }
+    }
+    for ($i = 0; $i -lt 12; $i++) {
+        if ([PilotInput]::ChangedTo($before, $Action)) {
+            [Console]::WriteLine('FOREGROUND')
+            break
+        }
+        Start-Sleep -Milliseconds 100
+    }
+    exit 0
+}
 
 if ($Action -eq 'capture') {
     $identity = [PilotInput]::Capture()

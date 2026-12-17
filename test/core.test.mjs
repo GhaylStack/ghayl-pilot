@@ -49,3 +49,34 @@ test('stopping focus capture creates no pending approval',async()=>{
  await assert.rejects(result,{name:'AbortError'});
  await assert.rejects(c.confirm(undefined));
 });
+
+test('100 synthetic stops across capture, approval, focus delay and dispatch',async()=>{
+ for(let i=0;i<100;i++){
+   const stage=i%4;
+   let release, calls=0, delays=0;
+   const block=()=>new Promise(resolve=>{release=resolve;});
+   const control=makeControl({enabled:true,capture:async()=>'target',
+     wait:async()=>{if(delays++===0?stage===0:stage===2)await block();},
+     execute:async()=>{calls++;await block();}
+   });
+   const pending=control.prepare('zoom in');
+   let task=pending;
+   if(stage!==0){
+     const {ticket}=await pending;
+     if(stage===1){
+       control.disable();
+       await assert.rejects(control.confirm(ticket));
+     }else{
+       task=control.confirm(ticket);
+       await new Promise(resolve=>setImmediate(resolve));
+     }
+   }
+   control.disable();
+   if(stage!==1){
+     release();
+     await assert.rejects(task,{name:'AbortError'});
+   }
+   await assert.rejects(control.prepare('open files'));
+   assert.equal(calls,stage===3?1:0);
+ }
+});

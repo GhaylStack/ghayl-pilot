@@ -34,3 +34,9 @@ npx playwright test tests/pilot/pilot.spec.ts
 ~~~
 
 Browser checks use the platform's simulated service responses for signed-in, denied and anonymous accounts. They cover English and mobile Arabic review, rejection and reset. Pilot stores command text only in component state and discards it when the user, tenant or impersonation context changes. No new privileged API or desktop actions are available in the Dashboard. A production deployment still needs the platform's usual authentication, configuration and tenant acceptance checks.
+
+## 1.2.0
+
+ابحث في مكتبة الأوامر بالعربية أو الإنجليزية. أضف أمرًا أو غيّر ترتيب الخطوات أو احذف إحداها. تعرض الخطوات أرقامًا توضيحية لكل تبويب. يمسح زر المسح القائمة والبحث. عند الترقية، طبّق الإضافة على نسخة نظيفة من غيل ستاك ثم راجع الفروق مع تعديلات مؤسستك.
+
+Search in either language, add a step, reorder or remove it. Browser steps show an illustrative per-tab state. Clear resets the search and list. For upgrades, apply this release to a clean platform checkout and review the diff against your existing integration. The installer refuses to overwrite edited files.

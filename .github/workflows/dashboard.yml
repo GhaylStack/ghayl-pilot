@@ -45,3 +45,14 @@ jobs:
           python3 scripts/package.py
           cp scripts/standalone-check.mjs platform/clients/dashboard/
           node platform/clients/dashboard/standalone-check.mjs "file://$GITHUB_WORKSPACE/dist/site/"
+          python3 scripts/verify.py
+      - name: Save verified distribution files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghayl-pilot-distribution
+          if-no-files-found: error
+          path: |
+            dist/site/Ghayl-Pilot.html
+            dist/site/Ghayl-Pilot.html.sha256
+            dist/site/ghayl-pilot-*-source.zip
+            dist/site/ghayl-pilot-*-source.zip.sha256

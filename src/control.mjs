@@ -40,10 +40,13 @@ export function makeControl({enabled=false, execute=windows?executeWindows:execu
       try {
         if(action.type!=='open') await wait(4000,undefined,{signal});
         signal.throwIfAborted();
-        await execute(action,{signal,target});
+        const result=await execute(action,{signal,target});
+        signal.throwIfAborted();
+        if(action.type==='open' && result?.foreground===true)return {sent:true,foreground:true};
         return {sent:true};
       } finally {running=null;}
     },
+    disable(){enabled=false;pending=null;running?.abort();},
     stop(){pending=null;running?.abort();}
   };
 }

@@ -9,3 +9,12 @@ export type Review = {
   steps: [];
 };
 export function previewSequence(text: string): Review;
+
+export function searchCommands(query?: string): LocalText[];
+export function appendCommand(text: string, command: string): string | null;
+export function rehearse(text: string): Array<{
+  app: 'browser' | 'calculator' | 'files' | 'downloads';
+  tab: number;
+  zoom: number;
+  position: number;
+}>;

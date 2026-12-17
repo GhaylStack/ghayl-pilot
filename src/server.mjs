@@ -2,6 +2,7 @@ import {createServer} from 'node:http';
 import {randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {watchWindowsStop} from './windows.mjs';
 import {makeControl} from './control.mjs';
 import {transcribeWav,inspectImage,suggestSteps} from './local-ai.mjs';
 
@@ -18,10 +19,18 @@ async function parseBody(req,max) {
   return data;
 }
 
-export async function startPilot({enabled=false,port=0,execute,capture,wait,planner=suggestSteps,transcribe=transcribeWav,inspect=inspectImage}={}){
+export async function startPilot({enabled=false,port=0,execute,capture,wait,watchStop=process.platform==="win32"&&!execute?watchWindowsStop:null,planner=suggestSteps,transcribe=transcribeWav,inspect=inspectImage}={}){
   const token=randomBytes(32).toString('hex');
   const control=makeControl({enabled,execute,capture,wait});
-  let origin, modelRequest=null;
+  let origin, modelRequest=null, closeWatcher, halted=false;
+  function halt(){
+    halted=true;
+    control.disable();
+    modelRequest?.abort();
+  }
+  function status(){
+    return {enabled:enabled&&!halted,halted,shortcut:!!closeWatcher&&!halted,platform:process.platform,version:'1.2.0'};
+  }
   const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -43,9 +52,10 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,plan
          req.headers['content-type']!=='application/json')return json(403,{error:'access'});
       const route=req.url.slice(5);
       const data=await parseBody(req,route==='vision'?4200000:route==='voice'?1300000:4096);
-      if(route==='status')return json(200,{enabled,platform:process.platform,version:'1.1.0'});
+      if(route==='status')return json(200,status());
       if(route==='stop'){control.stop();modelRequest?.abort();return json(200,{stopped:true});}
       if(route==='prepare'||route==='confirm'){
+        if(halted)return json(409,{error:'halted'});
         const onClose=()=>{if(!res.writableEnded)control.stop();};
         res.once('close',onClose);
         try{return json(200,route==='prepare'?await control.prepare(data.text):await control.confirm(data.ticket));}
@@ -69,11 +79,14 @@ export async function startPilot({enabled=false,port=0,execute,capture,wait,plan
   });
   await new Promise((ok,fail)=>{server.once('error',fail);server.listen(port,'127.0.0.1',ok);});
   origin='http://127.0.0.1:'+server.address().port;
-  return {origin,token,stop(){control.stop();modelRequest?.abort();server.close();server.closeAllConnections();}};
+  if(enabled && watchStop){
+    try{closeWatcher=await watchStop(halt);}catch{halt();}
+  }
+  return {origin,token,status,stop(){closeWatcher?.();control.disable();modelRequest?.abort();server.close();server.closeAllConnections();}};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const app=await startPilot({enabled:process.argv.slice(2).includes('--control')});
-  console.log('Ghayl Pilot · '+(process.argv.slice(2).includes('--control')?'Control enabled':'Preview')+'\n'+app.origin+'/#'+app.token+'\nKeep this URL private. Ctrl+C to stop.');
+  console.log('Ghayl Pilot · '+(app.status().halted?'Preview (stop shortcut unavailable)':app.status().shortcut?'Control enabled · Ctrl+Alt+F9 disables control':app.status().enabled?'Control enabled':'Preview')+'\n'+app.origin+'/#'+app.token+'\nKeep this URL private. Ctrl+C to stop.');
   const shutdown=()=>{app.stop();process.exit(0);};
   process.once('SIGINT',shutdown);process.once('SIGTERM',shutdown);
 }

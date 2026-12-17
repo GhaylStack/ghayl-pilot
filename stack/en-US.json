@@ -24,5 +24,13 @@
   "pilot.empty": "Line {{line}} is empty. Add a command or remove the blank line.",
   "pilot.tooLong": "Line {{line}} is too long. Use at most 512 characters per line.",
   "pilot.tooMany": "Line {{line}} exceeds the five-step limit. Preview the remaining commands separately.",
-  "pilot.invalid": "Check line {{line}}. Use a command to open an app or folder, switch tabs, zoom or scroll."
+  "pilot.invalid": "Check line {{line}}. Use a command to open an app or folder, switch tabs, zoom or scroll.",
+  "pilot.library": "Add a step from the library",
+  "pilot.search": "Search in Arabic or English",
+  "pilot.noMatch": "No matching commands.",
+  "pilot.limitHint": "Check the lines or remove a step before adding another.",
+  "pilot.frame": "Example · Tab {{tab}} · Zoom {{zoom}}% · Reading position {{position}}%",
+  "pilot.up": "Move step {{step}} up",
+  "pilot.down": "Move step {{step}} down",
+  "pilot.remove": "Remove step {{step}}"
 }

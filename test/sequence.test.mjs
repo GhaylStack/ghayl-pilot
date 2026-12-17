@@ -95,3 +95,28 @@ test('the earliest invalid line takes precedence and no preview state is shared'
   assert.equal(first.steps[1].plan.action.target, 'browser');
   assert.equal(previewSequence(input).steps[0].plan.action.target, 'browser');
 });
+
+test('library entries have matching intents in both languages and never append to invalid lists',async()=>{
+ const {searchCommands,appendCommand}=await import('../src/sequence.mjs');
+ assert.equal(searchCommands().length,10);
+ for(const {ar,en} of searchCommands()){
+   assert.deepEqual(previewSequence(ar).steps[0].plan.action,previewSequence(en).steps[0].plan.action);
+ }
+ assert.equal(searchCommands('تَحميلات')[0].en,'Open downloads');
+ assert.equal(searchCommands('CTRL shift')[0].ar,'التبويب السابق');
+ assert.equal(appendCommand('next tab\n','zoom in'),'next tab\nzoom in');
+ assert.equal(appendCommand('type private','zoom in'),null);
+ assert.equal(appendCommand('zoom in\n'.repeat(5),'zoom in'),null);
+});
+test('simulation restores each tab, clamps positions, and rejects partial plans',async()=>{
+ const {rehearse}=await import('../src/sequence.mjs');
+ const states=rehearse('كبّرها شوي\nprevious tab\nscroll up 10\nscroll up\nnext tab');
+ assert.equal(states[0].zoom,110);
+ assert.equal(states[1].tab,2);
+ assert.equal(states[1].zoom,100);
+ assert.equal(states[2].position,0);
+ assert.equal(states[3].position,0);
+ assert.deepEqual(states[4],states[0]);
+ assert.deepEqual(rehearse('open files\nstop'),[]);
+ assert.deepEqual(rehearse('ودّيني للتنزيلات\nlaunch calculator').map(s=>s.app),['downloads','calculator']);
+});

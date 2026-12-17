@@ -2,6 +2,10 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
+  ArrowUp,
+  ArrowDown,
+  Plus,
+  X,
   BookOpen,
   CircleAlert,
   Eye,
@@ -19,7 +23,7 @@ import { PageHero, ToneIconTile } from "@/components/list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { previewSequence } from "./sequence.mjs";
+import { appendCommand, previewSequence, rehearse, searchCommands } from "./sequence.mjs";
 
 const errors = {
   empty: "pilot.empty",
@@ -61,6 +65,9 @@ function PilotWorkspace({ tenant }: { tenant?: string }) {
   const editor = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("");
   const [result, setResult] = useState<ReturnType<typeof previewSequence> | null>(null);
+  const [query, setQuery] = useState("");
+  const matches = searchCommands(query);
+  const frames = result?.status === "ready" ? rehearse(text) : [];
   const blocked = result?.status === "blocked";
   const samples = [
     { title: t("pilot.read"), input: t("pilot.sampleRead"), icon: BookOpen },
@@ -68,9 +75,25 @@ function PilotWorkspace({ tenant }: { tenant?: string }) {
     { title: t("pilot.tabs"), input: t("pilot.sampleTabs"), icon: Monitor },
   ];
 
+  function illustration(index: number) {
+    const frame = frames[index];
+    if (!frame || frame.app !== "browser") return null;
+    return t("pilot.frame", { tab: frame.tab + 1, zoom: frame.zoom, position: frame.position });
+  }
+
   function preview(value: string) {
     setText(value);
     setResult(previewSequence(value));
+  }
+
+  function revise(index: number, direction: -1 | 0 | 1) {
+    if (result?.status !== "ready") return;
+    const lines = result.steps.map((step) => step.text);
+    const [line] = lines.splice(index, 1);
+    if (direction) lines.splice(index + direction, 0, line);
+    if (lines.length) preview(lines.join("\n"));
+    else edit("");
+    editor.current?.focus();
   }
 
   function edit(value: string) {
@@ -153,6 +176,7 @@ function PilotWorkspace({ tenant }: { tenant?: string }) {
                   disabled={!text && !result}
                   onClick={() => {
                     edit("");
+                    setQuery("");
                     editor.current?.focus();
                   }}
                 >
@@ -161,6 +185,46 @@ function PilotWorkspace({ tenant }: { tenant?: string }) {
                 </Button>
               </div>
             </form>
+            <section className="space-y-2">
+              <label htmlFor="pilot-search" className="block text-sm font-medium">{t("pilot.library")}</label>
+              <input
+                id="pilot-search"
+                data-testid="pilot-search"
+                type="search"
+                dir="auto"
+                autoComplete="off"
+                spellCheck={false}
+                value={query}
+                placeholder={t("pilot.search")}
+                onChange={(event) => setQuery(event.target.value)}
+                className="w-full rounded-lg border border-[var(--color-input)] bg-[var(--color-background)] px-3 py-2 text-sm"
+              />
+              <div className="flex flex-wrap gap-2">
+                {matches.map((entry) => {
+                  const next = appendCommand(text, entry[language]);
+                  return (
+                    <Button
+                      type="button"
+                      key={entry.en}
+                      data-testid="pilot-add"
+                      variant="outline"
+                      size="sm"
+                      disabled={!next}
+                      onClick={() => {
+                        if (next) preview(next);
+                        editor.current?.focus();
+                      }}
+                    >
+                      <Plus aria-hidden />
+                      {entry[language]}
+                    </Button>
+                  );
+                })}
+              </div>
+              <p role="status" className="text-xs text-[var(--color-muted-foreground)]">
+                {!matches.length ? t("pilot.noMatch") : !appendCommand(text, "zoom in") ? t("pilot.limitHint") : null}
+              </p>
+            </section>
             <p className="border-t border-[var(--color-border)] pt-4 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
               {t("pilot.privacy")}
             </p>
@@ -189,6 +253,21 @@ function PilotWorkspace({ tenant }: { tenant?: string }) {
                         <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
                           {plan.guide[language]}
                         </p>
+                        <p data-testid="pilot-frame" className="mt-2 text-xs text-[var(--color-primary)]">{illustration(index)}</p>
+                        <div className="mt-2 flex gap-1">
+                          <Button type="button" variant="ghost" size="sm" disabled={!index}
+                            aria-label={t("pilot.up", { step: index + 1 })} onClick={() => revise(index, -1)}>
+                            <ArrowUp aria-hidden />
+                          </Button>
+                          <Button type="button" variant="ghost" size="sm" disabled={index === result.steps.length - 1}
+                            aria-label={t("pilot.down", { step: index + 1 })} onClick={() => revise(index, 1)}>
+                            <ArrowDown aria-hidden />
+                          </Button>
+                          <Button type="button" variant="ghost" size="sm"
+                            aria-label={t("pilot.remove", { step: index + 1 })} onClick={() => revise(index, 0)}>
+                            <X aria-hidden />
+                          </Button>
+                        </div>
                       </div>
                     </li>
                   ))}

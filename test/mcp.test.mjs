@@ -29,7 +29,7 @@ test('MCP requires the initialize handshake, honors ping and ignores notificatio
   assert.deepEqual(replies.map(r => r.id), [0, 1, 'p', 2, 3, 1]);
   assert.equal(replies[0].error.code, -32002);
   assert.equal(replies[1].result.protocolVersion, '2025-06-18');
-  assert.equal(replies[1].result.serverInfo.version, '1.1.0');
+  assert.equal(replies[1].result.serverInfo.version, '1.2.0');
   assert.deepEqual(replies[1].result.capabilities, { tools: { listChanged: false } });
   assert.deepEqual(replies[2].result, {});
   assert.equal(replies[3].error.code, -32002);
@@ -154,7 +154,7 @@ async def check():
     server = StdioServerParameters(command=sys.argv[1], args=[sys.argv[2]])
     async with stdio_client(server) as transport, ClientSession(*transport) as client:
         info = await client.initialize()
-        assert info.serverInfo.version == "1.1.0"
+        assert info.serverInfo.version == "1.2.0"
         catalog = await client.list_tools()
         assert {t.name for t in catalog.tools} == {"pilot_capabilities", "pilot_preview", "pilot_plan"}
         caps = await client.call_tool("pilot_capabilities", arguments={})
