@@ -1,5 +1,5 @@
 /** All matching happens locally. Dictated content retains its original spelling. */
-function normalize(value) {
+export function normalize(value) {
   return value.toLowerCase()
     .replace(/[\u0640\u064B-\u065F\u0670]/gu, '')
     .replace(/[أإآٱ]/gu, 'ا')
@@ -29,12 +29,12 @@ for (const [target, english, arabic] of [
   ['browser', ['browser', 'web browser'], ['المتصفح', 'متصفح الإنترنت']],
 ]) {
   const action = { type: 'open', target };
-  for (const name of english) register(action, ['open ' + name, 'open the ' + name]);
+  for (const name of english) register(action, ['open ' + name, 'open the ' + name, 'launch ' + name]);
   for (const name of arabic) {
     register(action, ['افتح ' + name, 'افتح لي ' + name, 'افتحلي ' + name]);
     if (target === 'files' || target === 'downloads') {
       const destination = 'ل' + name.replace(/^ال/u, 'ل');
-      register(action, ['ودني ' + destination, 'روح ' + destination]);
+      register(action, ['ودني ' + destination, 'روح ' + destination, 'ودّيني ' + destination, 'ودّيني إلى ' + name]);
     } else {
       register(action, ['شغل ' + name, 'شغل لي ' + name]);
     }
@@ -42,22 +42,22 @@ for (const [target, english, arabic] of [
 }
 
 register({ type: 'tab', direction: 'next' }, [
-  'next tab', 'switch to next tab', 'go to the next tab', 'التبويب التالي', 'التبويب اللي بعده', 'التبويب الجاي',
+  'next tab', 'switch to the next tab', 'روح للتاب الجاي', 'switch to next tab', 'go to the next tab', 'التبويب التالي', 'التبويب اللي بعده', 'التبويب الجاي',
   'علامة التبويب التالية', 'روح للتبويب التالي', 'انتقل للتبويب التالي', 'التاب التالي',
   'انتقل إلى التبويب التالي', 'التاب اللي بعده', 'روح للتاب اللي بعده', 'ودني للتبويب الجاي',
 ]);
 register({ type: 'tab', direction: 'previous' }, [
-  'previous tab', 'switch to previous tab', 'go to the previous tab', 'التبويب السابق', 'التبويب اللي قبله',
+  'previous tab', 'switch to the previous tab', 'رجعني للتاب السابق', 'switch to previous tab', 'go to the previous tab', 'التبويب السابق', 'التبويب اللي قبله',
   'علامة التبويب السابقة', 'ارجع للتبويب السابق', 'انتقل للتبويب السابق', 'التاب السابق',
   'انتقل إلى التبويب السابق', 'التاب اللي قبله', 'ارجع للتاب اللي قبله', 'ردني للتبويب اللي قبله',
 ]);
 register({ type: 'zoom', direction: 'in' }, [
   'zoom in', 'zoom in once', 'zoom in on the page', 'كبر', 'تكبير', 'كبر الصفحة', 'كبر العرض',
-  'كبر شوي', 'كبر لي الصفحة', 'زوم إن',
+  'كبر شوي', 'كبّرها شوي', 'كبر لي الصفحة', 'زوم إن',
 ]);
 register({ type: 'zoom', direction: 'out' }, [
   'zoom out', 'zoom out once', 'zoom out on the page', 'صغر', 'تصغير', 'صغر الصفحة', 'صغر العرض',
-  'صغر شوي', 'صغر لي الصفحة', 'زوم آوت',
+  'صغر شوي', 'صغّرها شوي', 'صغر لي الصفحة', 'زوم آوت',
 ]);
 
 const scroll = new Map();

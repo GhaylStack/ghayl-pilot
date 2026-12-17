@@ -23,7 +23,7 @@ function mount(lang='ar'){
  $('form').requestSubmit=()=>$('form').onsubmit({preventDefault(){}});
  const app={document:{getElementById:$,documentElement:element(),createElement:element,addEventListener(){},
                        querySelectorAll:q=>q==='[data-mode]'?modes:[]},
-  window:{addEventListener(){}},location:{search:'?lang='+lang},URLSearchParams,Date,
+  window:{addEventListener(){}},location:{search:'?lang='+lang},URLSearchParams,Date,clearTimeout,
   fetch(){throw Error('Unexpected network request');}
  };
  const bundle=html.split('<script type="module">')[1].split('</script>')[0];
@@ -61,4 +61,25 @@ test('official Ghayl mark is embedded in the offline file and the header switche
  assert.equal($('brand').textContent,'غيل بايلوت');
  $('lang').onclick();
  assert.equal($('brand').textContent,'Ghayl Pilot');
+});
+
+test('search, edit, change language, and discard a rehearsal locally',()=>{
+ const $=mount('en');
+ $('sequence').onclick();
+ $('search').value='تكبير';$('search').oninput();
+ $('entries').children[0].onclick();
+ assert.equal($('batch').value,'Zoom in');
+ $('search').value='next';$('search').oninput();
+ $('entries').children[0].onclick();
+ $('steps').children[1].onclick();
+ assert.match($('metrics').textContent,/Tab 2.*100%/);
+ $('earlier').onclick();
+ assert.equal($('batch').value,'Next tab\nZoom in');
+ $('lang').onclick();
+ assert.match($('metrics').textContent,/التبويب 2/);
+ $('removeStep').onclick();
+ assert.equal($('batch').value,'Zoom in');
+ $('erase').onclick();
+ assert.equal($('batch').value,'');
+ assert.equal($('practice').hidden,true);
 });

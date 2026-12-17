@@ -16,6 +16,8 @@ Start with [local setup](../../START-HERE.md). The offline HTML file and the pub
 
 Choose **Steps**, enter one command per line and select **Review**. Up to five open, tab, scroll or zoom commands can be checked together. The whole list is rejected if any command fails. Select a step to preview it. There is no batch execution. The optional AI plan uses a separate model.
 
+In Steps, search for “zoom” in the library and choose an entry to append it. Press Ctrl+Enter to review. Select a step to reorder or remove it. Three sample tabs each keep their own zoom and reading position, starting halfway down the page. The figures are illustrative. Browser shortcuts return to the sample browser after a folder or calculator example.
+
 ## Experimental opt-in control
 
 Use an ordinary account, a test window and non-sensitive data. Stop the preview process first. Run the following and open the new private URL on the same computer. Its fragment contains a session token.
@@ -26,7 +28,7 @@ node src/server.mjs --control
 
 1. Preview “open calculator”, choose **Review action** and then **Allow once** within 30 seconds. Opening an application dispatches immediately upon approval.
 2. For shortcuts or scrolling, select the intended window within four seconds after **Review action**. Keep it focused until capture completes. Return to Pilot to approve, then return to that same window within four seconds. For scrolling, place the pointer over it. A mismatch blocks input. The check cannot distinguish tabs in one window or eliminate last-instant focus changes.
-3. Use Cancel or Esc while Pilot has focus. Ctrl+C in the terminal stops the server. There is no global emergency hotkey. Input already sent cannot be recalled.
+3. Use Cancel or Esc while Pilot has focus. Ctrl+C in the terminal stops the server. On Windows, Ctrl+Alt+F9 disables server control from any window and cancels pending approvals. If registration fails or the listener exits, preview remains available. Restart the server to request control again. This shortcut excludes standalone CLI commands and other operating systems. A matching foreground process after launch cannot confirm a folder or tab. Input already sent cannot be recalled.
 4. Check the actual result in the application before repeating. Dispatch is not visual verification.
 
 Alternatively run `node src/cli.mjs --execute "open calculator"` from an interactive terminal. Type YES when prompted. Never put private text in shell arguments.

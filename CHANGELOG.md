@@ -1,3 +1,9 @@
+# 1.2.0-rc.1 · Release candidate · نسخة مرشحة
+
+Search ten bilingual command examples, build and reorder a five-step sequence, and review a simulated browser in the standalone app or GhaylStack Dashboard. Windows server control adds Ctrl+Alt+F9 and a foreground process check after launch. The build includes SHA-256 files for both the offline app and source archive. See [test scope](docs/TEST-EVIDENCE.md).
+
+ابحث بين عشرة أمثلة باللغتين ورتّب حتى خمس خطوات في التطبيق أو لوحة غيل. تبيّن المحاكاة أثر الخطوات على ثلاثة تبويبات. يضيف خادم ويندوز اختصارًا لتعطيل التحكم وفحصًا لاسم العملية في المقدمة بعد الفتح. تتضمن الحزمة بصمة للتطبيق وأخرى للمصدر.
+
 # 1.1.0 · GhaylStack Dashboard
 
 Open Pilot in the GhaylStack sidebar after adding it to the dashboard. The native page adopts the signed-in workspace theme and language. Review up to five steps locally without sending command text to the server. The standalone file, handbook and product pages now use the GhaylStack mark.

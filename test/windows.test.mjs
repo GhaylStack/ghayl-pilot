@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import os from 'node:os';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { captureWindowsTarget, executeWindows } from '../src/windows.mjs';
+import { EventEmitter } from 'node:events';
+import { PassThrough } from 'node:stream';
+import { captureWindowsTarget, executeWindows, watchWindowsStop } from '../src/windows.mjs';
 
 const target = '9007199254740993:5040';
 const helper = fileURLToPath(new URL('../src/windows.ps1', import.meta.url));
@@ -159,3 +161,44 @@ if (os.platform() === 'win32') {
       { env: { ...process.env, PILOT_TEST_HELPER: helper }, windowsHide: true, timeout: 15_000 });
   });
 }
+
+test('only exact foreground evidence for a launch crosses the Windows boundary', async t => {
+  let reply = 'FOREGROUND\r\n';
+  fakeWindows(t, (_exe, _args, _opts, done) => done(null, reply));
+  assert.deepEqual(await executeWindows(examples[0][0]), {foreground:true});
+  assert.equal(await executeWindows(examples[6][0], {target}), undefined);
+  for (reply of ['', 'FOREGROUND\nprivate data\n', '123:456']) {
+    assert.equal(await executeWindows(examples[0][0]), undefined);
+  }
+});
+
+test('the stop listener handles split frames, loss, cancellation and registration failure', async t => {
+  fakeWindows(t, () => assert.fail());
+  let child, count = 0;
+  t.mock.method(childProcess, 'spawn', (_exe, args, options) => {
+    assert.equal(options.shell, false);
+    assert.equal(args.at(-1), 'watch-stop');
+    child = Object.assign(new EventEmitter(), {
+      stdin:new PassThrough(),stdout:new PassThrough(),kill(){this.killed=true;}
+    });
+    return child;
+  });
+  for (const reason of ['STOP', 'exit', 'cancel', 'failure']) {
+    count = 0;
+    const task = watchWindowsStop(() => count++);
+    if (reason === 'failure') {
+      child.emit('exit',1);
+      await assert.rejects(task,/unavailable/);
+      continue;
+    }
+    child.stdout.write('RE');
+    child.stdout.write('ADY\r\n');
+    const close = await task;
+    if (reason === 'STOP') child.stdout.write('STOP\n');
+    if (reason === 'cancel') close();
+    child.emit('exit',0);
+    close();
+    assert.equal(child.killed,true);
+    assert.equal(count,reason === 'cancel' ? 0 : 1);
+  }
+});

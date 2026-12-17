@@ -48,3 +48,30 @@ test('planner offers steps without creating a consent ticket',async t=>{
  assert.equal((await post('confirm',{ticket:'open files'})).status,400);
  assert.deepEqual(actions,[]);
 });
+
+test('a missing or lost shortcut leaves the server in preview and invalidates consent',async t=>{
+ for(const unavailable of [true,false]){
+   let stop;
+   const {post}=await setup(t,{enabled:true,execute:()=>assert.fail(),watchStop:async halt=>{
+     if(unavailable)throw Error('busy');
+     stop=halt;
+     return ()=>{};
+   }});
+   let ticket;
+   if(!unavailable){
+     assert.equal((await post('status').then(r=>r.json())).shortcut,true);
+     ({ticket}=await post('prepare',{text:'افتح الملفات'}).then(r=>r.json()));
+     stop();
+   }
+   const status=await post('status').then(r=>r.json());
+   assert.equal(status.halted,true);
+   assert.equal(status.enabled,false);
+   assert.equal((await post('confirm',{ticket})).status,409);
+   assert.equal((await post('prepare',{text:'open files'})).status,409);
+ }
+});
+test('only an app observation flag is reported after an approved launch',async t=>{
+ const {post}=await setup(t,{enabled:true,execute:async()=>({foreground:true,private:'hidden'})});
+ const {ticket}=await post('prepare',{text:'open files'}).then(r=>r.json());
+ assert.deepEqual(await post('confirm',{ticket}).then(r=>r.json()),{sent:true,foreground:true});
+});

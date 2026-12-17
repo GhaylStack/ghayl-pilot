@@ -24,8 +24,11 @@ async function guardPreview(page: Page) {
     const mutation = !["GET", "HEAD", "OPTIONS"].includes(request.method());
     const leaked = request.url().includes("pilot-sentinel-947") ||
       request.postData()?.includes("pilot-sentinel-947");
+    // The dashboard shell requests a short-lived event-stream token on mount.
+    const streamToken = request.method() === "POST" && url.pathname === "/api/v1/sse/token" &&
+      !url.search && !request.postData();
     if (leaked || /^\/api\/v\d+\/pilot(?:\/|$)/.test(url.pathname) ||
-        (mutation && !url.pathname.endsWith("/negotiate"))) {
+        (mutation && !streamToken && !url.pathname.endsWith("/negotiate"))) {
       violations.push(request.method());
       await route.abort();
       return;
@@ -91,4 +94,28 @@ test.describe("Ghayl Pilot (/pilot)", () => {
     await expect(page).toHaveURL(/\/login(?:\?|$)/);
     await expect(page.getByTestId("pilot-command")).toHaveCount(0);
   });
+});
+
+test("library builds a private, bounded, editable sequence", async ({ page }) => {
+  await openPilot(page, "en-US", true);
+  const search = page.getByTestId("pilot-search");
+  await expect(search).toBeVisible();
+  const add = page.getByTestId("pilot-add").first();
+  const violations = await guardPreview(page);
+  await search.fill("pilot-sentinel-947");
+  await expect(page.getByTestId("pilot-add")).toHaveCount(0);
+  await search.fill("تكبير");
+  await add.click();
+  await expect(page.getByTestId("pilot-frame")).toContainText("110%");
+  await search.fill("next");
+  await add.click();
+  await page.getByRole("button", { name: "Move step 2 up" }).click();
+  await expect(page.getByTestId("pilot-command")).toHaveValue("Next tab\nZoom in");
+  await page.getByRole("button", { name: "Remove step 2" }).click();
+  for (let i = 0; i < 4; i++) await add.click();
+  await expect(add).toBeDisabled();
+  await expect(page.getByTestId("pilot-step")).toHaveCount(5);
+  await page.getByTestId("pilot-reset").click();
+  await expect(search).toHaveValue("");
+  expect(violations).toEqual([]);
 });

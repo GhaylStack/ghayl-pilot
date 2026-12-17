@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Ghayl Pilot 1.1.0 · User guide</title>
+  <title>Ghayl Pilot 1.2.0-rc.1 · User guide</title>
   <meta name="description" content="Preview desktop shortcuts, check up to five steps offline and configure Ghayl Pilot for local use or read-only MCP access.">
   <link rel="alternate" hreflang="ar" href="../ar/index.html">
   <link rel="stylesheet" href="../guide.css">
@@ -33,12 +33,13 @@
   </nav>
   <article>
     <section id="start">
-      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release 1.1.0</a>
+      <strong>Release candidate <bdi>1.2.0-rc.1</bdi></strong>
+      <a class="edition" href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Stable 1.1.0</a>
       <h1>Ghayl Pilot user guide</h1>
       <p class="intro">Learn a shortcut or check a sequence of desktop commands in Arabic or English. The offline app works without an account, a model or a local server.</p>
       <div class="actions">
         <a class="primary" href="../../demo.html?lang=en">Try in browser</a>
-        <a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Save offline app</a>
+        <a href="../../Ghayl-Pilot.html" download="Ghayl-Pilot.html">Save offline app</a>
       </div>
       <h3>Try your first shortcut</h3>
       <ol>
@@ -70,6 +71,7 @@
     </section>
     <section id="steps">
       <h2>Review a sequence offline</h2>
+      <p>In Steps, search for “zoom” in the library and choose an entry to append it. Press Ctrl+Enter to review. Select a step to reorder or remove it. Three sample tabs each keep their own zoom and reading position, starting halfway down the page. The figures are illustrative. Browser shortcuts return to the sample browser after a folder or calculator example. <a href="../../demo.html?lang=en&amp;mode=steps">Try the simulation</a></p>
       <p>Choose <strong>Steps</strong>, paste the lines below and select <strong>Review</strong>. Select a step to see its individual preview.</p>
       <pre dir="ltr"><code>open browser
 zoom in
@@ -79,7 +81,7 @@ scroll down 2</code></pre>
     </section>
     <section id="local">
       <h2>Run a local session</h2>
-      <p><a download href="../../ghayl-pilot-1.1.0-source.zip">Download the source ZIP</a> and its <a download href="../../ghayl-pilot-1.1.0-source.zip.sha256">SHA-256 checksum</a>. Extract the archive and open a terminal in the folder containing <code>package.json</code>. Use Node.js 22.13 or later. No npm packages are required.</p>
+      <p><a download href="../../ghayl-pilot-1.2.0-rc.1-source.zip">Download the source ZIP</a> and its <a download href="../../ghayl-pilot-1.2.0-rc.1-source.zip.sha256">SHA-256 checksum</a>. Extract the archive and open a terminal in the folder containing <code>package.json</code>. Use Node.js 22.13 or later. No npm packages are required.</p>
       <pre dir="ltr"><code>node --version
 node src/cli.mjs "open downloads"
 node src/server.mjs</code></pre>
@@ -91,7 +93,7 @@ node src/server.mjs</code></pre>
       <p>Sign in and select <strong>Ghayl Pilot</strong> in the sidebar, or open <code>/pilot</code>. Your account needs <code>Permissions.Dashboard.View</code>. The page uses your organization’s language, branding and theme.</p>
       <p>Enter one to five supported commands, one per line, using the <a href="#steps">sequence example</a>. The browser checks the list locally. It never sends your command text to a server or executes the steps.</p>
       <h3>Install the dashboard page from source</h3>
-      <p>Check out GhaylStack at <code>v1.1.0</code> in a folder named <code>ghaylstack</code>. Extract the <a download href="../../ghayl-pilot-1.1.0-source.zip">Pilot 1.1.0 source ZIP</a> beside that folder. In the extracted Pilot folder, run the check first. If it succeeds, run the second command to install the integration.</p>
+      <p>Check out GhaylStack at <code>v1.1.0</code> in a folder named <code>ghaylstack</code>. Extract the <a download href="../../ghayl-pilot-1.2.0-rc.1-source.zip">Pilot 1.2.0-rc.1 source ZIP</a> beside that folder. In the extracted Pilot folder, run the check first. If it succeeds, run the second command to install the integration.</p>
       <pre dir="ltr"><code>node stack/install.mjs ../ghaylstack --check
 node stack/install.mjs ../ghaylstack</code></pre>
       <p>Launch GhaylStack as usual and open <code>/pilot</code> with an authorized account. See the <a href="https://github.com/GhaylStack/ghayl-pilot/blob/v1.1.0/stack/README.md">integration guide</a> for details.</p>
@@ -118,7 +120,7 @@ args = ["C:/Ghayl/ghayl-pilot/src/mcp.mjs"]</code></pre>
         <li>For a shortcut or scroll, select <strong>Review action</strong>, then focus the target window within four seconds. Hold focus until Pilot identifies it. Return to Pilot and approve only if the action is correct.</li>
         <li>Switch back to the same target window within four seconds of approval. For scrolling, place the pointer over that window. Check the result in the app before trying another step.</li>
       </ol>
-      <p class="note"><strong>Cancel</strong> or <kbd>Esc</kbd> works while Pilot has focus. There is no global stop key. A sent action cannot be recalled. A window check cannot detect tab changes within that window or prevent last-instant focus changes.</p>
+      <p class="note"><strong>Cancel</strong> or <kbd>Esc</kbd> works while Pilot has focus. On Windows, Ctrl+Alt+F9 disables server control from any window and cancels pending approvals. If registration fails or the listener exits, preview remains available. Restart the server to request control again. This shortcut excludes standalone CLI commands and other operating systems. A matching foreground process after launch cannot confirm a folder or tab. A sent action cannot be recalled. A window check cannot detect tab changes within that window or prevent last-instant focus changes.</p>
       <h3>System requirements</h3>
       <ul>
         <li><strong>Windows</strong> uses Windows PowerShell under your existing script policy. If the policy blocks it, stay in preview and ask your administrator.</li>
@@ -148,7 +150,7 @@ args = ["C:/Ghayl/ghayl-pilot/src/mcp.mjs"]</code></pre>
 </main>
 <footer class="wrap">
   <a href="../../index.en.html">Ghayl Pilot home</a>
-  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release 1.1.0</a>
+  <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Stable 1.1.0</a>
   <a href="#start">Back to top ↑</a>
 </footer>
 </body>

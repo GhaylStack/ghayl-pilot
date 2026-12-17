@@ -18,8 +18,11 @@ files = [p for p in root.iterdir() if p.is_file() and
 for name in ['.github', 'src', 'web', 'test', 'docs', 'site', 'scripts', 'branding', 'stack']:
     files.extend(p for p in (root / name).rglob('*') if p.is_file() and
                  p.suffix.lower() in {'.md','.ps1','.mjs','.js','.html','.css','.py','.yml','.svg','.json','.tsx','.ts','.mts'})
+for lang in ['ar', 'en']:
+    for suffix in ['', '-mobile']:
+        files.append(root/'branding'/'showcase'/('pilot-'+lang+suffix+'.png'))
 with ZipFile(source,'w') as archive:
-    for p in sorted(files):
+    for p in sorted(files, key=lambda item: item.relative_to(root).as_posix()):
         if p.is_symlink() or not p.resolve().is_relative_to(root):
             raise ValueError('Refusing a symlink outside the source tree')
         info = ZipInfo(prefix + '/' + p.relative_to(root).as_posix(),(2026,12,15,0,0,0))
@@ -35,6 +38,9 @@ for name in ['index.html','index.en.html','pilot.css','pilot.js','mark.svg','fav
 shutil.copytree(root/'site'/'docs', web/'docs', dirs_exist_ok=True)
 for p in [source,checksum]:
     shutil.copyfile(p,web/p.name)
-shutil.copyfile(root/'Ghayl-Pilot.html',web/'demo.html')
+app = root/'Ghayl-Pilot.html'
+shutil.copyfile(app,web/'demo.html')
+shutil.copyfile(app,web/app.name)
+(web/(app.name+'.sha256')).write_bytes((sha256(app.read_bytes()).hexdigest()+'  '+app.name+'\n').encode('ascii'))
 (web/'.nojekyll').write_bytes(b'')
 print(checksum.read_text().strip())

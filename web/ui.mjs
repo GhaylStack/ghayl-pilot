@@ -1,7 +1,8 @@
 import {planCommand} from './core.mjs';
-import {previewSequence} from './sequence.mjs';
+import {previewSequence,searchCommands,appendCommand,rehearse} from './sequence.mjs';
 const $=id=>document.getElementById(id);
 const token=location.protocol==='http:' && location.hostname==='127.0.0.1'?location.hash.slice(1):'';
+let shortcut=false,halted=false,expiry;
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',mode='preview',enabled=false,connected=false,platform='',logs=[],busy=false,serial=0,recorder=null,active=null;
 const tr=(a,b)=>lang==='ar'?a:b;
 const label=(id,a,b)=>$(id).textContent=tr(a,b);
@@ -33,6 +34,9 @@ function render(){
  document.title=tr('غيل بايلوت · غيل ستاك','Ghayl Pilot · GhaylStack');
  label('lang','English','العربية');
  $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
+ $('safety').hidden=!shortcut&&!halted;
+ $('safety').textContent=halted?tr('التحكم متوقف. أعد تشغيل الخادم لتجربة التحكم مجددًا.','Control disabled. Restart the server to request control again.'):
+   tr('لإيقاف التحكم من أي نافذة اضغط Ctrl+Alt+F9.','Press Ctrl+Alt+F9 from any window to disable control.');
  label('state',enabled?'تحكّم تجريبي بموافقتك':connected?'جلسة محلية':'معاينة الأوامر محليًا',enabled?'Experimental control':connected?'Local session':'Offline command preview');
  label('hero',mode==='vision'?'اسأل عن صورة':mode==='guide'?'كيف أنفّذ الأمر؟':'ما الذي تريد تنفيذه؟',mode==='vision'?'Ask about an image':mode==='guide'?'How do I do this?':'What would you like to do?');
  label('subtitle',mode==='vision'?'اختر لقطة شاشة للحصول على إرشادات.':'جرّب أمرًا بالعربية أو الإنجليزية.',mode==='vision'?'Select a screenshot for guidance.':'Try a command in Arabic or English.');
@@ -88,10 +92,131 @@ function render(){
    $('command').placeholder=tr('افتح المتصفح ثم كبّر الصفحة','Open browser, then zoom in');
    label('notice','يحتاج التخطيط إلى نموذج Ollama محلي. لا تُنفَّذ الخطوات تلقائيًا.','Requires local Ollama. Steps never run automatically.');
  }
+ $('library').hidden=mode==='plan'||mode==='vision';
+ $('erase').hidden=!batch;
+ label('erase','مسح','Clear');
+ label('libraryTitle','مكتبة الأوامر','Command library');
+ $('search').placeholder=tr('ابحث بالعربية أو الإنجليزية','Search in either language');
+ renderLibrary();
  label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
  label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
- label('foot','غيل ستاك  ·  غيل بايلوت 1.1.0 · يُمسح السجل عند إعادة تحميل الصفحة.','GhaylStack  ·  Ghayl Pilot 1.1.0 · History clears on reload.');
+ label('foot','غيل ستاك  ·  غيل بايلوت ⁦1.2.0-rc.1⁩ · يُمسح السجل عند إعادة تحميل الصفحة.','GhaylStack  ·  Ghayl Pilot 1.2.0-rc.1 · History clears on reload.');
  label('cancel','إلغاء','Cancel');renderLog();draw();
+}
+function renderLibrary(){
+ const entries=$('entries'),batch=mode==='sequence';
+ const items=searchCommands($('search').value);
+ entries.replaceChildren();
+ $('count').textContent=String(items.length);
+ const full=batch&&appendCommand($('batch').value,'zoom in')===null;
+ $('tip').textContent=!items.length?tr('لم نجد أمرًا مطابقًا.','No matching commands.'):
+   full?tr('راجع الأسطر أو احذف خطوة للإضافة.','Check the lines or remove a step to add more.'):
+   batch?tr('اختر أمرًا لإضافته إلى الخطوات.','Choose a command to add a step.'):
+   tr('اختر أمرًا لتجربته.','Choose a command to try it.');
+ for(const item of items){
+   const button=document.createElement('button'),name=document.createElement('span'),icon=document.createElement('span');
+   name.textContent=item[lang];
+   icon.textContent=batch?'+':tr('←','→');
+   icon.setAttribute('aria-hidden','true');
+   button.append(name,icon);
+   button.disabled=full||busy;
+   button.onclick=()=>{
+     if(busy)return;
+     if(batch){
+       const next=appendCommand($('batch').value,item[lang]);
+       if(next===null)return;
+       $('batch').value=next;
+     }else $('command').value=item[lang];
+     if(batch)reviewSteps(previewSequence($('batch').value).steps.length-1);
+     else $('form').requestSubmit();
+     $(batch?'batch':'command').focus();
+   };
+   entries.append(button);
+ }
+}
+
+function reviewSteps(index=0){
+ const text=$('batch').value;
+ const group=previewSequence(text);
+ reset();renderLibrary();
+ $('steps').replaceChildren();$('steps').hidden=true;
+ if(group.status!=='ready'){
+   const messages={
+     'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
+     'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
+     'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
+     'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
+   };
+   return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
+ }
+ const frames=rehearse(text),lines=group.steps.map(step=>step.text);
+ const buttons=group.steps.map(({plan},i)=>{
+   const button=document.createElement('button');
+   button.textContent=(i+1)+' · '+plan.summary[lang];
+   button.onclick=()=>select(i);
+   $('steps').append(button);
+   return button;
+ });
+ function revise(delta){
+   const [line]=lines.splice(index,1);
+   if(delta)lines.splice(index+delta,0,line);
+   $('batch').value=lines.join('\n');
+   if(lines.length)reviewSteps(Math.min(index+delta,lines.length-1));
+   else clearSteps();
+   $('batch').focus();
+ }
+ function select(i){
+   index=i;
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   const {plan}=group.steps[i];
+   show(tr('إرشاد الخطوة','Step guide'),plan.summary[lang],plan.guide[lang]);
+   $('single').hidden=!enabled;
+   label('single','عاين كأمر منفرد','Preview as a single command');
+   $('single').onclick=()=>{
+     setMode('preview');
+     $('command').value=lines[i];
+     $('form').requestSubmit();
+   };
+   $('counter').textContent=(i+1)+' / '+lines.length;
+   screenExample(frames[i]);
+   $('earlier').disabled=!i;
+   $('later').disabled=i===lines.length-1;
+ }
+ label('sample','محاكاة توضيحية','Illustrative simulation');
+ label('earlier','↑ تقديم','↑ Move up');label('later','↓ تأخير','↓ Move down');
+ label('removeStep','حذف الخطوة','Remove step');
+ $('earlier').onclick=()=>revise(-1);
+ $('later').onclick=()=>revise(1);
+ $('removeStep').onclick=()=>revise(0);
+ $('practice').hidden=false;$('steps').hidden=false;
+ select(index);
+}
+
+function screenExample({app,tab,position,zoom}){
+ const browser=app==='browser';
+ const titles=tr(['دليل غيل','المشاريع','الأخبار'],['Ghayl handbook','Projects','News']);
+ $('tabs').replaceChildren();
+ $('tabs').hidden=!browser;
+ $('screen').dataset.app=app;
+ $('metrics').hidden=!browser;
+ if(browser){
+   titles.forEach((title,i)=>{
+     const name=document.createElement('span');
+     name.textContent=title;
+     if(i===tab)name.classList.add('current');
+     $('tabs').append(name);
+   });
+   $('screenTitle').textContent=titles[tab];
+   $('screenBody').textContent=tr('القسم ','Section ')+(1+position/5);
+   $('screen').style?.setProperty('--zoom',zoom+'%');
+   $('metrics').textContent=tr('التبويب ','Tab ')+(tab+1)+tr('  ·  التكبير ','  ·  Zoom ')+zoom+tr('٪  ·  موضع القراءة ','%  ·  Reading position ')+position+tr('٪','%');
+ }else{
+   $('screenTitle').textContent={calculator:tr('الحاسبة','Calculator'),files:tr('الملفات','Files'),downloads:tr('التنزيلات','Downloads')}[app];
+   $('screenBody').textContent=app==='calculator'?'8 × 7 = 56':app==='files'?tr('المستندات · الصور · التنزيلات','Documents · Pictures · Downloads'):'Ghayl-Pilot.html';
+ }
+}
+function clearSteps(){
+ $('batch').value='';reset();$('steps').hidden=true;renderLibrary();$('batch').focus();
 }
 function renderLog(){
  $('list').replaceChildren();$('empty').hidden=logs.length>0;$('clear').hidden=!logs.length;
@@ -111,10 +236,12 @@ function show(kind,summary,details='',warn=false){
 }
 function lock(value){
  busy=value;
- for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button'))b.disabled=value;
+ for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button,#search,#entries button'))b.disabled=value;
  $('cancel').hidden=!value;
 }
 function reset(){
+ clearTimeout(expiry);
+ $('practice').hidden=true;
  serial++;$('run').onclick=null;$('result').hidden=true;$('run').hidden=true;
 }
 function abort(){
@@ -133,10 +260,22 @@ async function verify(plan,text){
   const ready=await request('prepare',{text},active.signal);if(id!==serial)return;
   show(tr('تأكيد الإجراء','Confirm action'),ready.summary[lang],plan.action.type==='open'?tr('سيُرسل طلب الفتح فور الموافقة.','The launch request is sent on approval.'):tr('بعد الموافقة عُد خلال ٤ ثوانٍ إلى النافذة التي اخترتها. ضع المؤشر فوقها للتمرير.','After approval, return to the same window within 4 seconds. For scrolling, place the pointer over it.'));
   $('run').hidden=false;label('run','السماح مرة واحدة','Allow once');
+  expiry=setTimeout(()=>{
+    if(id!==serial)return;
+    reset();lock(false);
+    show(tr('انتهت المهلة','Expired'),tr('انتهت صلاحية الموافقة. عاين الأمر من جديد.','Approval expired. Preview the command again.'),'',true);
+  },30000);
   $('run').onclick=async()=>{
+    clearTimeout(expiry);
+    $('run').onclick=null;
     show(tr('تنفيذ','Dispatch'),plan.action.type==='open'?tr('جارٍ الفتح…','Opening…'):tr('انتقل الآن إلى النافذة المطلوبة.','Focus your target now.'));
     try{
-     await request('confirm',{ticket:ready.ticket},active.signal);if(id!==serial)return;
+     const sent=await request('confirm',{ticket:ready.ticket},active.signal);if(id!==serial)return;
+     if(sent.foreground){
+       remember(plan,'ظهرت نافذة التطبيق','App in foreground');
+       show(tr('ظهرت نافذة التطبيق','App in foreground'),ready.summary[lang],tr('تطابق اسم العملية في المقدمة. تحقّق بنفسك من المجلد أو التبويب.','The foreground process name matched. Check the folder or tab yourself.'));
+       return;
+     }
      remember(plan,'أُرسل','Sent');show(tr('أُرسل الأمر للنظام','Dispatched to OS'),ready.summary[lang],tr('تحقق من النتيجة على جهازك.','Check the result on your device.'));
     }catch{if(id===serial)error();}
     finally{if(id===serial)lock(false);}
@@ -149,21 +288,7 @@ function error(){
 $('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
  const text=$('command').value;
- if(mode==='sequence'){
-   const group=previewSequence($('batch').value);
-   $('steps').replaceChildren();$('steps').hidden=true;
-   if(group.status!=='ready'){
-     const messages={
-       'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
-       'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
-       'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
-       'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
-     };
-     return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
-   }
-   displaySteps(group.steps.map(s=>s.text));
-   return show(tr('معاينة محلية','Local preview'),tr('اختر خطوة لمراجعتها.','Choose a step to review.'),tr('يمكنك الرجوع إلى الخطوات لتعديلها.','Return to Steps to edit the list.'));
- }
+ if(mode==='sequence')return reviewSteps();
  if(mode==='vision')return askImage(text);
  if(mode==='plan')return askPlan(text);
  const plan=planCommand(text);
@@ -263,14 +388,42 @@ $('mic').onclick=async()=>{
  finally{if(id===serial)lock(false);}
 };
 $('clear').onclick=()=>{logs=[];renderLog();};
-$('lang').onclick=()=>{lang=tr('en','ar');$('steps').hidden=true;reset();render();};
+$('lang').onclick=()=>{
+ const index=$('practice').hidden?-1:parseInt($('counter').textContent,10)-1;
+ lang=tr('en','ar');$('steps').hidden=true;reset();render();
+ if(index>=0)reviewSteps(index);
+};
 $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
-$('batch').oninput=()=>{reset();$('steps').hidden=true;};
+$('search').oninput=renderLibrary;
+$('erase').onclick=clearSteps;
+$('batch').onkeydown=e=>{
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}
+};
+$('batch').oninput=()=>{reset();$('steps').hidden=true;renderLibrary();};
 $('command').oninput=()=>{reset();$('steps').hidden=true;};$('file').onchange=reset;
 $('cancel').onclick=abort;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else reset();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else {reset();$('steps').hidden=true;}}});
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
 window.addEventListener('resize',draw);
 window.addEventListener('pagehide',()=>{if(busy){active?.abort();recorder?.cancel();}});
-render();
-if(token)request('status').then(info=>{enabled=info.enabled;platform=info.platform;connected=true;render();}).catch(()=>{});
+if(new URLSearchParams(location.search).get('mode')==='steps'){
+ mode='sequence';render();$('examples').children[0].onclick();
+}else render();
+async function checkStatus(){
+ try{
+   const info=await request('status',{},AbortSignal.timeout(5000));
+   if(!connected||info.halted){
+     if(info.halted&&enabled&&busy)abort();
+     enabled=info.enabled;platform=info.platform;connected=true;
+     shortcut=info.shortcut;halted=info.halted;
+     if(halted){$('run').hidden=true;$('single').hidden=true;}
+     render();
+     if(enabled&&!$('practice').hidden)$('single').hidden=false;
+   }
+ }catch{
+   if(!connected)return;
+ }finally{
+   if(shortcut&&!halted)setTimeout(checkStatus,1500);
+ }
+}
+if(token)checkStatus();

@@ -40,6 +40,50 @@ nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);backgrou
 @media(max-width:430px){nav button{padding:6px 8px;white-space:nowrap}}
 #batch{resize:vertical;flex:1;min-width:0;line-height:1.7;border:0;background:transparent;padding:8px;color:inherit;font:inherit;outline:none}#batch::placeholder{color:var(--muted)}.inputline:has(#batch:not([hidden])){align-items:end}
 @media(max-width:520px){.inputline:has(#batch:not([hidden])){display:grid;grid-template-columns:1fr}#batch{width:100%}#steps button{max-width:100%;text-align:start}}
+
+.top,main{width:min(1140px,93%)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 294px;align-items:start;gap:22px}
+.primaryPane{min-width:0}
+.layout:not(:has(aside:not([hidden]))){display:block;max-width:840px;margin:auto}
+.top{height:68px}
+main{margin-top:24px}
+.intro{padding:24px 32px 30px;width:78%}
+h1{font-size:clamp(26px,3.3vw,38px);margin-top:6px}
+.workspace{padding:18px 28px 24px}
+#library{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;min-width:0}
+#count,#counter{background:var(--lite);border-radius:8px;color:var(--accent);padding:2px 10px;font-size:14px;font-weight:bold}
+#search{width:100%;background:var(--shell);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:16px 0 6px}
+#search::placeholder{color:var(--muted)}
+#entries{margin-top:12px}
+#entries button{width:100%;justify-content:space-between;padding:10px 8px;min-height:47px}
+#entries button+button{border-top:1px solid var(--line);border-radius:0}
+#entries button span:last-child{color:var(--accent);font-size:18px}
+button:disabled{cursor:default}
+#erase{color:var(--accent);white-space:nowrap}
+#steps{margin:12px 0}
+#steps button{background:var(--shell);color:var(--ink)}
+#steps button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:white}
+#result{margin-top:12px;padding:14px 18px}
+#practice{margin-top:18px}
+#scene{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 8px;background:var(--shell)}
+#tabs{display:flex;align-items:end;gap:4px;padding:6px 6px 0}
+#tabs span{padding:6px 14px;color:var(--muted);font-size:13px;border-radius:9px 9px 0 0}
+#tabs .current{background:var(--paper);color:var(--accent);font-weight:bold}
+#screen{padding:15px 20px;background:var(--paper);display:flex;gap:14px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+#screen[data-app=browser]{font-size:var(--zoom,100%)}
+#screen::before{content:'';width:50px;height:38px;border-radius:6px;background:linear-gradient(145deg,transparent 48%,#0e938d 49% 70%,#036976 71%),linear-gradient(35deg,#1acdc4 42%,#a4eee8 43%)}
+#screen:is([data-app=downloads],[data-app=files])::before{background:#edb757;border-top:6px solid #d59019}
+#screen[data-app=calculator]::before{background:radial-gradient(circle,#95f1ed 2px,transparent 3px) center/12px 12px #075e74}
+#screenBody{color:var(--muted)}
+#metrics{font-size:14px;padding:8px 16px;color:var(--muted)}
+.arrange{display:flex;gap:5px;flex-wrap:wrap}
+.arrange button{padding:6px 12px;border-color:var(--line)}
+#removeStep{color:var(--err);margin-inline-start:auto}
+@media(max-width:940px){.layout{grid-template-columns:1fr;gap:12px}#entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#entries button,#entries button+button{border:1px solid var(--line);border-radius:10px;text-align:start;gap:4px}.primaryPane{display:contents}#library{grid-row:3}#mast{margin-bottom:-12px}.session{grid-row:4}.layout:not(:has(aside:not([hidden]))) #mast{margin-bottom:0}}
+@media(max-width:620px){.intro{padding:20px;width:100%}.workspace,#library{padding:16px 14px}#tabs span{padding:6px;font-size:12px}.arrange button{font-size:13px;padding:5px 8px}#entries button{font-size:13px;padding:8px}.layout{grid-template-columns:minmax(0,1fr)}.actions{flex-wrap:wrap}#screen{gap:8px;padding:12px}#screen::before{width:32px;height:30px}}
+
+#safety{margin-bottom:12px;padding:10px 16px;background:var(--lite);color:var(--accent);border-radius:10px}
+.layout:has(#sequence[aria-pressed=true]) .session:has(#empty:not([hidden])){display:none}
 </style>
 </head>
 <body>
@@ -48,6 +92,7 @@ nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);backgrou
   <div class="tools"><button id="lang">English</button><button id="theme" class="circle" aria-label="المظهر">◐</button></div>
 </div></header>
 <main>
+ <div class="layout"><div class="primaryPane">
  <section id="mast">
    <canvas id="wave" aria-hidden="true"></canvas>
    <div class="intro">
@@ -56,25 +101,42 @@ nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);backgrou
    </div>
  </section>
  <section class="workspace">
+  <div id="safety" role="status" hidden></div>
   <nav id="modes"><button id="preview" data-mode="preview" aria-pressed="true"></button><button id="guide" data-mode="guide" aria-pressed="false"></button><button id="sequence" data-mode="sequence" aria-pressed="false"></button><button id="vision" data-mode="vision" aria-pressed="false" hidden></button><button id="plan" data-mode="plan" aria-pressed="false" hidden></button></nav>
   <form id="form" autocomplete="off">
    <div id="attachment" hidden><label for="file" id="filelabel"></label><input id="file" type="file" accept="image/png"></div>
    <div class="inputline">
-    <textarea id="batch" dir="auto" rows="4" spellcheck="false" hidden></textarea>
+    <textarea id="batch" dir="auto" rows="3" spellcheck="false" hidden></textarea>
     <input dir="auto" id="command" maxlength="512" required spellcheck="false" autocomplete="off">
     <button type="button" class="circle" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span id="rec" hidden>■</span></button>
     <button class="primary" id="submit"></button>
    </div>
   </form>
   <div class="examples" id="examples"></div>
-  <small id="notice"></small>
+  <div class="row"><small id="notice"></small><button id="erase" hidden></button></div>
   <div id="steps" class="examples" hidden></div>
   <section id="result" role="status" aria-live="polite" hidden>
    <div><span id="kind"></span><h2 id="summary"></h2><p id="details" dir="auto"></p></div>
    <div class="actions"><button class="primary" id="run" hidden></button><button id="cancel" hidden></button></div>
   </section>
+  <section id="practice" hidden>
+   <div class="row"><strong id="sample"></strong><span dir="ltr" id="counter"></span></div>
+   <div id="scene" aria-live="polite">
+    <div id="tabs"></div>
+    <div id="screen"><strong id="screenTitle"></strong><div id="screenBody"></div></div>
+    <div id="metrics"></div>
+   </div>
+   <div class="arrange"><button id="earlier"></button><button id="later"></button><button id="removeStep"></button><button id="single" hidden></button></div>
+  </section>
  </section>
  <section class="session"><div class="row"><h2 id="history"></h2><button id="clear" hidden></button></div><ol id="list"></ol><p id="empty"></p></section>
+ </div>
+ <aside id="library">
+   <div class="row"><h2><label id="libraryTitle" for="search"></label></h2><span id="count"></span></div>
+   <input type="search" dir="auto" id="search" autocomplete="off" spellcheck="false" maxlength="80">
+   <small id="tip" role="status"></small><div id="entries"></div>
+ </aside>
+ </div>
  <footer id="foot"></footer>
 </main>
 <script type="module">/** All matching happens locally. Dictated content retains its original spelling. */
@@ -108,12 +170,12 @@ for (const [target, english, arabic] of [
   ['browser', ['browser', 'web browser'], ['المتصفح', 'متصفح الإنترنت']],
 ]) {
   const action = { type: 'open', target };
-  for (const name of english) register(action, ['open ' + name, 'open the ' + name]);
+  for (const name of english) register(action, ['open ' + name, 'open the ' + name, 'launch ' + name]);
   for (const name of arabic) {
     register(action, ['افتح ' + name, 'افتح لي ' + name, 'افتحلي ' + name]);
     if (target === 'files' || target === 'downloads') {
       const destination = 'ل' + name.replace(/^ال/u, 'ل');
-      register(action, ['ودني ' + destination, 'روح ' + destination]);
+      register(action, ['ودني ' + destination, 'روح ' + destination, 'ودّيني ' + destination, 'ودّيني إلى ' + name]);
     } else {
       register(action, ['شغل ' + name, 'شغل لي ' + name]);
     }
@@ -121,22 +183,22 @@ for (const [target, english, arabic] of [
 }
 
 register({ type: 'tab', direction: 'next' }, [
-  'next tab', 'switch to next tab', 'go to the next tab', 'التبويب التالي', 'التبويب اللي بعده', 'التبويب الجاي',
+  'next tab', 'switch to the next tab', 'روح للتاب الجاي', 'switch to next tab', 'go to the next tab', 'التبويب التالي', 'التبويب اللي بعده', 'التبويب الجاي',
   'علامة التبويب التالية', 'روح للتبويب التالي', 'انتقل للتبويب التالي', 'التاب التالي',
   'انتقل إلى التبويب التالي', 'التاب اللي بعده', 'روح للتاب اللي بعده', 'ودني للتبويب الجاي',
 ]);
 register({ type: 'tab', direction: 'previous' }, [
-  'previous tab', 'switch to previous tab', 'go to the previous tab', 'التبويب السابق', 'التبويب اللي قبله',
+  'previous tab', 'switch to the previous tab', 'رجعني للتاب السابق', 'switch to previous tab', 'go to the previous tab', 'التبويب السابق', 'التبويب اللي قبله',
   'علامة التبويب السابقة', 'ارجع للتبويب السابق', 'انتقل للتبويب السابق', 'التاب السابق',
   'انتقل إلى التبويب السابق', 'التاب اللي قبله', 'ارجع للتاب اللي قبله', 'ردني للتبويب اللي قبله',
 ]);
 register({ type: 'zoom', direction: 'in' }, [
   'zoom in', 'zoom in once', 'zoom in on the page', 'كبر', 'تكبير', 'كبر الصفحة', 'كبر العرض',
-  'كبر شوي', 'كبر لي الصفحة', 'زوم إن',
+  'كبر شوي', 'كبّرها شوي', 'كبر لي الصفحة', 'زوم إن',
 ]);
 register({ type: 'zoom', direction: 'out' }, [
   'zoom out', 'zoom out once', 'zoom out on the page', 'صغر', 'تصغير', 'صغر الصفحة', 'صغر العرض',
-  'صغر شوي', 'صغر لي الصفحة', 'زوم آوت',
+  'صغر شوي', 'صغّرها شوي', 'صغر لي الصفحة', 'زوم آوت',
 ]);
 
 const scroll = new Map();
@@ -243,6 +305,7 @@ function planCommand(text) {
 
 
 
+
 const sequenceActions = new Set(['open', 'tab', 'scroll', 'zoom']);
 const blockedSequence = (line, reason) => ({ status: 'blocked', steps: [], line, reason });
 
@@ -281,10 +344,60 @@ function previewSequence(text) {
   return { status: 'ready', steps };
 }
 
+// Only offer fixed examples that the same review parser accepts in either language.
+const examplesByAction = [
+  ['افتح المتصفح', 'Open browser', 'الإنترنت متصفح ويب web'],
+  ['افتح الحاسبة', 'Open calculator', 'الآلة الحاسبة حساب calc'],
+  ['افتح الملفات', 'Open files', 'مدير الملفات مستكشف file explorer manager'],
+  ['افتح التنزيلات', 'Open downloads', 'التحميلات مجلد folder'],
+  ['التبويب التالي', 'Next tab', 'التاب الجاي التالي Ctrl Tab'],
+  ['التبويب السابق', 'Previous tab', 'التاب اللي قبله Ctrl Shift Tab'],
+  ['كبّر الصفحة', 'Zoom in', 'تكبير العرض Ctrl +'],
+  ['صغّر الصفحة', 'Zoom out', 'تصغير العرض Ctrl -'],
+  ['نزّل شوي', 'Scroll down a bit', 'مرر للأسفل تحت عجلة wheel'],
+  ['اطلع شوي', 'Scroll up a bit', 'مرر للأعلى فوق عجلة wheel'],
+];
+
+function searchCommands(query = '') {
+  const words = normalize(query).split(' ');
+  return examplesByAction.filter(row => {
+    const terms = normalize(row.join(' '));
+    return words.every(word => terms.includes(word));
+  }).map(([ar, en]) => ({ ar, en }));
+}
+
+function appendCommand(text, command) {
+  const next = text + (!text || text.endsWith('\n') ? '' : '\n') + command;
+  return previewSequence(next).status === 'ready' ? next : null;
+}
+
+// A deterministic teaching example. No window handles, device observations or input.
+function rehearse(text) {
+  const { steps } = previewSequence(text);
+  let app = 'browser', tab = 0;
+  const tabs = Array.from({ length: 3 }, () => ({ zoom: 100, position: 50 }));
+  return steps.map(({ plan: { action } }) => {
+    if (action.type === 'open') app = action.target;
+    else {
+      // Browser shortcuts always illustrate a browser, even after a folder example.
+      app = 'browser';
+      if (action.type === 'tab') tab = (tab + (action.direction === 'next' ? 1 : 2)) % 3;
+      const page = tabs[tab];
+      if (action.type === 'zoom') page.zoom += action.direction === 'in' ? 10 : -10;
+      if (action.type === 'scroll') {
+        const delta = (action.direction === 'down' ? 1 : -1) * action.amount;
+        page.position = Math.max(0, Math.min(100, page.position + 5 * delta));
+      }
+    }
+    return { app, tab, ...tabs[tab] };
+  });
+}
+
 
 
 const $=id=>document.getElementById(id);
 const token='';
+let shortcut=false,halted=false,expiry;
 let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar',mode='preview',enabled=false,connected=false,platform='',logs=[],busy=false,serial=0,recorder=null,active=null;
 const tr=(a,b)=>lang==='ar'?a:b;
 const label=(id,a,b)=>$(id).textContent=tr(a,b);
@@ -316,6 +429,9 @@ function render(){
  document.title=tr('غيل بايلوت · غيل ستاك','Ghayl Pilot · GhaylStack');
  label('lang','English','العربية');
  $('theme').setAttribute('aria-label',tr('تبديل المظهر','Switch theme'));
+ $('safety').hidden=!shortcut&&!halted;
+ $('safety').textContent=halted?tr('التحكم متوقف. أعد تشغيل الخادم لتجربة التحكم مجددًا.','Control disabled. Restart the server to request control again.'):
+   tr('لإيقاف التحكم من أي نافذة اضغط Ctrl+Alt+F9.','Press Ctrl+Alt+F9 from any window to disable control.');
  label('state',enabled?'تحكّم تجريبي بموافقتك':connected?'جلسة محلية':'معاينة الأوامر محليًا',enabled?'Experimental control':connected?'Local session':'Offline command preview');
  label('hero',mode==='vision'?'اسأل عن صورة':mode==='guide'?'كيف أنفّذ الأمر؟':'ما الذي تريد تنفيذه؟',mode==='vision'?'Ask about an image':mode==='guide'?'How do I do this?':'What would you like to do?');
  label('subtitle',mode==='vision'?'اختر لقطة شاشة للحصول على إرشادات.':'جرّب أمرًا بالعربية أو الإنجليزية.',mode==='vision'?'Select a screenshot for guidance.':'Try a command in Arabic or English.');
@@ -371,10 +487,131 @@ function render(){
    $('command').placeholder=tr('افتح المتصفح ثم كبّر الصفحة','Open browser, then zoom in');
    label('notice','يحتاج التخطيط إلى نموذج Ollama محلي. لا تُنفَّذ الخطوات تلقائيًا.','Requires local Ollama. Steps never run automatically.');
  }
+ $('library').hidden=mode==='plan'||mode==='vision';
+ $('erase').hidden=!batch;
+ label('erase','مسح','Clear');
+ label('libraryTitle','مكتبة الأوامر','Command library');
+ $('search').placeholder=tr('ابحث بالعربية أو الإنجليزية','Search in either language');
+ renderLibrary();
  label('history','سجل الجلسة','Session history');label('clear','مسح السجل','Clear history');
  label('empty','ستظهر هنا الأوامر التي تراجعها خلال هذه الجلسة.','Commands you review appear here during this session.');
- label('foot','غيل ستاك  ·  غيل بايلوت 1.1.0 · يُمسح السجل عند إعادة تحميل الصفحة.','GhaylStack  ·  Ghayl Pilot 1.1.0 · History clears on reload.');
+ label('foot','غيل ستاك  ·  غيل بايلوت ⁦1.2.0-rc.1⁩ · يُمسح السجل عند إعادة تحميل الصفحة.','GhaylStack  ·  Ghayl Pilot 1.2.0-rc.1 · History clears on reload.');
  label('cancel','إلغاء','Cancel');renderLog();draw();
+}
+function renderLibrary(){
+ const entries=$('entries'),batch=mode==='sequence';
+ const items=searchCommands($('search').value);
+ entries.replaceChildren();
+ $('count').textContent=String(items.length);
+ const full=batch&&appendCommand($('batch').value,'zoom in')===null;
+ $('tip').textContent=!items.length?tr('لم نجد أمرًا مطابقًا.','No matching commands.'):
+   full?tr('راجع الأسطر أو احذف خطوة للإضافة.','Check the lines or remove a step to add more.'):
+   batch?tr('اختر أمرًا لإضافته إلى الخطوات.','Choose a command to add a step.'):
+   tr('اختر أمرًا لتجربته.','Choose a command to try it.');
+ for(const item of items){
+   const button=document.createElement('button'),name=document.createElement('span'),icon=document.createElement('span');
+   name.textContent=item[lang];
+   icon.textContent=batch?'+':tr('←','→');
+   icon.setAttribute('aria-hidden','true');
+   button.append(name,icon);
+   button.disabled=full||busy;
+   button.onclick=()=>{
+     if(busy)return;
+     if(batch){
+       const next=appendCommand($('batch').value,item[lang]);
+       if(next===null)return;
+       $('batch').value=next;
+     }else $('command').value=item[lang];
+     if(batch)reviewSteps(previewSequence($('batch').value).steps.length-1);
+     else $('form').requestSubmit();
+     $(batch?'batch':'command').focus();
+   };
+   entries.append(button);
+ }
+}
+
+function reviewSteps(index=0){
+ const text=$('batch').value;
+ const group=previewSequence(text);
+ reset();renderLibrary();
+ $('steps').replaceChildren();$('steps').hidden=true;
+ if(group.status!=='ready'){
+   const messages={
+     'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
+     'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
+     'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
+     'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
+   };
+   return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
+ }
+ const frames=rehearse(text),lines=group.steps.map(step=>step.text);
+ const buttons=group.steps.map(({plan},i)=>{
+   const button=document.createElement('button');
+   button.textContent=(i+1)+' · '+plan.summary[lang];
+   button.onclick=()=>select(i);
+   $('steps').append(button);
+   return button;
+ });
+ function revise(delta){
+   const [line]=lines.splice(index,1);
+   if(delta)lines.splice(index+delta,0,line);
+   $('batch').value=lines.join('\n');
+   if(lines.length)reviewSteps(Math.min(index+delta,lines.length-1));
+   else clearSteps();
+   $('batch').focus();
+ }
+ function select(i){
+   index=i;
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   const {plan}=group.steps[i];
+   show(tr('إرشاد الخطوة','Step guide'),plan.summary[lang],plan.guide[lang]);
+   $('single').hidden=!enabled;
+   label('single','عاين كأمر منفرد','Preview as a single command');
+   $('single').onclick=()=>{
+     setMode('preview');
+     $('command').value=lines[i];
+     $('form').requestSubmit();
+   };
+   $('counter').textContent=(i+1)+' / '+lines.length;
+   screenExample(frames[i]);
+   $('earlier').disabled=!i;
+   $('later').disabled=i===lines.length-1;
+ }
+ label('sample','محاكاة توضيحية','Illustrative simulation');
+ label('earlier','↑ تقديم','↑ Move up');label('later','↓ تأخير','↓ Move down');
+ label('removeStep','حذف الخطوة','Remove step');
+ $('earlier').onclick=()=>revise(-1);
+ $('later').onclick=()=>revise(1);
+ $('removeStep').onclick=()=>revise(0);
+ $('practice').hidden=false;$('steps').hidden=false;
+ select(index);
+}
+
+function screenExample({app,tab,position,zoom}){
+ const browser=app==='browser';
+ const titles=tr(['دليل غيل','المشاريع','الأخبار'],['Ghayl handbook','Projects','News']);
+ $('tabs').replaceChildren();
+ $('tabs').hidden=!browser;
+ $('screen').dataset.app=app;
+ $('metrics').hidden=!browser;
+ if(browser){
+   titles.forEach((title,i)=>{
+     const name=document.createElement('span');
+     name.textContent=title;
+     if(i===tab)name.classList.add('current');
+     $('tabs').append(name);
+   });
+   $('screenTitle').textContent=titles[tab];
+   $('screenBody').textContent=tr('القسم ','Section ')+(1+position/5);
+   $('screen').style?.setProperty('--zoom',zoom+'%');
+   $('metrics').textContent=tr('التبويب ','Tab ')+(tab+1)+tr('  ·  التكبير ','  ·  Zoom ')+zoom+tr('٪  ·  موضع القراءة ','%  ·  Reading position ')+position+tr('٪','%');
+ }else{
+   $('screenTitle').textContent={calculator:tr('الحاسبة','Calculator'),files:tr('الملفات','Files'),downloads:tr('التنزيلات','Downloads')}[app];
+   $('screenBody').textContent=app==='calculator'?'8 × 7 = 56':app==='files'?tr('المستندات · الصور · التنزيلات','Documents · Pictures · Downloads'):'Ghayl-Pilot.html';
+ }
+}
+function clearSteps(){
+ $('batch').value='';reset();$('steps').hidden=true;renderLibrary();$('batch').focus();
 }
 function renderLog(){
  $('list').replaceChildren();$('empty').hidden=logs.length>0;$('clear').hidden=!logs.length;
@@ -394,10 +631,12 @@ function show(kind,summary,details='',warn=false){
 }
 function lock(value){
  busy=value;
- for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button'))b.disabled=value;
+ for(const b of document.querySelectorAll('#lang,#modes button,#examples button,#submit,#mic,#command,#file,#batch,#steps button,#search,#entries button'))b.disabled=value;
  $('cancel').hidden=!value;
 }
 function reset(){
+ clearTimeout(expiry);
+ $('practice').hidden=true;
  serial++;$('run').onclick=null;$('result').hidden=true;$('run').hidden=true;
 }
 function abort(){
@@ -416,10 +655,22 @@ async function verify(plan,text){
   const ready=await request('prepare',{text},active.signal);if(id!==serial)return;
   show(tr('تأكيد الإجراء','Confirm action'),ready.summary[lang],plan.action.type==='open'?tr('سيُرسل طلب الفتح فور الموافقة.','The launch request is sent on approval.'):tr('بعد الموافقة عُد خلال ٤ ثوانٍ إلى النافذة التي اخترتها. ضع المؤشر فوقها للتمرير.','After approval, return to the same window within 4 seconds. For scrolling, place the pointer over it.'));
   $('run').hidden=false;label('run','السماح مرة واحدة','Allow once');
+  expiry=setTimeout(()=>{
+    if(id!==serial)return;
+    reset();lock(false);
+    show(tr('انتهت المهلة','Expired'),tr('انتهت صلاحية الموافقة. عاين الأمر من جديد.','Approval expired. Preview the command again.'),'',true);
+  },30000);
   $('run').onclick=async()=>{
+    clearTimeout(expiry);
+    $('run').onclick=null;
     show(tr('تنفيذ','Dispatch'),plan.action.type==='open'?tr('جارٍ الفتح…','Opening…'):tr('انتقل الآن إلى النافذة المطلوبة.','Focus your target now.'));
     try{
-     await request('confirm',{ticket:ready.ticket},active.signal);if(id!==serial)return;
+     const sent=await request('confirm',{ticket:ready.ticket},active.signal);if(id!==serial)return;
+     if(sent.foreground){
+       remember(plan,'ظهرت نافذة التطبيق','App in foreground');
+       show(tr('ظهرت نافذة التطبيق','App in foreground'),ready.summary[lang],tr('تطابق اسم العملية في المقدمة. تحقّق بنفسك من المجلد أو التبويب.','The foreground process name matched. Check the folder or tab yourself.'));
+       return;
+     }
      remember(plan,'أُرسل','Sent');show(tr('أُرسل الأمر للنظام','Dispatched to OS'),ready.summary[lang],tr('تحقق من النتيجة على جهازك.','Check the result on your device.'));
     }catch{if(id===serial)error();}
     finally{if(id===serial)lock(false);}
@@ -432,21 +683,7 @@ function error(){
 $('form').onsubmit=async e=>{
  e.preventDefault();if(busy)return;
  const text=$('command').value;
- if(mode==='sequence'){
-   const group=previewSequence($('batch').value);
-   $('steps').replaceChildren();$('steps').hidden=true;
-   if(group.status!=='ready'){
-     const messages={
-       'too-many':tr('الحد الأقصى خمس خطوات.','Use no more than five steps.'),
-       'invalid':tr('الأمر غير مدعوم ضمن الخطوات.','This step is unsupported.'),
-       'too-long':tr('اختصر الأمر إلى ٥١٢ حرفًا أو أقل.','Use up to 512 characters per command.'),
-       'empty':tr('أدخل أمرًا واحدًا في كل سطر.','Enter one command per line.')
-     };
-     return show(tr('السطر ','Line ')+group.line,messages[group.reason],tr('لم تُعتمد أي خطوة.','No steps accepted.'),true);
-   }
-   displaySteps(group.steps.map(s=>s.text));
-   return show(tr('معاينة محلية','Local preview'),tr('اختر خطوة لمراجعتها.','Choose a step to review.'),tr('يمكنك الرجوع إلى الخطوات لتعديلها.','Return to Steps to edit the list.'));
- }
+ if(mode==='sequence')return reviewSteps();
  if(mode==='vision')return askImage(text);
  if(mode==='plan')return askPlan(text);
  const plan=planCommand(text);
@@ -546,17 +783,45 @@ $('mic').onclick=async()=>{
  finally{if(id===serial)lock(false);}
 };
 $('clear').onclick=()=>{logs=[];renderLog();};
-$('lang').onclick=()=>{lang=tr('en','ar');$('steps').hidden=true;reset();render();};
+$('lang').onclick=()=>{
+ const index=$('practice').hidden?-1:parseInt($('counter').textContent,10)-1;
+ lang=tr('en','ar');$('steps').hidden=true;reset();render();
+ if(index>=0)reviewSteps(index);
+};
 $('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
-$('batch').oninput=()=>{reset();$('steps').hidden=true;};
+$('search').oninput=renderLibrary;
+$('erase').onclick=clearSteps;
+$('batch').onkeydown=e=>{
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();$('form').requestSubmit();}
+};
+$('batch').oninput=()=>{reset();$('steps').hidden=true;renderLibrary();};
 $('command').oninput=()=>{reset();$('steps').hidden=true;};$('file').onchange=reset;
 $('cancel').onclick=abort;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else reset();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(busy)abort();else {reset();$('steps').hidden=true;}}});
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
 window.addEventListener('resize',draw);
 window.addEventListener('pagehide',()=>{if(busy){active?.abort();recorder?.cancel();}});
-render();
-if(token)request('status').then(info=>{enabled=info.enabled;platform=info.platform;connected=true;render();}).catch(()=>{});
+if(new URLSearchParams(location.search).get('mode')==='steps'){
+ mode='sequence';render();$('examples').children[0].onclick();
+}else render();
+async function checkStatus(){
+ try{
+   const info=await request('status',{},AbortSignal.timeout(5000));
+   if(!connected||info.halted){
+     if(info.halted&&enabled&&busy)abort();
+     enabled=info.enabled;platform=info.platform;connected=true;
+     shortcut=info.shortcut;halted=info.halted;
+     if(halted){$('run').hidden=true;$('single').hidden=true;}
+     render();
+     if(enabled&&!$('practice').hidden)$('single').hidden=false;
+   }
+ }catch{
+   if(!connected)return;
+ }finally{
+   if(shortcut&&!halted)setTimeout(checkStatus,1500);
+ }
+}
+if(token)checkStatus();
 </script>
 </body>
 </html>

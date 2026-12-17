@@ -12,6 +12,9 @@ name='ghayl-pilot-'+version+'-source.zip'
 data=(web/name).read_bytes()
 assert (web/(name+'.sha256')).read_text().split()==[sha256(data).hexdigest(),name]
 assert (root/'Ghayl-Pilot.html').read_bytes()==(web/'demo.html').read_bytes()
+app=web/'Ghayl-Pilot.html'
+assert app.read_bytes()==(web/'demo.html').read_bytes()
+assert (web/(app.name+'.sha256')).read_text().split()==[sha256(app.read_bytes()).hexdigest(),app.name]
 with ZipFile(web/name) as f:
     assert f.testzip() is None
     assert len(f.namelist()) == len(set(f.namelist()))
@@ -35,7 +38,7 @@ class Inspect(HTMLParser):
 pages={}
 for p in web.rglob('*.html'):
     parser=Inspect()
-    parser.feed(p.read_text())
+    parser.feed(p.read_text(encoding="utf-8"))
     pages[p.resolve()]=parser
 for p,parser in pages.items():
     for href in parser.links:
@@ -52,5 +55,7 @@ for lang in ('ar','en'):
     assert {'case','start'}<=pages[p.resolve()].ids
     assert (web/'docs'/lang/'index.html').is_file()
     assert name in pages[p.resolve()].links
-    assert 'https://github.com/GhaylStack/ghayl-pilot/releases/tag/v'+version in pages[p.resolve()].links
+    assert 'Ghayl-Pilot.html' in pages[p.resolve()].links
+    assert 'Ghayl-Pilot.html.sha256' in pages[p.resolve()].links
+    assert 'demo.html?lang='+lang+'&mode=steps' in pages[p.resolve()].links
 print('Verified release',version,sha256(data).hexdigest(),len(pages),'HTML files')

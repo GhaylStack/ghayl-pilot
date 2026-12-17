@@ -31,3 +31,47 @@ nav{flex-wrap:wrap}#steps button{border-radius:10px;color:var(--accent);backgrou
 @media(max-width:430px){nav button{padding:6px 8px;white-space:nowrap}}
 #batch{resize:vertical;flex:1;min-width:0;line-height:1.7;border:0;background:transparent;padding:8px;color:inherit;font:inherit;outline:none}#batch::placeholder{color:var(--muted)}.inputline:has(#batch:not([hidden])){align-items:end}
 @media(max-width:520px){.inputline:has(#batch:not([hidden])){display:grid;grid-template-columns:1fr}#batch{width:100%}#steps button{max-width:100%;text-align:start}}
+
+.top,main{width:min(1140px,93%)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 294px;align-items:start;gap:22px}
+.primaryPane{min-width:0}
+.layout:not(:has(aside:not([hidden]))){display:block;max-width:840px;margin:auto}
+.top{height:68px}
+main{margin-top:24px}
+.intro{padding:24px 32px 30px;width:78%}
+h1{font-size:clamp(26px,3.3vw,38px);margin-top:6px}
+.workspace{padding:18px 28px 24px}
+#library{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;min-width:0}
+#count,#counter{background:var(--lite);border-radius:8px;color:var(--accent);padding:2px 10px;font-size:14px;font-weight:bold}
+#search{width:100%;background:var(--shell);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:16px 0 6px}
+#search::placeholder{color:var(--muted)}
+#entries{margin-top:12px}
+#entries button{width:100%;justify-content:space-between;padding:10px 8px;min-height:47px}
+#entries button+button{border-top:1px solid var(--line);border-radius:0}
+#entries button span:last-child{color:var(--accent);font-size:18px}
+button:disabled{cursor:default}
+#erase{color:var(--accent);white-space:nowrap}
+#steps{margin:12px 0}
+#steps button{background:var(--shell);color:var(--ink)}
+#steps button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:white}
+#result{margin-top:12px;padding:14px 18px}
+#practice{margin-top:18px}
+#scene{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 8px;background:var(--shell)}
+#tabs{display:flex;align-items:end;gap:4px;padding:6px 6px 0}
+#tabs span{padding:6px 14px;color:var(--muted);font-size:13px;border-radius:9px 9px 0 0}
+#tabs .current{background:var(--paper);color:var(--accent);font-weight:bold}
+#screen{padding:15px 20px;background:var(--paper);display:flex;gap:14px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+#screen[data-app=browser]{font-size:var(--zoom,100%)}
+#screen::before{content:'';width:50px;height:38px;border-radius:6px;background:linear-gradient(145deg,transparent 48%,#0e938d 49% 70%,#036976 71%),linear-gradient(35deg,#1acdc4 42%,#a4eee8 43%)}
+#screen:is([data-app=downloads],[data-app=files])::before{background:#edb757;border-top:6px solid #d59019}
+#screen[data-app=calculator]::before{background:radial-gradient(circle,#95f1ed 2px,transparent 3px) center/12px 12px #075e74}
+#screenBody{color:var(--muted)}
+#metrics{font-size:14px;padding:8px 16px;color:var(--muted)}
+.arrange{display:flex;gap:5px;flex-wrap:wrap}
+.arrange button{padding:6px 12px;border-color:var(--line)}
+#removeStep{color:var(--err);margin-inline-start:auto}
+@media(max-width:940px){.layout{grid-template-columns:1fr;gap:12px}#entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#entries button,#entries button+button{border:1px solid var(--line);border-radius:10px;text-align:start;gap:4px}.primaryPane{display:contents}#library{grid-row:3}#mast{margin-bottom:-12px}.session{grid-row:4}.layout:not(:has(aside:not([hidden]))) #mast{margin-bottom:0}}
+@media(max-width:620px){.intro{padding:20px;width:100%}.workspace,#library{padding:16px 14px}#tabs span{padding:6px;font-size:12px}.arrange button{font-size:13px;padding:5px 8px}#entries button{font-size:13px;padding:8px}.layout{grid-template-columns:minmax(0,1fr)}.actions{flex-wrap:wrap}#screen{gap:8px;padding:12px}#screen::before{width:32px;height:30px}}
+
+#safety{margin-bottom:12px;padding:10px 16px;background:var(--lite);color:var(--accent);border-radius:10px}
+.layout:has(#sequence[aria-pressed=true]) .session:has(#empty:not([hidden])){display:none}

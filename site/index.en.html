@@ -32,16 +32,18 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release <bdi>1.1.0</bdi> ↗</a></div>
+      <div class="edition">Preview 1.2.0-rc.1 <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Stable <bdi>1.1.0</bdi> ↗</a></div>
       <h1>Desktop shortcuts<br><em>in your words.</em></h1>
       <p>Type “next tab” or “open downloads” in Arabic or English. Pilot explains each action and shows you the shortcut. Save the app as one HTML file and use it offline.</p>
       <div class="actions">
         <a class="primary" href="demo.html?lang=en">Try in browser <span aria-hidden="true">→</span></a>
-        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
+        <a class="download" download="Ghayl-Pilot.html" href="Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
       </div>
       <div class="resources">
-        <a class="more" download href="ghayl-pilot-1.1.0-source.zip">Source ZIP</a>
-        <a class="more" download href="ghayl-pilot-1.1.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
+        <a class="more" href="demo.html?lang=en&amp;mode=steps">Try the simulation →</a>
+        <a class="more" download href="Ghayl-Pilot.html.sha256">App checksum</a>
+        <a class="more" download href="ghayl-pilot-1.2.0-rc.1-source.zip">Source ZIP</a>
+        <a class="more" download href="ghayl-pilot-1.2.0-rc.1-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
         <a class="more" href="docs/en/">Documentation <span aria-hidden="true">→</span></a>
         <a class="more" href="docs/en/#dashboard">Dashboard setup →</a>
       </div>
@@ -69,7 +71,7 @@
         <h2>Learn the shortcut</h2><p>Switch to Guide to see how to do the task yourself. Try a phrase like <bdi lang="ar">«نزّل شوي»</bdi> for a short scroll.</p>
       </article>
       <article><span class="symbol steps" aria-hidden="true"></span>
-        <h2>Plan up to five steps</h2><p>Write one supported command per line. Preview each step separately, even when you’re offline. Nothing runs automatically.</p>
+        <h2>Plan up to five steps</h2><p>Search the library in either language, reorder steps and see how zoom and scrolling affect a sample browser. Your desktop stays unchanged.</p>
       </article>
       <article><span class="symbol focus" aria-hidden="true"></span>
         <h2>Connect an agent</h2><p>Use the read-only MCP server from the source package. Your agent can list and preview commands without access to your screen or keyboard.</p>
@@ -79,8 +81,8 @@
   <section class="container setup" id="start">
     <div>
       <h2>Start with the offline app</h2>
-      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
-      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.1.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
+      <p><a href="Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
+      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.2.0-rc.1-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="Copied" data-error="Select the command to copy" hidden>Copy</button></div>

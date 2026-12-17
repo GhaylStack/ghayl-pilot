@@ -77,15 +77,19 @@ export async function executeWindows(action, { signal, target } = {}) {
     if (!validTarget(target)) throw new TypeError('A captured Windows target is required');
     args.push('-Target', target);
   }
-  await runHelper(args, signal);
+  const output = await runHelper(args, signal);
+  if (openActions.has(args[0]) && /^FOREGROUND\r?\n$/.test(output)) return { foreground: true };
 }
 
-function runHelper(args, signal) {
+function powershell() {
   if (os.platform() !== 'win32') throw new Error('This adapter requires Windows');
   const root = process.env.SystemRoot;
   if (!root || !/^[a-z]:\\/i.test(root)) throw new Error('Windows system directory unavailable');
-  const exe = win32.join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+  return win32.join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+}
 
+function runHelper(args, signal) {
+  const exe = powershell();
   return new Promise((resolve, reject) => {
     childProcess.execFile(exe, ['-NoLogo', '-NoProfile', '-NonInteractive', '-File', script, ...args], {
       windowsHide: true, shell: false, timeout: 15_000, maxBuffer: 32_768, signal,
@@ -98,6 +102,46 @@ function runHelper(args, signal) {
       if (error.code === 24) return reject(new Error('Move the pointer over the selected window before scrolling'));
       if (error.killed) return reject(new Error('Windows action timed out. Check its result before retrying'));
       reject(new Error('Windows action failed. Check PowerShell availability, script policy and app permissions'));
+    });
+  });
+}
+
+// Fail closed on startup failure, unexpected output, or loss of the listener.
+export function watchWindowsStop(onStop) {
+  return new Promise((resolve, reject) => {
+    const child = childProcess.spawn(powershell(),
+      ['-NoLogo', '-NoProfile', '-NonInteractive', '-File', script, 'watch-stop'],
+      { windowsHide: true, shell: false, stdio: ['pipe', 'pipe', 'ignore'] });
+    let ready = false, closed = false, buffer = '';
+    const timer = setTimeout(fail, 10000);
+    function close() {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timer);
+      child.stdin.destroy();
+      child.kill();
+    }
+    function fail() {
+      if (closed) return;
+      close();
+      if (ready) onStop();
+      else reject(new Error('Windows stop shortcut unavailable'));
+    }
+    child.once('error', fail);
+    child.once('exit', fail);
+    child.stdin.once('error', fail);
+    child.stdout.once('error', fail);
+    child.stdout.once('end', fail);
+    child.stdout.setEncoding('utf8').on('data', chunk => {
+      if (closed) return;
+      buffer += chunk;
+      if (ready || buffer.length > 16) return fail();
+      if (!buffer.includes('\n')) return;
+      if (!/^READY\r?\n$/.test(buffer)) return fail();
+      buffer = '';
+      ready = true;
+      clearTimeout(timer);
+      resolve(close);
     });
   });
 }

@@ -1,6 +1,6 @@
 {
   "name": "ghayl-pilot",
-  "version": "1.1.0",
+  "version": "1.2.0-rc.1",
   "private": true,
   "type": "module",
   "description": "Local Arabic and English desktop commands with explicit one-step control",
