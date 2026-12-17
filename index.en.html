@@ -32,16 +32,18 @@
 <main id="main">
   <section class="hero container">
     <div class="pitch">
-      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.1.0">Release <bdi>1.1.0</bdi> ↗</a></div>
+      <div class="edition">GhaylStack <span>·</span> <a href="https://github.com/GhaylStack/ghayl-pilot/releases/tag/v1.2.0">Stable <bdi>1.2.0</bdi> ↗</a></div>
       <h1>Desktop shortcuts<br><em>in your words.</em></h1>
       <p>Type “next tab” or “open downloads” in Arabic or English. Pilot explains each action and shows you the shortcut. Save the app as one HTML file and use it offline.</p>
       <div class="actions">
         <a class="primary" href="demo.html?lang=en">Try in browser <span aria-hidden="true">→</span></a>
-        <a class="download" download="Ghayl-Pilot.html" href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
+        <a class="download" download="Ghayl-Pilot.html" href="Ghayl-Pilot.html"><i aria-hidden="true"></i>Download offline app</a>
       </div>
       <div class="resources">
-        <a class="more" download href="ghayl-pilot-1.1.0-source.zip">Source ZIP</a>
-        <a class="more" download href="ghayl-pilot-1.1.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
+        <a class="more" href="demo.html?lang=en&amp;mode=steps">Try the simulation →</a>
+        <a class="more" download href="Ghayl-Pilot.html.sha256">App checksum</a>
+        <a class="more" download href="ghayl-pilot-1.2.0-source.zip">Source ZIP</a>
+        <a class="more" download href="ghayl-pilot-1.2.0-source.zip.sha256" aria-label="Download SHA-256 checksum for source ZIP">SHA-256</a>
         <a class="more" href="docs/en/">Documentation <span aria-hidden="true">→</span></a>
         <a class="more" href="docs/en/#dashboard">Dashboard setup →</a>
       </div>
@@ -69,7 +71,7 @@
         <h2>Learn the shortcut</h2><p>Switch to Guide to see how to do the task yourself. Try a phrase like <bdi lang="ar">«نزّل شوي»</bdi> for a short scroll.</p>
       </article>
       <article><span class="symbol steps" aria-hidden="true"></span>
-        <h2>Plan up to five steps</h2><p>Write one supported command per line. Preview each step separately, even when you’re offline. Nothing runs automatically.</p>
+        <h2>Plan up to five steps</h2><p>Search the library in either language, reorder steps and see how zoom and scrolling affect a sample browser. Your desktop stays unchanged.</p>
       </article>
       <article><span class="symbol focus" aria-hidden="true"></span>
         <h2>Connect an agent</h2><p>Use the read-only MCP server from the source package. Your agent can list and preview commands without access to your screen or keyboard.</p>
@@ -79,8 +81,8 @@
   <section class="container setup" id="start">
     <div>
       <h2>Start with the offline app</h2>
-      <p><a href="https://github.com/GhaylStack/ghayl-pilot/releases/download/v1.1.0/Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
-      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.1.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
+      <p><a href="Ghayl-Pilot.html" download="Ghayl-Pilot.html">Download Ghayl-Pilot.html</a> and open it in your browser. Choose <strong>English</strong> if needed. Preview text commands, explore shortcuts and plan steps without an account, a model or a server.</p>
+      <p class="fine">For the local server, install Node.js 22.13 or later. <a download href="ghayl-pilot-1.2.0-source.zip">Download the source ZIP</a>, extract it, then open a terminal in the folder containing <code>package.json</code>. Run the command shown here.</p>
     </div>
     <div>
       <div class="shell" dir="ltr"><code>node src/server.mjs</code><button class="copy" data-done="Copied" data-error="Select the command to copy" hidden>Copy</button></div>
@@ -102,15 +104,15 @@
 zoom in</code></pre>
         <p>Select <strong>Review</strong>, then choose each step to inspect it. Plans accept opening apps or folders, switching tabs, zooming and scrolling. A blank or unsupported line blocks the entire plan. No step runs automatically.</p>
       </details>
-      <details><summary>What is stable in 1.1.0?</summary>
-        <p>The stable release includes local text commands, offline step planning, preview, step-by-step guidance and read-only MCP. Desktop control, voice transcription, model-generated plans and image questions are optional experiments in the local server.</p>
+      <details><summary>What is stable in 1.2.0?</summary>
+        <p>The stable release includes the bilingual command library, offline simulation, five-step editing, Dashboard integration, guidance and read-only MCP. Desktop control, voice transcription, model-generated plans and image questions are optional experiments in the local server.</p>
       </details>
       <details><summary>How do I try experimental desktop control?</summary>
         <p>Stop the local server, then start it with <code>node src/server.mjs --control</code>. Open the new private link. Preview a command and choose <strong>Review action</strong>. To launch an app, choose <strong>Allow once</strong>. The request is sent immediately.</p>
         <p>For shortcuts and scrolling, switch to the target window within four seconds and wait for Pilot to identify it. Return to Pilot, choose <strong>Allow once</strong>, then switch back to the same window within four seconds. For scrolling, place your pointer over the window. Check the result yourself. Text entry is preview only.</p>
       </details>
       <details><summary>What does experimental desktop control require?</summary>
-        <p>Windows uses Windows PowerShell. On macOS, enable Accessibility and Automation for keyboard shortcuts. Wheel scrolling is unavailable there. Linux keyboard and mouse input requires X11 and <code>xdotool</code>. Desktop control is experimental on all three systems.</p>
+        <p>Windows server control requires Ctrl+Alt+F9 for session stop and uses Windows PowerShell. On macOS, enable Accessibility and Automation for keyboard shortcuts. Wheel scrolling is unavailable there. Linux keyboard and mouse input requires X11 and <code>xdotool</code>. Desktop control is experimental on all three systems.</p>
       </details>
       <details><summary>How do I try the optional voice, planning and image models?</summary>
         <p>Start a local Whisper server on port 8178 with <code>/v1/audio/transcriptions</code> for voice. For image questions, run Ollama on port 11434 with <code>qwen2.5vl:3b</code> or set <code>GHAYL_VISION_MODEL</code> to an installed vision model. For a plan of up to five steps, use <code>qwen2.5:3b</code> or set <code>GHAYL_PLANNER_MODEL</code>. Review each step separately. These models are separate downloads.</p>
